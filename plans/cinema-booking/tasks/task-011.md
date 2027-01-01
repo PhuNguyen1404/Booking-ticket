@@ -122,7 +122,7 @@ Thành công → `navigate(safeReturnTo(searchParams.get('returnTo')), { replace
 - Trong `web/`: `npm run typecheck` · `npm run lint` · `npx vitest run src/api/client.test.ts src/lib/returnTo.test.ts`
 
 ### UI check
-- App under test: gốc repo `dotnet run --project src/Api` (user-secrets như README), rồi trong `web/` `npm run dev` → http://localhost:5173/register
+- App under test: gốc repo `dotnet run --project src/Api` (user-secrets như docs/getting-started.md), rồi trong `web/` `npm run dev` → http://localhost:5173/register
 - Steps:
   1. Điền **Email** `khach1@test.local`, **Mật khẩu** `Passw0rd!`, **Họ tên** `Khách Một`, bấm **Đăng ký**.
   2. Bấm **Đăng xuất**, mở http://localhost:5173/register, đăng ký lại cùng email.

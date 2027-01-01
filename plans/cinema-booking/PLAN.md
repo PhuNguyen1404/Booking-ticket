@@ -51,7 +51,7 @@ trạng thái, migration đầu tiên, dữ liệu mẫu.
 - [x] `dotnet build`, `dotnet format --verify-no-changes`, `dotnet test` xanh; migration khớp model.
 - [ ] Hai người không thể giữ cùng một ghế; thanh toán chỉ thành công khi ghế vẫn thuộc booking và chưa hết hạn. _(chứng minh trên SQLite; TC-35 trên SQL Server chưa chạy)_
 - [x] Mọi lỗi API là ProblemDetails có `code` ổn định; không lỗi nghiệp vụ nào thành 500.
-- [x] Repo không chứa bí mật; app chạy được ở dev chỉ với SQLite + user-secrets theo README.
+- [x] Repo không chứa bí mật; app chạy được ở dev chỉ với SQLite + user-secrets theo docs/getting-started.md.
 - [ ] Web: duyệt phim → chọn ghế → giữ → thanh toán/hủy → xem vé chạy được từ đầu đến cuối; `npm run build` xanh. _(build, typecheck, lint, 98 test web xanh; luồng chạy thật chờ UI check bằng tay)_
 
 ## Testcase gate

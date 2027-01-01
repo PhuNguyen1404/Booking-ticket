@@ -1,0 +1,60 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.swatch {
+  padding: 0 var(--space-1);
+  border: 2px solid;
+  border-radius: var(--radius);
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  overflow-x: auto;
+  /* Room for the focus outline, which the scroll container would otherwise clip. */
+  padding: var(--space-2);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.rowName {
+  flex: 0 0 2rem;
+  align-self: center;
+  font-weight: 600;
+}
+
+.seat {
+  display: flex;
+  flex: 0 0 3rem;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-1) 0;
+  border: 2px solid var(--color-muted);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.seat:disabled {
+  background: var(--color-surface-muted);
+  color: var(--color-muted);
+}
+
+.vip,
+.seat.vip {
+  border-color: var(--color-vip);
+}
+
+.seat.selected {
+  background: var(--color-primary);
+  color: var(--color-bg);
+}

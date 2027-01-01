@@ -1,0 +1,53 @@
+import { BrowserRouter, Route, Routes } from 'react-router';
+import { RequireAuth } from './auth/RequireAuth';
+import { Layout } from './components/Layout';
+import { AdminShowtimePage } from './pages/AdminShowtimePage';
+import { BookingPage } from './pages/BookingPage';
+import { LoginPage } from './pages/LoginPage';
+import { MovieShowtimesPage } from './pages/MovieShowtimesPage';
+import { MoviesPage } from './pages/MoviesPage';
+import { MyBookingsPage } from './pages/MyBookingsPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { RegisterPage } from './pages/RegisterPage';
+import { SeatMapPage } from './pages/SeatMapPage';
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<MoviesPage />} />
+          <Route path="/movies/:movieId" element={<MovieShowtimesPage />} />
+          <Route path="/showtimes/:showtimeId" element={<SeatMapPage />} />
+          <Route
+            path="/bookings/:bookingId"
+            element={
+              <RequireAuth>
+                <BookingPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/me/bookings"
+            element={
+              <RequireAuth>
+                <MyBookingsPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/admin/showtimes/new"
+            element={
+              <RequireAuth role="Admin">
+                <AdminShowtimePage />
+              </RequireAuth>
+            }
+          />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}

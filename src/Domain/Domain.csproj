@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>CinemaBooking.Domain</RootNamespace>
+    <AssemblyName>CinemaBooking.Domain</AssemblyName>
+  </PropertyGroup>
+
+</Project>

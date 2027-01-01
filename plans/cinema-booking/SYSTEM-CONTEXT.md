@@ -172,3 +172,4 @@ Mỗi trang là named export cùng tên file trong `web/src/pages/`; style riên
 
 ## Lessons learned
 - Mọi file văn bản dùng LF và có dòng trống cuối (`.gitattributes eol=lf` + `.editorconfig`); không tự đổi hai file này. Chạy `dotnet format whitespace` trước khi báo xong nếu đã sửa file .cs.
+- Attribute validation (`[Required]`, `[Range]`, …) trên request `record` đặt ở tham số constructor, không dùng target `property:` — MVC ném lỗi khi metadata nằm trên property của record.

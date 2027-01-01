@@ -67,8 +67,8 @@ trạng thái, migration đầu tiên, dữ liệu mẫu.
 | task-004 | API host, error contract, options validation and test harness | — | 1 | task-003 | sonnet | high | none | done |
 | task-005 | Read endpoints: movies, showtimes, seat map | — | 1 | task-004 | haiku | low | none | done |
 | task-015 | Write the agent harness and durable docs (CLAUDE.md, ARCHITECTURE.md, init.ps1, docs) | — | 1 | — | haiku | low | none | done |
-| task-006 | Register, login, logout, me with JWT and cookie | — | 2 | task-005 | sonnet | high | none | in-progress |
-| task-007 | Admin: list auditoriums and create showtime with seats | — | 2 | task-006 | sonnet | high | none | todo |
+| task-006 | Register, login, logout, me with JWT and cookie | — | 2 | task-005 | sonnet | high | none | done |
+| task-007 | Admin: list auditoriums and create showtime with seats | — | 2 | task-006 | sonnet | high | none | done |
 | task-008 | Hold seats, booking reads and fake payment gateway | — | 3 | task-007 | sonnet | high | none | todo |
 | task-009 | Pay a booking with simulated payment | — | 3 | task-008 | sonnet | high | none | todo |
 | task-010 | Cancel a booking and sweep expired holds | — | 3 | task-008 | sonnet | high | none | todo |
@@ -87,8 +87,8 @@ trạng thái, migration đầu tiên, dữ liệu mẫu.
       design-docs/seat-hold) có mặt; `./init.ps1` chạy xanh từ trạng thái vừa clone.
 
 ### Group 2 — Tài khoản và quản trị suất chiếu
-- [ ] Reachable: `/api/auth/*`, `/api/admin/auditoriums`, `/api/admin/showtimes`.
-- [ ] Demonstrable: đăng ký → đăng nhập → `/me`; admin seed tạo được suất chiếu có ghế (TC-13…TC-27).
+- [x] Reachable: `/api/auth/*`, `/api/admin/auditoriums`, `/api/admin/showtimes`.
+- [x] Demonstrable: đăng ký → đăng nhập → `/me`; admin seed tạo được suất chiếu có ghế (TC-13…TC-27).
 
 ### Group 3 — Đặt vé: giữ ghế, thanh toán, hủy, hết hạn
 - [ ] Reachable: `POST /api/bookings`, `/pay`, `/cancel`, `GET /api/bookings/{id}`, `/mine`; sweeper chạy trong host.

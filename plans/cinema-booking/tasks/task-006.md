@@ -29,7 +29,7 @@ files:
 model: sonnet
 risk: high
 ui_verify: none
-status: in-progress
+status: done
 ---
 
 ## Objective
@@ -37,16 +37,16 @@ Tài khoản người dùng: đăng ký, đăng nhập (JWT trong body và cooki
 seed tài khoản admin từ cấu hình.
 
 ## Definition of Done
-- [ ] Đăng ký hợp lệ → 201 `UserDto`, email đã chuẩn hóa, role `Customer`, DB lưu hash (TC-13).
-- [ ] Email trùng khác hoa thường → 409 `EMAIL_TAKEN`, do unique index quyết định (TC-14).
-- [ ] Dữ liệu sai → 400 `VALIDATION_FAILED` có `errors.email` / `errors.password` / `errors.fullName` (TC-15).
-- [ ] Đăng nhập đúng → 200 `{ accessToken, expiresAt, user }`, cookie `cb_access` HttpOnly, Secure, SameSite=Strict, Path=/api; `/api/auth/me` 200 bằng cookie và bằng Bearer (TC-16).
-- [ ] Sai mật khẩu và email lạ → cùng 401 `INVALID_CREDENTIALS`, cùng body trừ `traceId` (TC-17).
-- [ ] Vượt `RateLimiting:AuthPermitPerMinute` → 429 `TOO_MANY_REQUESTS` + `Retry-After` (TC-18).
-- [ ] Token sửa chữ ký, token hết hạn (clock +61m), không token → 401 `UNAUTHORIZED` ProblemDetails (TC-19).
-- [ ] Logout → 204 và `Set-Cookie` xóa `cb_access` (TC-20).
-- [ ] `Jwt:SigningKey` thiếu hoặc < 32 byte → host không khởi động, message có `Jwt:SigningKey` (TC-21).
-- [ ] Seed admin từ `Seed:AdminEmail` + `Seed:AdminPassword`, không trùng khi khởi động lại; thiếu password → không tạo, log Warning (TC-22).
+- [x] Đăng ký hợp lệ → 201 `UserDto`, email đã chuẩn hóa, role `Customer`, DB lưu hash (TC-13).
+- [x] Email trùng khác hoa thường → 409 `EMAIL_TAKEN`, do unique index quyết định (TC-14).
+- [x] Dữ liệu sai → 400 `VALIDATION_FAILED` có `errors.email` / `errors.password` / `errors.fullName` (TC-15).
+- [x] Đăng nhập đúng → 200 `{ accessToken, expiresAt, user }`, cookie `cb_access` HttpOnly, Secure, SameSite=Strict, Path=/api; `/api/auth/me` 200 bằng cookie và bằng Bearer (TC-16).
+- [x] Sai mật khẩu và email lạ → cùng 401 `INVALID_CREDENTIALS`, cùng body trừ `traceId` (TC-17).
+- [x] Vượt `RateLimiting:AuthPermitPerMinute` → 429 `TOO_MANY_REQUESTS` + `Retry-After` (TC-18).
+- [x] Token sửa chữ ký, token hết hạn (clock +61m), không token → 401 `UNAUTHORIZED` ProblemDetails (TC-19).
+- [x] Logout → 204 và `Set-Cookie` xóa `cb_access` (TC-20).
+- [x] `Jwt:SigningKey` thiếu hoặc < 32 byte → host không khởi động, message có `Jwt:SigningKey` (TC-21).
+- [x] Seed admin từ `Seed:AdminEmail` + `Seed:AdminPassword`, không trùng khi khởi động lại; thiếu password → không tạo, log Warning (TC-22).
 
 ## Wiring
 - Adds: `AuthService`, `JwtTokenIssuer`, `PasswordHasher`, `DbErrorClassifier`, `AuthSetup.AddCinemaAuth`, `AuthController`.

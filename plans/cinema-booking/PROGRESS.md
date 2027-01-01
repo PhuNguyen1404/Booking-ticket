@@ -29,6 +29,16 @@ _Plan: `C:\Coding\Booking ticket\plans\cinema-booking\PLAN.md` · Host root: `C:
 | 2027-01-01 21:39 | group 1 | review | change-reviewer | FINDINGS (1 must-fix, 0 should-fix) in re-review; I1 then fixed in .gitattributes (formatting config only, not re-reviewed) |
 | 2027-01-01 21:39 | group 1 | group done | — | — |
 | 2027-01-01 21:48 | task-006 | dispatch | task-executor-pro | group 2, 1 in this wave |
+| 2027-01-01 21:54 | task-006 | todo | — | — |
+| 2027-01-01 21:54 | task-006 | dispatch (again) | task-executor-pro | group 2, 1 in this wave |
+| 2027-01-01 21:56 | task-006 | todo | — | — |
+| 2027-01-01 21:56 | task-006 | dispatch (again) | task-executor-pro | group 2, 1 in this wave |
+| 2027-01-01 22:00 | task-006 | implemented | — | planning gap, task-006: spec said property: target for record validation attributes; MVC needs them on constructor parameters (task-007 spec corrected, lesson added) |
+| 2027-01-01 22:01 | task-007 | dispatch | task-executor-pro | group 2, 1 in this wave |
+| 2027-01-01 22:03 | task-007 | implemented | — | — |
+| 2027-01-01 22:04 | group 2 | gate GREEN | — | run 1, 0 failures |
+| 2027-01-01 22:09 | group 2 | review | change-reviewer | CLEAN |
+| 2027-01-01 22:09 | group 2 | group done | — | — |
 
 ---
 
@@ -36,20 +46,20 @@ _Plan: `C:\Coding\Booking ticket\plans\cinema-booking\PLAN.md` · Host root: `C:
 
 _Script tự viết lại sau mỗi lần đổi trạng thái — đừng sửa tay._
 
-**Đang ở đâu** (2027-01-01 21:48)
+**Đang ở đâu** (2027-01-01 22:09)
 
-- Nhóm đang chạy: 2 / 4
-- Xong: task-001, task-002, task-003, task-004, task-005, task-015
+- Nhóm đang chạy: 3 / 4
+- Xong: task-001, task-002, task-003, task-004, task-005, task-006, task-007, task-015
 - Đã viết code, nhóm chưa kiểm xong: không
-- Đang làm dở / bị ngắt: task-006
-- Chưa làm: task-007, task-008, task-009, task-010, task-011, task-012, task-013, task-014
+- Đang làm dở / bị ngắt: không
+- Chưa làm: task-008, task-009, task-010, task-011, task-012, task-013, task-014
 - Bị chặn: không
 - Chờ người kiểm tay: không
 - Cách chạy đã chọn: Mode: by-group · UI check: none · Git: none (PLAN.md § Execution)
 
 **Việc kế tiếp**
 
-Làm tiếp: task-006 (Register, login, logout, me with JWT and cookie), task-007 (Admin: list auditoriums and create showtime with seats). Tiêu chí hoàn thành nằm trong `## Definition of Done` của từng spec.
+Làm tiếp: task-008 (Hold seats, booking reads and fake payment gateway), task-009 (Pay a booking with simulated payment), task-010 (Cancel a booking and sweep expired holds). Tiêu chí hoàn thành nằm trong `## Definition of Done` của từng spec.
 
 **File cần đọc (đường dẫn tuyệt đối)**
 
@@ -57,8 +67,9 @@ Làm tiếp: task-006 (Register, login, logout, me with JWT and cookie), task-00
 - `C:\Coding\Booking ticket\plans\cinema-booking\SYSTEM-CONTEXT.md`
 - `C:\Coding\Booking ticket\plans\cinema-booking\testcases.md`
 - `C:\Coding\Booking ticket\plans\cinema-booking\ISSUES.md`
-- `C:\Coding\Booking ticket\plans\cinema-booking\tasks\task-006.md`
-- `C:\Coding\Booking ticket\plans\cinema-booking\tasks\task-007.md`
+- `C:\Coding\Booking ticket\plans\cinema-booking\tasks\task-008.md`
+- `C:\Coding\Booking ticket\plans\cinema-booking\tasks\task-009.md`
+- `C:\Coding\Booking ticket\plans\cinema-booking\tasks\task-010.md`
 
 Đường dẫn trong spec tính từ: `C:\Coding\Booking ticket`
 

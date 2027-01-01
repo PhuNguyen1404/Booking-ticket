@@ -15,6 +15,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddApplication(builder.Configuration);
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddCinemaAuth(builder.Configuration);
+builder.Services.AddHostedService<CinemaBooking.Api.Background.BookingExpirySweeper>();
 
 var app = builder.Build();
 

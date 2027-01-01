@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useRef, useState } from 'react';
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { ApiError, apiFetch, isNotFound } from '../api/client';
 import type { BookingDto } from '../api/types';
 import { Countdown } from '../components/Countdown';
@@ -94,89 +94,116 @@ function BookingView({ bookingId }: { bookingId: string }) {
     cancel.mutate(undefined, actionDone);
   }
 
+  const statusTone = {
+    Pending: styles.statusPending,
+    Paid: styles.statusPaid,
+    Expired: styles.statusExpired,
+    Cancelled: styles.statusCancelled,
+  }[booking.status];
+
   return (
     <div className={styles.page}>
-      <h1>{booking.movieTitle}</h1>
+      <Link to="/me/bookings" className={styles.back}>
+        ← Vé của tôi
+      </Link>
       {/* A failed refetch keeps the last known booking on screen. */}
       {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
-      <dl className={styles.details}>
-        <dt>Phòng</dt>
-        <dd>{booking.auditoriumName}</dd>
-        <dt>Giờ chiếu</dt>
-        <dd>{formatDateTime(booking.startsAt)}</dd>
-        <dt>Ghế</dt>
-        <dd>{booking.seats.map((seat) => `${seat.row}${seat.number}`).join(', ')}</dd>
-        <dt>Tổng tiền</dt>
-        <dd>{formatVnd(booking.totalVnd)}</dd>
-        <dt>Trạng thái</dt>
-        <dd>{bookingStatusLabel(booking.status)}</dd>
-        {booking.refundStatus && (
-          <>
-            <dt>Hoàn tiền</dt>
-            <dd>{refundStatusLabel(booking.refundStatus)}</dd>
-          </>
-        )}
-        {isPending && (
-          <>
-            <dt>Thời gian giữ ghế</dt>
-            <dd>
-              <Countdown expiresAt={booking.expiresAt} onExpired={handleExpired} />
-            </dd>
-          </>
-        )}
-      </dl>
-
-      {holdOver && !expiredErrorShown && (
-        <p role="status" className={styles.error}>
-          Đã hết thời gian giữ ghế
-        </p>
-      )}
-      {pay.isSuccess && booking.status === 'Paid' && (
-        <p role="status" className={styles.message}>
-          Thanh toán thành công
-        </p>
-      )}
-
-      {(payable || pay.isError) && (
-        <div className={styles.actions}>
-          {payable && (
-            <>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={declined}
-                  disabled={busy || holdOver}
-                  onChange={(event) => setDeclined(event.target.checked)}
-                />{' '}
-                Mô phỏng thẻ bị từ chối
-              </label>
-              <button type="button" disabled={busy || holdOver} onClick={submitPayment}>
-                Thanh toán
-              </button>
-            </>
+      <article className={styles.ticket}>
+        <header className={styles.ticketHead}>
+          <p className={styles.eyebrow}>Vé xem phim</p>
+          <h1 className={styles.title}>{booking.movieTitle}</h1>
+          <span className={`${styles.status} ${statusTone}`}>
+            <span className="visually-hidden">Trạng thái: </span>
+            {bookingStatusLabel(booking.status)}
+          </span>
+        </header>
+        <dl className={styles.details}>
+          <div>
+            <dt>Phòng</dt>
+            <dd>{booking.auditoriumName}</dd>
+          </div>
+          <div>
+            <dt>Giờ chiếu</dt>
+            <dd>{formatDateTime(booking.startsAt)}</dd>
+          </div>
+          <div>
+            <dt>Ghế</dt>
+            <dd className={styles.seats}>{booking.seats.map((seat) => `${seat.row}${seat.number}`).join(', ')}</dd>
+          </div>
+          <div>
+            <dt>Tổng tiền</dt>
+            <dd className={styles.amount}>{formatVnd(booking.totalVnd)}</dd>
+          </div>
+          {booking.refundStatus && (
+            <div>
+              <dt>Hoàn tiền</dt>
+              <dd>{refundStatusLabel(booking.refundStatus)}</dd>
+            </div>
           )}
-          {pay.isError && (
-            <p role="alert" className={styles.error}>
-              {errorMessage(pay.error)}
+          {isPending && (
+            <div className={styles.timer}>
+              <dt>Thời gian giữ ghế</dt>
+              <dd>
+                <Countdown expiresAt={booking.expiresAt} onExpired={handleExpired} />
+              </dd>
+            </div>
+          )}
+        </dl>
+
+        <div className={styles.footer}>
+          {holdOver && !expiredErrorShown && (
+            <p role="status" className="notice notice-warning">
+              Đã hết thời gian giữ ghế
             </p>
           )}
-        </div>
-      )}
-
-      {(cancellable || cancel.isError) && (
-        <div className={styles.actions}>
-          {cancellable && (
-            <button type="button" disabled={busy} onClick={submitCancel}>
-              Hủy vé
-            </button>
-          )}
-          {cancel.isError && (
-            <p role="alert" className={styles.error}>
-              {errorMessage(cancel.error)}
+          {pay.isSuccess && booking.status === 'Paid' && (
+            <p role="status" className="notice notice-success">
+              Thanh toán thành công
             </p>
           )}
+
+          {(payable || pay.isError) && (
+            <div className={styles.actions}>
+              {payable && (
+                <>
+                  <label className={styles.simulate}>
+                    <input
+                      type="checkbox"
+                      checked={declined}
+                      disabled={busy || holdOver}
+                      onChange={(event) => setDeclined(event.target.checked)}
+                    />{' '}
+                    Mô phỏng thẻ bị từ chối
+                  </label>
+                  <button type="button" className={styles.pay} disabled={busy || holdOver} onClick={submitPayment}>
+                    Thanh toán
+                  </button>
+                </>
+              )}
+              {pay.isError && (
+                <p role="alert" className="notice notice-error">
+                  {errorMessage(pay.error)}
+                </p>
+              )}
+            </div>
+          )}
+
+          {(cancellable || cancel.isError) && (
+            <div className={styles.actions}>
+              {cancellable && (
+                <button type="button" className="btn-danger" disabled={busy} onClick={submitCancel}>
+                  Hủy vé
+                </button>
+              )}
+              {cancel.isError && (
+                <p role="alert" className="notice notice-error">
+                  {errorMessage(cancel.error)}
+                </p>
+              )}
+            </div>
+          )}
         </div>
-      )}
+      </article>
     </div>
   );
 }

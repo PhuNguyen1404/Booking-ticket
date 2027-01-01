@@ -7,6 +7,8 @@ import { parsePage } from '../lib/paging';
 import styles from './MoviesPage.module.css';
 
 const PAGE_SIZE = 12;
+// Poster backgrounds cycle through the palette so neighbouring cards differ.
+const POSTER_TONES = [styles.toneA, styles.toneB, styles.toneC, styles.toneD];
 
 export function MoviesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -25,34 +27,69 @@ export function MoviesPage() {
 
   return (
     <>
-      <h1>Phim</h1>
+      <section className={styles.hero} aria-labelledby="movies-heading">
+        <p className={styles.eyebrow}>Lịch chiếu 14 ngày tới</p>
+        <h1 id="movies-heading" className={styles.heroTitle}>
+          Phim đang chiếu
+        </h1>
+        <p className={styles.heroText}>Chọn phim, chọn ghế trên sơ đồ phòng và giữ chỗ trong 10 phút để thanh toán.</p>
+      </section>
+
       {items.length === 0 ? (
-        <p>Chưa có phim</p>
+        <p className="card">Chưa có phim</p>
       ) : (
         <ul className={styles.list}>
-          {items.map((movie) => (
+          {items.map((movie, index) => (
             <li key={movie.id} className={styles.card}>
-              <h2 className={styles.title}>
-                <Link to={`/movies/${movie.id}`}>{movie.title}</Link>
-              </h2>
-              <p className={styles.meta}>
-                {movie.genre} · {movie.durationMinutes} phút · {movie.ageRating}
-              </p>
+              <div className={`${styles.poster} ${POSTER_TONES[index % POSTER_TONES.length]}`} aria-hidden="true">
+                <span className={styles.initial}>{movie.title.trim().charAt(0)}</span>
+                <span className={styles.genreTag}>{movie.genre}</span>
+              </div>
+              <div className={styles.body}>
+                <h2 className={styles.title}>
+                  {/* The whole card is clickable through this link's stretched hit area. */}
+                  <Link to={`/movies/${movie.id}`} className={styles.link}>
+                    {movie.title}
+                  </Link>
+                </h2>
+                <p className={styles.meta}>
+                  <span className="badge">{movie.ageRating}</span>
+                  <span>{movie.durationMinutes} phút</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{movie.genre}</span>
+                </p>
+                <span className={styles.more} aria-hidden="true">
+                  Xem suất chiếu →
+                </span>
+              </div>
             </li>
           ))}
         </ul>
       )}
-      <nav className={styles.pager} aria-label="Phân trang">
-        <button type="button" disabled={page <= 1} onClick={() => setSearchParams({ page: String(page - 1) })}>
-          Trang trước
-        </button>
-        <span>
-          Trang {page} / {pageCount}
-        </span>
-        <button type="button" disabled={page >= pageCount} onClick={() => setSearchParams({ page: String(page + 1) })}>
-          Trang sau
-        </button>
-      </nav>
+
+      {pageCount > 1 && (
+        <nav className={styles.pager} aria-label="Phân trang">
+          <button
+            type="button"
+            className="btn-secondary"
+            disabled={page <= 1}
+            onClick={() => setSearchParams({ page: String(page - 1) })}
+          >
+            Trang trước
+          </button>
+          <span>
+            Trang {page} / {pageCount}
+          </span>
+          <button
+            type="button"
+            className="btn-secondary"
+            disabled={page >= pageCount}
+            onClick={() => setSearchParams({ page: String(page + 1) })}
+          >
+            Trang sau
+          </button>
+        </nav>
+      )}
     </>
   );
 }

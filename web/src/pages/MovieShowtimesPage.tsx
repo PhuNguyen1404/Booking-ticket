@@ -3,8 +3,9 @@ import { Link, useParams } from 'react-router';
 import { apiFetch } from '../api/client';
 import type { ShowtimeDto } from '../api/types';
 import { ErrorState, Loading } from '../components/QueryState';
-import { formatDate, formatDateTime } from '../lib/format';
+import { formatDate, formatTime, formatVnd } from '../lib/format';
 import { parseId } from '../lib/routeParams';
+import styles from './MovieShowtimesPage.module.css';
 import { NotFoundPage } from './NotFoundPage';
 
 // Keeps the order of the response, which is already sorted by start time.
@@ -37,24 +38,32 @@ function MovieShowtimes({ movieId }: { movieId: number }) {
 
   return (
     <>
+      <Link to="/" className={styles.back}>
+        ← Tất cả phim
+      </Link>
       <h1>Suất chiếu</h1>
+      <p className="muted">Chọn một suất để xem sơ đồ ghế. Giờ chiếu theo giờ Việt Nam.</p>
       {showtimes.data.length === 0 ? (
-        <p>Chưa có suất chiếu</p>
+        <p className="card">Chưa có suất chiếu</p>
       ) : (
-        groupByDay(showtimes.data).map(([day, list]) => (
-          <section key={day}>
-            <h2>{day}</h2>
-            <ul>
-              {list.map((showtime) => (
-                <li key={showtime.id}>
-                  <Link to={`/showtimes/${showtime.id}`}>
-                    {formatDateTime(showtime.startsAt)} · {showtime.auditoriumName}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
+        <div className={styles.days}>
+          {groupByDay(showtimes.data).map(([day, list]) => (
+            <section key={day} className={`card ${styles.day}`}>
+              <h2 className={styles.dayTitle}>{day}</h2>
+              <ul className={styles.slots}>
+                {list.map((showtime) => (
+                  <li key={showtime.id}>
+                    <Link to={`/showtimes/${showtime.id}`} className={styles.slot}>
+                      <span className={styles.time}>{formatTime(showtime.startsAt)}</span>
+                      <span className={styles.room}>{showtime.auditoriumName}</span>
+                      <span className={styles.price}>từ {formatVnd(showtime.basePriceVnd)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
       )}
     </>
   );

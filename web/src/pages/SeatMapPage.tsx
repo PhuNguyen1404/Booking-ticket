@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { ApiError, apiFetch, isNotFound } from '../api/client';
 import type { BookingDto, SeatDto, SeatMapDto } from '../api/types';
 import { useAuth } from '../auth/AuthContext';
@@ -11,6 +11,7 @@ import { formatDateTime, formatVnd } from '../lib/format';
 import { parseId } from '../lib/routeParams';
 import { keepAvailable, toggle, total, type Selection } from '../lib/seatSelection';
 import { NotFoundPage } from './NotFoundPage';
+import styles from './SeatMapPage.module.css';
 
 const SEAT_MAP_REFRESH_MS = 15_000;
 
@@ -113,24 +114,63 @@ function SeatMap({ showtimeId }: { showtimeId: number }) {
 
   return (
     <>
-      <h1>{movieTitle}</h1>
-      <p>
-        {auditoriumName} · {formatDateTime(startsAt)}
-      </p>
-      {seats.length === 0 ? (
-        <p>Suất chiếu chưa có ghế</p>
-      ) : (
-        <SeatGrid seats={seats} selected={selected} onToggle={toggleSeat} />
-      )}
-      {limitError && <p role="alert">{limitError}</p>}
-      {hold.isError && <p role="alert">{errorMessage(hold.error)}</p>}
-      {seatsTaken && !hold.isError && <p role="alert">{messageForCode('SEAT_UNAVAILABLE')}</p>}
-      <p aria-live="polite">
-        Đã chọn {selected.length} ghế · Tổng {formatVnd(total(selected, seats))}
-      </p>
-      <button type="button" disabled={selected.length === 0 || hold.isPending} onClick={holdSeats}>
-        Giữ ghế
-      </button>
+      <Link to="/" className={styles.back}>
+        ← Tất cả phim
+      </Link>
+      <header className={styles.heading}>
+        <h1 className={styles.title}>{movieTitle}</h1>
+        <p className={styles.info}>
+          <span className="badge">{auditoriumName}</span>
+          <span>{formatDateTime(startsAt)}</span>
+        </p>
+      </header>
+      <div className={styles.layout}>
+        <section className={`card ${styles.map}`} aria-label="Sơ đồ ghế">
+          {seats.length === 0 ? (
+            <p>Suất chiếu chưa có ghế</p>
+          ) : (
+            <SeatGrid seats={seats} selected={selected} onToggle={toggleSeat} />
+          )}
+        </section>
+        <aside className={`card ${styles.summary}`} aria-label="Ghế đã chọn">
+          <h2 className={styles.summaryTitle}>Ghế đã chọn</h2>
+          <p className={styles.chosen}>
+            {selected.length === 0
+              ? 'Chưa chọn ghế nào'
+              : seats
+                  .filter((seat) => selected.includes(seat.seatId))
+                  .map((seat) => `${seat.row}${seat.number}`)
+                  .join(', ')}
+          </p>
+          <p aria-live="polite" className={styles.total}>
+            Đã chọn {selected.length} ghế · Tổng {formatVnd(total(selected, seats))}
+          </p>
+          {limitError && (
+            <p role="alert" className="notice notice-warning">
+              {limitError}
+            </p>
+          )}
+          {hold.isError && (
+            <p role="alert" className="notice notice-error">
+              {errorMessage(hold.error)}
+            </p>
+          )}
+          {seatsTaken && !hold.isError && (
+            <p role="alert" className="notice notice-warning">
+              {messageForCode('SEAT_UNAVAILABLE')}
+            </p>
+          )}
+          <button
+            type="button"
+            className={styles.hold}
+            disabled={selected.length === 0 || hold.isPending}
+            onClick={holdSeats}
+          >
+            Giữ ghế
+          </button>
+          <p className={styles.hint}>Ghế được giữ 10 phút để bạn thanh toán.</p>
+        </aside>
+      </div>
     </>
   );
 }

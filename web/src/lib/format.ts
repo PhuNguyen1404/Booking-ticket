@@ -43,6 +43,11 @@ export function formatVnd(amountVnd: number): string {
   return vndFormat.format(amountVnd);
 }
 
+// IMDb's own notation: one decimal and a dot, also for whole scores.
+export function formatImdbRating(n: number): string {
+  return n.toFixed(1);
+}
+
 function formatWith(format: Intl.DateTimeFormat, iso: string): string {
   const date = new Date(iso);
   // Intl throws on an invalid date, which would take the whole page down.

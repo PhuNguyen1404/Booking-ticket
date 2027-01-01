@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router';
 import { apiFetch } from '../api/client';
 import type { MovieDto, Paged } from '../api/types';
 import { ErrorState, Loading } from '../components/QueryState';
+import { formatImdbRating } from '../lib/format';
 import { parsePage } from '../lib/paging';
 import styles from './MoviesPage.module.css';
 
@@ -52,14 +53,22 @@ export function MoviesPage() {
                     {movie.title}
                   </Link>
                 </h2>
+                {movie.description?.tagline && <p className={styles.tagline}>{movie.description.tagline}</p>}
                 <p className={styles.meta}>
                   <span className="badge">{movie.ageRating}</span>
+                  {movie.imdbRating !== null && <span className="badge">IMDb {formatImdbRating(movie.imdbRating)}</span>}
+                  {movie.releaseYear !== null && (
+                    <>
+                      <span>{movie.releaseYear}</span>
+                      <span aria-hidden="true">·</span>
+                    </>
+                  )}
                   <span>{movie.durationMinutes} phút</span>
                   <span aria-hidden="true">·</span>
                   <span>{movie.genre}</span>
                 </p>
                 <span className={styles.more} aria-hidden="true">
-                  Xem suất chiếu →
+                  Xem chi tiết →
                 </span>
               </div>
             </li>

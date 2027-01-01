@@ -12,7 +12,7 @@ Runtime:
 ## Domain map
 | Domain | Sở hữu | Entry point | Spec |
 | --- | --- | --- | --- |
-| Catalog | phim, phòng chiếu, ghế, suất chiếu | `/api/movies`, `/api/movies/{id}/showtimes`, `/api/showtimes/{id}/seats`, `/api/admin/*` | `docs/product-specs/requirements.md`, `docs/design-docs/erd.md` |
+| Catalog | phim (kèm mô tả JSON và dàn diễn viên), phòng chiếu, ghế, suất chiếu | `/api/movies`, `/api/movies/{id}`, `/api/movies/{id}/showtimes`, `/api/showtimes/{id}/seats`, `/api/admin/*` | `docs/product-specs/requirements.md`, `docs/design-docs/erd.md` |
 | Booking | giữ ghế, booking, trạng thái | `/api/bookings` (tạo, xem, danh sách của tôi) | `docs/design-docs/booking-states.md`, `docs/design-docs/seat-hold.md` |
 | Payment | thanh toán và hoàn tiền giả lập | `POST /api/bookings/{id}/pay`, `POST /api/bookings/{id}/cancel`, `IPaymentGateway` | `docs/design-docs/booking-states.md` |
 | Identity | người dùng, đăng ký, đăng nhập, JWT | `/api/auth/*` | `docs/SECURITY.md` |

@@ -10,7 +10,8 @@ cùng tranh một ghế**, thanh toán không bao giờ "mất tiền mà không
 
 **Khách hàng**
 - Đăng ký, đăng nhập, đăng xuất; phiên đăng nhập giữ bằng cookie an toàn (JWT, HttpOnly).
-- Xem danh sách phim, các suất chiếu trong 14 ngày tới của từng phim.
+- Xem danh sách phim và trang giới thiệu từng phim: thông tin, tóm tắt, chủ đề, điểm nổi bật, nhân vật và diễn viên,
+  các suất chiếu trong 14 ngày tới.
 - Xem sơ đồ ghế của một suất: ghế trống, đang được giữ, đã bán; ghế thường và ghế VIP với giá riêng.
 - Giữ tối đa 8 ghế trong 10 phút, có đồng hồ đếm ngược.
 - Thanh toán (giả lập), có thể mô phỏng thẻ bị từ chối để thử lại.
@@ -24,7 +25,8 @@ cùng tranh một ghế**, thanh toán không bao giờ "mất tiền mà không
 
 **Hệ thống**
 - Booking quá hạn giữ ghế tự chuyển sang "hết hạn" và nhả ghế cho người khác.
-- Dữ liệu mẫu: 4 phim, 2 phòng (80 và 72 ghế), suất chiếu 3 ngày tới, một tài khoản admin.
+- Dữ liệu mẫu: 10 phim đứng đầu IMDb Top 250 kèm tagline, tóm tắt, chủ đề, điểm nổi bật và dàn nhân vật/diễn viên
+  (mô tả tự viết bằng tiếng Việt), 2 phòng (80 và 72 ghế), suất chiếu 3 ngày tới, một tài khoản admin.
 
 ## Những điểm kỹ thuật đáng chú ý
 

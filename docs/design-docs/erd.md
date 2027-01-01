@@ -1,6 +1,6 @@
 # ERD — Cinema Booking
 
-Sơ đồ quan hệ thực thể của 9 bảng trong `SYSTEM-CONTEXT.md` § Schema. Tất cả khóa ngoại dùng `DeleteBehavior.Restrict`; thời gian là UTC; tiền là `bigint` VND.
+Sơ đồ quan hệ thực thể của 10 bảng: 9 bảng trong `SYSTEM-CONTEXT.md` § Schema và `MovieCastMembers`. Tất cả khóa ngoại dùng `DeleteBehavior.Restrict`; thời gian là UTC; tiền là `bigint` VND.
 
 ```mermaid
 erDiagram
@@ -15,11 +15,23 @@ erDiagram
     Movies {
         int Id PK
         string Title "tối đa 200"
-        string Description "tối đa 2000, nullable"
+        string OriginalTitle "tối đa 200, nullable"
+        int ReleaseYear "nullable"
+        string Director "tối đa 200, nullable"
+        decimal ImdbRating "decimal(3,1), nullable"
+        string Description "JSON: Tagline, Synopsis, Themes, Highlights; nullable"
         string Genre "tối đa 50"
         int DurationMinutes
         string AgeRating "tối đa 10"
         datetime CreatedAt
+    }
+    MovieCastMembers {
+        int Id PK
+        int MovieId FK, UK "UK cùng BillingOrder"
+        string ActorName "tối đa 100"
+        string CharacterName "tối đa 150"
+        string CharacterDescription "tối đa 500"
+        int BillingOrder UK "UK cùng MovieId"
     }
     Auditoriums {
         int Id PK
@@ -80,6 +92,7 @@ erDiagram
 
     Users ||--o{ Bookings : "đặt"
     Movies ||--o{ Showtimes : "được chiếu trong"
+    Movies ||--o{ MovieCastMembers : "có dàn diễn viên"
     Auditoriums ||--o{ Seats : "có"
     Auditoriums ||--o{ Showtimes : "tổ chức"
     Showtimes ||--o{ ShowtimeSeats : "có trạng thái ghế"
@@ -106,6 +119,7 @@ erDiagram
 10. **Seats 1–n BookingSeats** (`BookingSeats.SeatId` → `Seats.Id`). Một ghế có thể xuất hiện trong lịch sử của nhiều booking, qua nhiều suất chiếu.
 11. **Bookings 1–n Payments** (`Payments.BookingId` → `Bookings.Id`). Một booking có thể có nhiều lần thanh toán (ví dụ thanh toán bị từ chối rồi thành công, hoặc giao dịch hoàn tiền); mỗi giao dịch thuộc đúng một booking.
 12. **Showtimes 1–n BookingSeats** (`BookingSeats.ShowtimeId` → `Showtimes.Id`). Lưu suất chiếu ngay trên dòng lịch sử để truy vấn vé theo suất mà không cần đi qua `Bookings`; luôn bằng `Bookings.ShowtimeId` của booking đó.
+13. **Movies 1–n MovieCastMembers** (`MovieCastMembers.MovieId` → `Movies.Id`). Mỗi dòng là một nhân vật của phim cùng diễn viên đóng vai đó; một phim có thể chưa có dòng nào. Cặp `(MovieId, BillingOrder)` là duy nhất và `BillingOrder` quyết định thứ tự hiển thị.
 
 ### Vì sao có cả ShowtimeSeats và BookingSeats
 

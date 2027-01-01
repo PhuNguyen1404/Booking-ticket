@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 
+using CinemaBooking.Api.Auth;
 using CinemaBooking.Api.Errors;
 using CinemaBooking.Application;
 using CinemaBooking.Infrastructure;
@@ -13,6 +14,7 @@ builder.Services.AddCinemaProblemDetails();
 builder.Services.AddOpenApi();
 builder.Services.AddApplication(builder.Configuration);
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddCinemaAuth(builder.Configuration);
 
 var app = builder.Build();
 
@@ -20,6 +22,9 @@ await DatabaseInitializer.InitializeAsync(app.Services, CancellationToken.None);
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+app.UseRateLimiter();
+app.UseAuthentication();
+app.UseAuthorization();
 
 if (app.Environment.IsDevelopment())
 {

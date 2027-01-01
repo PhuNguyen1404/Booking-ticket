@@ -130,9 +130,9 @@ namespace CinemaBooking.Infrastructure.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Description")
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
+                    b.Property<string>("Director")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<int>("DurationMinutes")
                         .HasColumnType("int");
@@ -142,6 +142,17 @@ namespace CinemaBooking.Infrastructure.Persistence.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<decimal?>("ImdbRating")
+                        .HasPrecision(3, 1)
+                        .HasColumnType("decimal(3,1)");
+
+                    b.Property<string>("OriginalTitle")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int?>("ReleaseYear")
+                        .HasColumnType("int");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -150,6 +161,43 @@ namespace CinemaBooking.Infrastructure.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Movies");
+                });
+
+            modelBuilder.Entity("CinemaBooking.Domain.Entities.MovieCastMember", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ActorName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("BillingOrder")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CharacterDescription")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("CharacterName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<int>("MovieId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MovieId", "BillingOrder")
+                        .IsUnique();
+
+                    b.ToTable("MovieCastMembers");
                 });
 
             modelBuilder.Entity("CinemaBooking.Domain.Entities.Payment", b =>
@@ -368,6 +416,52 @@ namespace CinemaBooking.Infrastructure.Persistence.Migrations
                     b.Navigation("Seat");
                 });
 
+            modelBuilder.Entity("CinemaBooking.Domain.Entities.Movie", b =>
+                {
+                    b.OwnsOne("CinemaBooking.Domain.Entities.MovieDescription", "Description", b1 =>
+                        {
+                            b1.Property<int>("MovieId");
+
+                            b1.PrimitiveCollection<string>("Highlights")
+                                .IsRequired();
+
+                            b1.Property<string>("Synopsis")
+                                .IsRequired()
+                                .HasMaxLength(2000);
+
+                            b1.Property<string>("Tagline")
+                                .IsRequired()
+                                .HasMaxLength(200);
+
+                            b1.PrimitiveCollection<string>("Themes")
+                                .IsRequired();
+
+                            b1.HasKey("MovieId");
+
+                            b1.ToTable("Movies");
+
+                            b1
+                                .ToJson("Description")
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.WithOwner()
+                                .HasForeignKey("MovieId");
+                        });
+
+                    b.Navigation("Description");
+                });
+
+            modelBuilder.Entity("CinemaBooking.Domain.Entities.MovieCastMember", b =>
+                {
+                    b.HasOne("CinemaBooking.Domain.Entities.Movie", "Movie")
+                        .WithMany("Cast")
+                        .HasForeignKey("MovieId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Movie");
+                });
+
             modelBuilder.Entity("CinemaBooking.Domain.Entities.Payment", b =>
                 {
                     b.HasOne("CinemaBooking.Domain.Entities.Booking", "Booking")
@@ -447,6 +541,8 @@ namespace CinemaBooking.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("CinemaBooking.Domain.Entities.Movie", b =>
                 {
+                    b.Navigation("Cast");
+
                     b.Navigation("Showtimes");
                 });
 

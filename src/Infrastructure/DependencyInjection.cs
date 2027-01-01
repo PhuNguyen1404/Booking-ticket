@@ -1,5 +1,6 @@
 using CinemaBooking.Application.Abstractions;
 using CinemaBooking.Infrastructure.Auth;
+using CinemaBooking.Infrastructure.Payments;
 using CinemaBooking.Infrastructure.Persistence;
 
 using Microsoft.EntityFrameworkCore;
@@ -45,6 +46,7 @@ public static class DependencyInjection
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
         services.AddSingleton<ITokenIssuer, JwtTokenIssuer>();
         services.AddSingleton<IDbErrorClassifier, DbErrorClassifier>();
+        services.AddSingleton<IPaymentGateway, FakePaymentGateway>();
 
         return services;
     }

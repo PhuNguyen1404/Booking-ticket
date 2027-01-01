@@ -2,6 +2,7 @@
 
 Mục lục của `docs/`. Mỗi dòng là một file.
 
+- `getting-started.md`: cài đặt và chạy API, web, test; dùng SQL Server.
 - `product-specs/requirements.md`: yêu cầu sản phẩm (tiếng Anh) và phạm vi.
 - `design-docs/erd.md`: sơ đồ quan hệ các bảng, và giải thích từng quan hệ.
 - `design-docs/booking-states.md`: sơ đồ trạng thái booking (`Pending → Paid / Expired / Cancelled`) và hoàn tiền.

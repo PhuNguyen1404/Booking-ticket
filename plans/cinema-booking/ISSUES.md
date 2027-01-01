@@ -43,3 +43,10 @@
 | I20 | nit | `SeatGrid.module.css` viết cứng màu thay vì token | note | `web/src/components/SeatGrid.module.css`, `web/src/index.css` | thêm token (vd `--color-vip`, `--color-seat-border`) vào `index.css`, dùng trong SeatGrid | fixed |
 | I21 | nit | `apiFetch` không có timeout → API treo làm nút và spinner khóa mãi (C-3) | note | `web/src/api/client.ts`, `client.test.ts`, `web/src/lib/errorMessages.ts` | timeout 15 s (gộp với `signal` của người gọi); hết giờ → `ApiError{code:'TIMEOUT', status:0, retryable:true}`; câu `Máy chủ phản hồi quá lâu, vui lòng thử lại`; test | fixed |
 | — | left | Thông báo field của server bằng tiếng Anh; đăng ký thành công nhưng tự đăng nhập lỗi; khóa nút Thanh toán theo đồng hồ máy khách; giới hạn 8 ghế/30 phút viết cứng ở web | notes | — | để lại: đúng spec hoặc cần đổi hợp đồng API; ghi trong báo cáo | left |
+
+## UI check · 2027-01-02 (chạy tay trong trình duyệt tích hợp)
+
+| id | severity | root cause | seen as | where | fix | status |
+|---|---|---|---|---|---|---|
+| U1 | should-fix | Sơ đồ ghế tự tải lại (15 s) bỏ ghế đang chọn mà người khác vừa giữ nhưng không báo → chọn A1+G1, bấm Giữ ghế, nhận booking chỉ có G1 | UI check task-012 bước 5 | `web/src/pages/SeatMapPage.tsx` | khi lần tải lại bỏ ghế đang chọn, hiện `Một số ghế vừa có người giữ, vui lòng chọn lại` (`messageForCode('SEAT_UNAVAILABLE')`), ẩn khi chọn lại; test trong `SeatMapPage.test.tsx` | fixed |
+| U2 | should-fix | `isPending` chỉ đổi sau lần render kế → bấm đúp **Thanh toán** gửi 2 request (DB: 1 Succeeded + 1 Refunded); **Giữ ghế** và **Hủy vé** cùng rủi ro | UI check task-013 bước 2 | `web/src/pages/BookingPage.tsx`, `web/src/pages/SeatMapPage.tsx` | cờ `useRef` chặn lần gửi thứ hai tới khi request trước xong; test bấm đúp cho giữ ghế và thanh toán | fixed |

@@ -6,7 +6,17 @@ import { AdminShowtimePage } from './AdminShowtimePage';
 const ADMIN = { id: 1, email: 'admin@cinema.local', fullName: 'Admin', role: 'Admin' };
 const AUDITORIUMS = 'GET /api/admin/auditoriums';
 const MOVIES = 'GET /api/movies?page=1&pageSize=50';
-const MOVIE = { id: 3, title: 'Phim A', description: null, genre: 'Drama', durationMinutes: 100, ageRating: 'P' };
+const MOVIE = {
+  id: 3,
+  title: 'Phim A',
+  description: null,
+  genre: 'Drama',
+  durationMinutes: 100,
+  ageRating: 'P',
+  originalTitle: null,
+  releaseYear: null,
+  imdbRating: null,
+};
 
 afterEach(() => {
   vi.unstubAllGlobals();

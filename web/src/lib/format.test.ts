@@ -1,4 +1,11 @@
-import { formatDate } from './format';
+import { formatDate, formatImdbRating } from './format';
+
+describe('formatImdbRating', () => {
+  it('always shows one decimal with a dot', () => {
+    expect(formatImdbRating(9.3)).toBe('9.3');
+    expect(formatImdbRating(9)).toBe('9.0');
+  });
+});
 
 describe('formatDate', () => {
   it('uses the Vietnam date, which can be the next day in UTC terms', () => {

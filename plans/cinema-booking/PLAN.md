@@ -69,9 +69,9 @@ trạng thái, migration đầu tiên, dữ liệu mẫu.
 | task-015 | Write the agent harness and durable docs (CLAUDE.md, ARCHITECTURE.md, init.ps1, docs) | — | 1 | — | haiku | low | none | done |
 | task-006 | Register, login, logout, me with JWT and cookie | — | 2 | task-005 | sonnet | high | none | done |
 | task-007 | Admin: list auditoriums and create showtime with seats | — | 2 | task-006 | sonnet | high | none | done |
-| task-008 | Hold seats, booking reads and fake payment gateway | — | 3 | task-007 | sonnet | high | none | todo |
-| task-009 | Pay a booking with simulated payment | — | 3 | task-008 | sonnet | high | none | todo |
-| task-010 | Cancel a booking and sweep expired holds | — | 3 | task-008 | sonnet | high | none | todo |
+| task-008 | Hold seats, booking reads and fake payment gateway | — | 3 | task-007 | sonnet | high | none | done |
+| task-009 | Pay a booking with simulated payment | — | 3 | task-008 | sonnet | high | none | done |
+| task-010 | Cancel a booking and sweep expired holds | — | 3 | task-008 | sonnet | high | none | done |
 | task-011 | Web scaffold, API client, auth and routing | — | 4 | task-010 | sonnet | low | none | todo |
 | task-012 | Web: movies, showtimes, seat map and hold | — | 4 | task-011 | sonnet | low | none | todo |
 | task-013 | Web: booking page with pay/cancel and my bookings | — | 4 | task-011 | sonnet | low | none | todo |
@@ -91,8 +91,8 @@ trạng thái, migration đầu tiên, dữ liệu mẫu.
 - [x] Demonstrable: đăng ký → đăng nhập → `/me`; admin seed tạo được suất chiếu có ghế (TC-13…TC-27).
 
 ### Group 3 — Đặt vé: giữ ghế, thanh toán, hủy, hết hạn
-- [ ] Reachable: `POST /api/bookings`, `/pay`, `/cancel`, `GET /api/bookings/{id}`, `/mine`; sweeper chạy trong host.
-- [ ] Demonstrable: TC-28…TC-50 xanh (TC-35 skip khi không có SQL Server).
+- [x] Reachable: `POST /api/bookings`, `/pay`, `/cancel`, `GET /api/bookings/{id}`, `/mine`; sweeper chạy trong host.
+- [x] Demonstrable: TC-28…TC-50 xanh (TC-35 skip khi không có SQL Server).
 
 ### Group 4 — Giao diện React
 - [ ] Reachable: `npm run dev` trong `web/` → http://localhost:5173, gọi API thật qua proxy.

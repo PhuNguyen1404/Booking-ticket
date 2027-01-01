@@ -12,7 +12,7 @@ files:
 model: sonnet
 risk: high
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
@@ -20,13 +20,13 @@ Thanh toán giả lập cho booking `Pending`: chỉ thành công khi mọi gh�
 tiền của một thanh toán không thành vé; gửi lặp không trừ tiền hai lần.
 
 ## Definition of Done
-- [ ] Thành công → 200 `Paid`, `paidAt` = now; ghế `Booked`, `HeldUntil` null; đúng 1 payment `Succeeded` = `totalVnd` (TC-36).
-- [ ] `Declined` → 402 `PAYMENT_DECLINED`; booking `Pending`, ghế `Held`; 1 payment `Declined`; trả lại với Success → 200 (TC-37).
-- [ ] Hết hạn trước khi trả → 409 `BOOKING_EXPIRED`, `ChargeCount` = 0 (TC-38).
-- [ ] Hết hạn trong lúc charge (ghế bị người khác giữ lại) → 409 `BOOKING_EXPIRED`; `RefundCount` = 1; payment `Refunded`; booking không `Paid` (TC-39).
-- [ ] Trả lần hai khi đã `Paid` → 200, `ChargeCount` vẫn 1, 1 payment `Succeeded` (TC-40).
-- [ ] Booking `Cancelled` → 409 `BOOKING_NOT_PENDING`; của người khác → 404 (TC-41).
-- [ ] Cổng ném lỗi hoặc quá `PaymentTimeoutSeconds` → 502 `PAYMENT_PROVIDER_ERROR`, `retryable` true; booking `Pending`; không payment `Succeeded` (TC-42).
+- [x] Thành công → 200 `Paid`, `paidAt` = now; ghế `Booked`, `HeldUntil` null; đúng 1 payment `Succeeded` = `totalVnd` (TC-36).
+- [x] `Declined` → 402 `PAYMENT_DECLINED`; booking `Pending`, ghế `Held`; 1 payment `Declined`; trả lại với Success → 200 (TC-37).
+- [x] Hết hạn trước khi trả → 409 `BOOKING_EXPIRED`, `ChargeCount` = 0 (TC-38).
+- [x] Hết hạn trong lúc charge (ghế bị người khác giữ lại) → 409 `BOOKING_EXPIRED`; `RefundCount` = 1; payment `Refunded`; booking không `Paid` (TC-39).
+- [x] Trả lần hai khi đã `Paid` → 200, `ChargeCount` vẫn 1, 1 payment `Succeeded` (TC-40).
+- [x] Booking `Cancelled` → 409 `BOOKING_NOT_PENDING`; của người khác → 404 (TC-41).
+- [x] Cổng ném lỗi hoặc quá `PaymentTimeoutSeconds` → 502 `PAYMENT_PROVIDER_ERROR`, `retryable` true; booking `Pending`; không payment `Succeeded` (TC-42).
 
 ## Wiring
 - Adds: `BookingPaymentService : IBookingPaymentService, IApplicationService`; `BookingPaymentsController`.
@@ -58,8 +58,8 @@ Lý do thứ tự (đặt comment ngắn): không giữ transaction khi gọi m�
 Hạn chế đã chấp nhận (comment): timeout khi charge có thể đã trừ tiền ở nhà cung cấp thật — cổng giả không gặp.
 
 **Test** (`ScriptedPaymentGateway.Install(factory)` trước `CreateClient`):
-- TC-39: `OnCharge` = advance `factory.Clock` 11 phút, dùng client user khác POST `/api/bookings` giữ cùng ghế (phải 201), rồi trả thành công.
-- TC-42: `OnCharge` ném `TimeoutException`; và một test `OnCharge` = `Task.Delay(Timeout.Infinite, ct)` với `Booking:PaymentTimeoutSeconds=1`.
+- TC-39: đặt clock tới `ExpiresAt` − 3 s trước khi trả; `OnCharge` = advance 4 s (vượt hạn giữ nhưng chưa tới timeout charge), dùng client user khác POST `/api/bookings` giữ cùng ghế (phải 201), rồi trả thành công.
+- TC-42: `OnCharge` ném `TimeoutException`; và cổng treo (tôn trọng hoặc bỏ qua token) rồi `factory.Clock.Advance` quá `PaymentTimeoutSeconds` — timeout chạy theo `TimeProvider` qua `PaymentGatewayCalls` (ISSUES I6), không chờ đồng hồ thật.
 - Đếm payment bằng `factory.ExecuteDbAsync`.
 
 ## Constraints / Do NOT touch

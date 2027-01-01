@@ -39,6 +39,17 @@ _Plan: `C:\Coding\Booking ticket\plans\cinema-booking\PLAN.md` · Host root: `C:
 | 2027-01-01 22:04 | group 2 | gate GREEN | — | run 1, 0 failures |
 | 2027-01-01 22:09 | group 2 | review | change-reviewer | CLEAN |
 | 2027-01-01 22:09 | group 2 | group done | — | — |
+| 2027-01-01 22:11 | task-008 | dispatch | task-executor-pro | group 3, 1 in this wave |
+| 2027-01-01 22:15 | task-008 | implemented | — | — |
+| 2027-01-01 22:15 | task-009 | dispatch | task-executor-pro | group 3, 2 in this wave |
+| 2027-01-01 22:15 | task-010 | dispatch | task-executor-pro | group 3, 2 in this wave |
+| 2027-01-01 22:17 | task-009 | implemented | — | — |
+| 2027-01-01 22:17 | task-010 | implemented | — | — |
+| 2027-01-01 22:19 | group 3 | gate GREEN | — | run 1, 0 failures |
+| 2027-01-01 22:38 | group 3 | fix round 1 | group-fixer | — |
+| 2027-01-01 22:39 | group 3 | gate GREEN | — | run 2, 0 failures |
+| 2027-01-01 22:40 | group 3 | review | change-reviewer | CLEAN |
+| 2027-01-01 22:40 | group 3 | group done | — | — |
 
 ---
 
@@ -46,20 +57,20 @@ _Plan: `C:\Coding\Booking ticket\plans\cinema-booking\PLAN.md` · Host root: `C:
 
 _Script tự viết lại sau mỗi lần đổi trạng thái — đừng sửa tay._
 
-**Đang ở đâu** (2027-01-01 22:09)
+**Đang ở đâu** (2027-01-01 22:40)
 
-- Nhóm đang chạy: 3 / 4
-- Xong: task-001, task-002, task-003, task-004, task-005, task-006, task-007, task-015
+- Nhóm đang chạy: 4 / 4
+- Xong: task-001, task-002, task-003, task-004, task-005, task-006, task-007, task-008, task-009, task-010, task-015
 - Đã viết code, nhóm chưa kiểm xong: không
 - Đang làm dở / bị ngắt: không
-- Chưa làm: task-008, task-009, task-010, task-011, task-012, task-013, task-014
+- Chưa làm: task-011, task-012, task-013, task-014
 - Bị chặn: không
 - Chờ người kiểm tay: không
 - Cách chạy đã chọn: Mode: by-group · UI check: none · Git: none (PLAN.md § Execution)
 
 **Việc kế tiếp**
 
-Làm tiếp: task-008 (Hold seats, booking reads and fake payment gateway), task-009 (Pay a booking with simulated payment), task-010 (Cancel a booking and sweep expired holds). Tiêu chí hoàn thành nằm trong `## Definition of Done` của từng spec.
+Làm tiếp: task-011 (Web scaffold, API client, auth and routing), task-012 (Web: movies, showtimes, seat map and hold), task-013 (Web: booking page with pay/cancel and my bookings). Tiêu chí hoàn thành nằm trong `## Definition of Done` của từng spec.
 
 **File cần đọc (đường dẫn tuyệt đối)**
 
@@ -67,9 +78,10 @@ Làm tiếp: task-008 (Hold seats, booking reads and fake payment gateway), task
 - `C:\Coding\Booking ticket\plans\cinema-booking\SYSTEM-CONTEXT.md`
 - `C:\Coding\Booking ticket\plans\cinema-booking\testcases.md`
 - `C:\Coding\Booking ticket\plans\cinema-booking\ISSUES.md`
-- `C:\Coding\Booking ticket\plans\cinema-booking\tasks\task-008.md`
-- `C:\Coding\Booking ticket\plans\cinema-booking\tasks\task-009.md`
-- `C:\Coding\Booking ticket\plans\cinema-booking\tasks\task-010.md`
+- `C:\Coding\Booking ticket\plans\cinema-booking\tasks\task-011.md`
+- `C:\Coding\Booking ticket\plans\cinema-booking\tasks\task-012.md`
+- `C:\Coding\Booking ticket\plans\cinema-booking\tasks\task-013.md`
+- `C:\Coding\Booking ticket\plans\cinema-booking\tasks\task-014.md`
 
 Đường dẫn trong spec tính từ: `C:\Coding\Booking ticket`
 

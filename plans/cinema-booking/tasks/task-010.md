@@ -17,21 +17,21 @@ files:
 model: sonnet
 risk: high
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
 Hủy booking (đang giữ hoặc đã thanh toán, có hoàn tiền) và dọn định kỳ các booking hết hạn để nhả ghế.
 
 ## Definition of Done
-- [ ] Hủy `Pending` còn hạn → 200 `Cancelled`, `cancelledAt`; ghế `Available`, `BookingId`/`HeldUntil` null (TC-43).
-- [ ] Hủy `Paid` khi còn ≥ `CancelCutoffMinutes` trước giờ chiếu → 200 `Cancelled`, `refundStatus` `Refunded`; ghế `Available`; payment `Refunded`; `RefundCount` 1 (TC-44).
-- [ ] Còn 29 phút → 409 `CANCEL_WINDOW_CLOSED`, không đổi gì (TC-45).
-- [ ] Hủy lần hai → 200 `Cancelled`, `RefundCount` vẫn 1 (TC-46).
-- [ ] Refund trả `Succeeded=false` → 200 `Cancelled`, `refundStatus` `Pending`; payment `RefundPending`; log Warning có bookingId (TC-47).
-- [ ] Hủy `Pending` đã hết hạn → 409 `BOOKING_EXPIRED` (TC-48).
-- [ ] `ExpireOverdueAsync`: booking quá hạn → `Expired`, ghế giữ quá hạn → `Available`, ghế đã bị người khác giữ lại (còn hạn) không đổi; chạy lần hai trả 0 (TC-49).
-- [ ] Sweeper: vòng 1 service ném → log Error, vòng 2 vẫn gọi service (TC-50).
+- [x] Hủy `Pending` còn hạn → 200 `Cancelled`, `cancelledAt`; ghế `Available`, `BookingId`/`HeldUntil` null (TC-43).
+- [x] Hủy `Paid` khi còn ≥ `CancelCutoffMinutes` trước giờ chiếu → 200 `Cancelled`, `refundStatus` `Refunded`; ghế `Available`; payment `Refunded`; `RefundCount` 1 (TC-44).
+- [x] Còn 29 phút → 409 `CANCEL_WINDOW_CLOSED`, không đổi gì (TC-45).
+- [x] Hủy lần hai → 200 `Cancelled`, `RefundCount` vẫn 1 (TC-46).
+- [x] Refund trả `Succeeded=false` → 200 `Cancelled`, `refundStatus` `Pending`; payment `RefundPending`; log Warning có bookingId (TC-47).
+- [x] Hủy `Pending` đã hết hạn → 409 `BOOKING_EXPIRED` (TC-48).
+- [x] `ExpireOverdueAsync`: booking quá hạn → `Expired`, ghế giữ quá hạn → `Available`, ghế đã bị người khác giữ lại (còn hạn) không đổi; chạy lần hai trả 0 (TC-49).
+- [x] Sweeper: vòng 1 service ném → log Error, vòng 2 vẫn gọi service (TC-50).
 
 ## Wiring
 - Adds: `BookingCancellationService`, `BookingExpiryService` (cả hai `IApplicationService`), `BookingCancellationsController`, `BookingExpirySweeper`.
@@ -64,7 +64,7 @@ An toàn khi nhiều instance chạy cùng lúc (điều kiện trong WHERE) —
 - `ExpirySweepEnabled == false` → `LogInformation` và return.
 - `using var timer = new PeriodicTimer(TimeSpan.FromSeconds(ExpirySweepSeconds), timeProvider);`
   `while (await timer.WaitForNextTickAsync(stoppingToken))` { tạo scope, `ExpireOverdueAsync(stoppingToken)`; > 0 → `LogInformation`;
-  `catch (Exception ex) when (ex is not OperationCanceledException)` → `LogError(ex, …)` và tiếp tục }.
+  `catch (Exception ex) when (!stoppingToken.IsCancellationRequested)` (ISSUES I7) → `LogError(ex, …)` và tiếp tục }.
 
 **Test**:
 - Cancel: dùng `ScriptedPaymentGateway.Install`; tạo suất now+2h (TC-44) và now+29m… (TC-45: tạo suất now+1d, trả tiền, rồi `Clock.Advance` tới còn 29 phút). TC-47: `OnRefund` trả `new PaymentResult(false, null, "refund_failed")`.

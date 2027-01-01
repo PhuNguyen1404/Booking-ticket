@@ -68,7 +68,7 @@ Giờ trong test luôn là `FakeTimeProvider` của `CinemaApiFactory` (bắt đ
 | TC-36 | Thanh toán thành công | Booking `Pending` còn hạn | POST `/pay` `{}` | 200 `Paid`, `paidAt`=now; ghế `Booked`; 1 payment `Succeeded` số tiền = `totalVnd` | commands |
 | TC-37 | Thẻ bị từ chối | Booking `Pending` | POST `/pay` `{ "simulateOutcome": "Declined" }` | 402 `PAYMENT_DECLINED`; booking vẫn `Pending`, ghế vẫn `Held`; 1 payment `Declined`; thanh toán lại Success → 200 | commands |
 | TC-38 | Hết hạn trước khi trả | Clock +11m | POST `/pay` | 409 `BOOKING_EXPIRED`; cổng thanh toán KHÔNG được gọi | commands |
-| TC-39 | Hết hạn trong lúc trả | Cổng giả tăng clock +11m và cho user khác giữ lại ghế trong `ChargeAsync` | POST `/pay` | 409 `BOOKING_EXPIRED`; `RefundAsync` được gọi đúng 1 lần; payment `Refunded`; booking không `Paid`; ghế thuộc user kia | commands |
+| TC-39 | Hết hạn trong lúc trả | Clock ở `ExpiresAt` − 3 s; cổng giả tăng clock 4 s và cho user khác giữ lại ghế trong `ChargeAsync` | POST `/pay` | 409 `BOOKING_EXPIRED`; `RefundAsync` được gọi đúng 1 lần; payment `Refunded`; booking không `Paid`; ghế thuộc user kia | commands |
 | TC-40 | Trả hai lần | Booking đã `Paid` | POST `/pay` lần 2 | 200 `Paid`; vẫn chỉ 1 payment `Succeeded`, cổng không bị gọi lần 2 | commands |
 | TC-41 | Trạng thái không cho trả | Booking `Cancelled`; booking của user khác | POST `/pay` | 409 `BOOKING_NOT_PENDING`; 404 `NOT_FOUND` | commands |
 | TC-42 | Cổng thanh toán lỗi/timeout | Cổng giả ném `TimeoutException` / quá `PaymentTimeoutSeconds` | POST `/pay` | 502 `PAYMENT_PROVIDER_ERROR`, `retryable`=true; booking vẫn `Pending`; không payment `Succeeded` | commands |

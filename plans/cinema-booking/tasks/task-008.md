@@ -20,7 +20,7 @@ files:
 model: sonnet
 risk: high
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
@@ -28,14 +28,14 @@ Giữ ghế 10 phút một cách an toàn khi nhiều người tranh cùng ghế
 thanh toán giả lập mà task-009 và task-010 dùng.
 
 ## Definition of Done
-- [ ] Giữ 2 ghế trống → 201 + `Location: /api/bookings/{id}`; `Pending`, `expiresAt` = now + `HoldMinutes`, `totalVnd` = tổng giá; ghế `Held` có `BookingId`, `HeldUntil`; 2 dòng `BookingSeats` (TC-28).
-- [ ] 0 ghế, > `MaxSeatsPerBooking`, id trùng, ghế không thuộc suất → 400 `VALIDATION_FAILED` (`errors.seatIds`), không ghế nào đổi (TC-29).
-- [ ] Có ghế đang bị giữ → 409 `SEAT_UNAVAILABLE`, `retryable` true, `unavailableSeatIds` đúng; các ghế còn lại không đổi; không còn booking nào được tạo (TC-30).
-- [ ] Ghế giữ đã hết hạn thì người khác giữ được; booking cũ đọc ra `Expired` (TC-31).
-- [ ] Suất đã bắt đầu → 409 `SHOWTIME_CLOSED`; suất không có → 404; không đăng nhập → 401 (TC-32).
-- [ ] GET `/api/bookings/{id}`: chủ → 200 đủ ghế và trạng thái hiệu lực; người khác → 404 (TC-33).
-- [ ] GET `/api/bookings/mine` phân trang, mới nhất trước, chỉ của mình (TC-34).
-- [ ] `[SqlServerFact]` 20 request song song giữ cùng ghế: đúng 1 × 201, 19 × 409, không 500; Skip khi thiếu `CINEMABOOKING_TEST_SQLSERVER` (TC-35).
+- [x] Giữ 2 ghế trống → 201 + `Location: /api/bookings/{id}`; `Pending`, `expiresAt` = now + `HoldMinutes`, `totalVnd` = tổng giá; ghế `Held` có `BookingId`, `HeldUntil`; 2 dòng `BookingSeats` (TC-28).
+- [x] 0 ghế, > `MaxSeatsPerBooking`, id trùng, ghế không thuộc suất → 400 `VALIDATION_FAILED` (`errors.seatIds`), không ghế nào đổi (TC-29).
+- [x] Có ghế đang bị giữ → 409 `SEAT_UNAVAILABLE`, `retryable` true, `unavailableSeatIds` đúng; các ghế còn lại không đổi; không còn booking nào được tạo (TC-30).
+- [x] Ghế giữ đã hết hạn thì người khác giữ được; booking cũ đọc ra `Expired` (TC-31).
+- [x] Suất đã bắt đầu → 409 `SHOWTIME_CLOSED`; suất không có → 404; không đăng nhập → 401 (TC-32).
+- [x] GET `/api/bookings/{id}`: chủ → 200 đủ ghế và trạng thái hiệu lực; người khác → 404 (TC-33).
+- [x] GET `/api/bookings/mine` phân trang, mới nhất trước, chỉ của mình (TC-34).
+- [x] `[SqlServerFact]` 20 request song song giữ cùng ghế: đúng 1 × 201, 19 × 409, không 500; Skip khi thiếu `CINEMABOOKING_TEST_SQLSERVER` (TC-35).
 
 ## Wiring
 - Adds: `BookingService : IBookingService, IApplicationService`; `BookingQueries`; `IPaymentGateway` + `FakePaymentGateway`; `BookingsController`.
@@ -45,7 +45,7 @@ thanh toán giả lập mà task-009 và task-010 dùng.
 ## Context
 **DTO** (`BookingDtos.cs`): `HoldSeatsRequest(int ShowtimeId, int[] SeatIds)` (`[Required]` cả hai);
 `BookingDto`, `BookingSeatDto(int SeatId, string Row, int Number, long PriceVnd)`, `BookingSummaryDto` đúng § Contracts;
-`RefundStatus` là `string?` (`"Pending"` khi payment mới nhất `RefundPending`, `"Refunded"` khi `Refunded`, còn lại null).
+`RefundStatus` là `string?`, chỉ có giá trị khi trạng thái hiệu lực là `Cancelled`: còn payment `RefundPending` → `"Pending"`, có `Refunded` → `"Refunded"`, còn lại null (không dựa vào thứ tự `CreatedAt`; ISSUES I8).
 
 **BookingQueries.GetDtoAsync** (một chỗ duy nhất dựng `BookingDto`): lọc `Id == bookingId && UserId == userId`,
 `AsNoTracking`, project `Showtime.Movie.Title`, `Showtime.Auditorium.Name`, `Showtime.StartsAt`, ghế từ `BookingSeats`

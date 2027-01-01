@@ -20,6 +20,11 @@ const MESSAGES = new Map<string, string>([
   ['VALIDATION_FAILED', 'Dữ liệu không hợp lệ'],
 ]);
 
+// For a situation the client notices itself, with the same words the server's code would get.
+export function messageForCode(code: string): string {
+  return MESSAGES.get(code) ?? 'Máy chủ gặp lỗi, vui lòng thử lại';
+}
+
 export function errorMessage(err: unknown): string {
   if (!(err instanceof ApiError)) return 'Đã có lỗi xảy ra';
 

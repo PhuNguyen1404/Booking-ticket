@@ -11,42 +11,60 @@ export function Layout() {
   return (
     <>
       <header className={styles.header}>
-        <nav className={styles.nav}>
-          <NavLink to="/" end>
-            Phim
-          </NavLink>
-          {user && <NavLink to="/me/bookings">Vé của tôi</NavLink>}
-          {user?.role === 'Admin' && <NavLink to="/admin/showtimes/new">Tạo suất chiếu</NavLink>}
-        </nav>
-        <div className={styles.account}>
-          {user && (
-            <>
-              <span>{user.fullName}</span>
-              <button type="button" disabled={logoutMutation.isPending} onClick={() => logoutMutation.mutate()}>
-                Đăng xuất
-              </button>
-              {logoutMutation.isError && (
-                <span role="alert" className={styles.error}>
-                  {errorMessage(logoutMutation.error)}
+        <div className={styles.bar}>
+          <Link to="/" className={styles.brand}>
+            <span className={styles.mark} aria-hidden="true" />
+            Vé Phim
+          </Link>
+          <nav className={styles.nav} aria-label="Điều hướng chính">
+            <NavLink to="/" end>
+              Phim
+            </NavLink>
+            {user && <NavLink to="/me/bookings">Vé của tôi</NavLink>}
+            {user?.role === 'Admin' && <NavLink to="/admin/showtimes/new">Tạo suất chiếu</NavLink>}
+          </nav>
+          <div className={styles.account}>
+            {user && (
+              <>
+                <span className={styles.user}>
+                  <span className={styles.avatar} aria-hidden="true">
+                    {user.fullName.trim().charAt(0).toUpperCase()}
+                  </span>
+                  <span>{user.fullName}</span>
                 </span>
-              )}
-            </>
-          )}
-          {status === 'anonymous' && (
-            <>
-              <Link to="/login">Đăng nhập</Link>
-              <Link to="/register">Đăng ký</Link>
-            </>
-          )}
-          {/* The cookie may still be valid: offering to sign in would claim the user is signed out. */}
-          {status === 'unknown' && (
-            <>
-              <span className={styles.error}>Không kiểm tra được đăng nhập</span>
-              <button type="button" onClick={recheck}>
-                Thử lại
-              </button>
-            </>
-          )}
+                <button
+                  type="button"
+                  className={styles.ghost}
+                  disabled={logoutMutation.isPending}
+                  onClick={() => logoutMutation.mutate()}
+                >
+                  Đăng xuất
+                </button>
+                {logoutMutation.isError && (
+                  <span role="alert" className={styles.error}>
+                    {errorMessage(logoutMutation.error)}
+                  </span>
+                )}
+              </>
+            )}
+            {status === 'anonymous' && (
+              <>
+                <Link to="/login">Đăng nhập</Link>
+                <Link to="/register" className={styles.cta}>
+                  Đăng ký
+                </Link>
+              </>
+            )}
+            {/* The cookie may still be valid: offering to sign in would claim the user is signed out. */}
+            {status === 'unknown' && (
+              <>
+                <span className={styles.error}>Không kiểm tra được đăng nhập</span>
+                <button type="button" className={styles.ghost} onClick={recheck}>
+                  Thử lại
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </header>
       <main className={styles.main}>

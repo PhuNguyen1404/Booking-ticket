@@ -30,14 +30,40 @@ export function SeatGrid({ seats, selected, onToggle }: SeatGridProps) {
   return (
     <div>
       <ul className={styles.legend} aria-label="Chú thích">
-        <li>{STATUS_SYMBOLS.Available} Còn trống</li>
-        <li>{SELECTED_SYMBOL} Đang chọn</li>
-        <li>{STATUS_SYMBOLS.Held} Đang giữ</li>
-        <li>{STATUS_SYMBOLS.Booked} Đã bán</li>
         <li>
-          <span className={`${styles.swatch} ${styles.vip}`}>VIP</span> Ghế VIP (viền màu)
+          <span className={styles.swatch} aria-hidden="true">
+            {STATUS_SYMBOLS.Available}
+          </span>
+          Còn trống
+        </li>
+        <li>
+          <span className={`${styles.swatch} ${styles.selected}`} aria-hidden="true">
+            {SELECTED_SYMBOL}
+          </span>
+          Đang chọn
+        </li>
+        <li>
+          <span className={`${styles.swatch} ${styles.taken}`} aria-hidden="true">
+            {STATUS_SYMBOLS.Held}
+          </span>
+          Đang giữ
+        </li>
+        <li>
+          <span className={`${styles.swatch} ${styles.taken}`} aria-hidden="true">
+            {STATUS_SYMBOLS.Booked}
+          </span>
+          Đã bán
+        </li>
+        <li>
+          <span className={`${styles.swatch} ${styles.vip}`} aria-hidden="true">
+            {STATUS_SYMBOLS.Available}
+          </span>
+          Ghế VIP (viền và vạch tím)
         </li>
       </ul>
+      <p className={styles.screen} aria-hidden="true">
+        Màn hình
+      </p>
       <div className={styles.grid}>
         {groupByRow(seats).map(([row, rowSeats]) => (
           <div key={row} className={styles.row} role="group" aria-label={`Hàng ${row}`}>
@@ -62,7 +88,9 @@ export function SeatGrid({ seats, selected, onToggle }: SeatGridProps) {
                   disabled={seat.status !== 'Available'}
                   onClick={() => onToggle(seat)}
                 >
-                  <span aria-hidden="true">{isSelected ? SELECTED_SYMBOL : STATUS_SYMBOLS[seat.status]}</span>
+                  <span aria-hidden="true" className={styles.symbol}>
+                    {isSelected ? SELECTED_SYMBOL : STATUS_SYMBOLS[seat.status]}
+                  </span>
                   <span aria-hidden="true">{seat.number}</span>
                 </button>
               );

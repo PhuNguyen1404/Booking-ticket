@@ -20,6 +20,13 @@ const dateFormat = new Intl.DateTimeFormat('vi-VN', {
   year: 'numeric',
 });
 
+const timeFormat = new Intl.DateTimeFormat('vi-VN', {
+  timeZone: 'Asia/Ho_Chi_Minh',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+});
+
 const BOOKING_STATUS_LABELS: Record<BookingStatus, string> = {
   Pending: 'Chờ thanh toán',
   Paid: 'Đã thanh toán',
@@ -49,6 +56,11 @@ export function formatDateTime(iso: string): string {
 // Weekday and date in Vietnam time, for grouping by day.
 export function formatDate(iso: string): string {
   return formatWith(dateFormat, iso);
+}
+
+// Hour and minute in Vietnam time, for a showtime listed under its day.
+export function formatTime(iso: string): string {
+  return formatWith(timeFormat, iso);
 }
 
 export function bookingStatusLabel(status: BookingStatus): string {

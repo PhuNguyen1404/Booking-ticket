@@ -1,6 +1,8 @@
 using System.Net;
 using System.Text.Json;
 
+using CinemaBooking.Domain.Entities;
+using CinemaBooking.Infrastructure.Persistence.Seed;
 using CinemaBooking.Tests.Support;
 
 using Microsoft.EntityFrameworkCore;
@@ -21,16 +23,41 @@ public sealed class MoviesEndpointsTests
         var firstBody = Parse(await first.Content.ReadAsStringAsync());
 
         Assert.Equal(HttpStatusCode.OK, first.StatusCode);
-        Assert.Equal(expectedIds[..2], Ids(firstBody));
-        Assert.Equal(4, firstBody.GetProperty("totalCount").GetInt32());
+        Assert.Equal(expectedIds.Take(2), Ids(firstBody));
+        Assert.Equal(TopMovies.All.Count, firstBody.GetProperty("totalCount").GetInt32());
         Assert.Equal(1, firstBody.GetProperty("page").GetInt32());
         Assert.Equal(2, firstBody.GetProperty("pageSize").GetInt32());
 
         var second = await client.GetAsync("/api/movies?page=2&pageSize=2");
         var secondBody = Parse(await second.Content.ReadAsStringAsync());
 
-        Assert.Equal(expectedIds[2..], Ids(secondBody));
-        Assert.Equal(4, secondBody.GetProperty("totalCount").GetInt32());
+        Assert.Equal(expectedIds.Skip(2).Take(2), Ids(secondBody));
+        Assert.Equal(TopMovies.All.Count, secondBody.GetProperty("totalCount").GetInt32());
+    }
+
+    [Fact]
+    public async Task List_items_carry_the_original_title_year_rating_and_structured_description()
+    {
+        using var factory = new CinemaApiFactory();
+
+        var response = await factory.CreateClient().GetAsync("/api/movies?pageSize=2");
+        var items = Parse(await response.Content.ReadAsStringAsync()).GetProperty("items").EnumerateArray().ToList();
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(2, items.Count);
+        Assert.All(items, item =>
+        {
+            var seed = Assert.Single(TopMovies.All, m => m.Title == item.GetProperty("title").GetString());
+            Assert.Equal(seed.OriginalTitle, item.GetProperty("originalTitle").GetString());
+            Assert.Equal(seed.ReleaseYear, item.GetProperty("releaseYear").GetInt32());
+            Assert.Equal(seed.ImdbRating, item.GetProperty("imdbRating").GetDecimal());
+
+            var description = item.GetProperty("description");
+            Assert.Equal(seed.Description.Tagline, description.GetProperty("tagline").GetString());
+            Assert.Equal(seed.Description.Synopsis, description.GetProperty("synopsis").GetString());
+            Assert.Equal(seed.Description.Themes, Strings(description.GetProperty("themes")));
+            Assert.Equal(seed.Description.Highlights, Strings(description.GetProperty("highlights")));
+        });
     }
 
     [Theory]
@@ -62,7 +89,28 @@ public sealed class MoviesEndpointsTests
         var inWindow = await TestData.CreateShowtimeAsync(factory, now.AddDays(2), auditoriumId: 2);
         var lastDay = await TestData.CreateShowtimeAsync(factory, now.AddDays(14), auditoriumId: 2);
         var tooLate = await TestData.CreateShowtimeAsync(factory, now.AddDays(15), auditoriumId: 2);
-        // The seed rotates movies, so other movies have showtimes inside the window too.
+        // Another movie with a showtime inside the window, whatever the seed holds.
+        await factory.ExecuteDbAsync(async db =>
+        {
+            var other = new Movie
+            {
+                Title = "Another movie",
+                Genre = "Drama",
+                DurationMinutes = 90,
+                AgeRating = "P",
+                CreatedAt = now,
+            };
+            db.Showtimes.Add(new Showtime
+            {
+                Movie = other,
+                AuditoriumId = 2,
+                StartsAt = now.AddDays(3),
+                EndsAt = now.AddDays(3).AddMinutes(105),
+                BasePriceVnd = 90_000,
+                CreatedAt = now,
+            });
+            await db.SaveChangesAsync();
+        });
         var otherMoviesShowtimes = await factory.ExecuteDbAsync(db => db.Showtimes.CountAsync(
             s => s.MovieId != movieId && s.StartsAt > now && s.StartsAt <= now.AddDays(14)));
         Assert.True(otherMoviesShowtimes > 0);
@@ -102,6 +150,9 @@ public sealed class MoviesEndpointsTests
         using var document = JsonDocument.Parse(body);
         return document.RootElement.Clone();
     }
+
+    private static string[] Strings(JsonElement array) =>
+        array.EnumerateArray().Select(i => i.GetString()!).ToArray();
 
     private static int[] Ids(JsonElement page) =>
         page.GetProperty("items").EnumerateArray().Select(i => i.GetProperty("id").GetInt32()).ToArray();

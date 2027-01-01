@@ -50,6 +50,20 @@ _Plan: `C:\Coding\Booking ticket\plans\cinema-booking\PLAN.md` · Host root: `C:
 | 2027-01-01 22:39 | group 3 | gate GREEN | — | run 2, 0 failures |
 | 2027-01-01 22:40 | group 3 | review | change-reviewer | CLEAN |
 | 2027-01-01 22:40 | group 3 | group done | — | — |
+| 2027-01-02 01:41 | task-011 | dispatch | task-executor-pro | group 4, 1 in this wave |
+| 2027-01-02 01:46 | task-011 | implemented | — | planning gap, task-012: 401 handler only clears ['me']; SeatMapPage must redirect itself (spec corrected) |
+| 2027-01-02 01:46 | task-012 | dispatch | task-executor-pro | group 4, 3 in this wave |
+| 2027-01-02 01:46 | task-013 | dispatch | task-executor-pro | group 4, 3 in this wave |
+| 2027-01-02 01:46 | task-014 | dispatch | task-executor | group 4, 3 in this wave |
+| 2027-01-02 01:48 | task-012 | implemented | — | — |
+| 2027-01-02 01:48 | task-013 | implemented | — | — |
+| 2027-01-02 01:48 | task-014 | implemented | — | — |
+| 2027-01-02 01:49 | group 4 | gate GREEN | — | run 1, 0 failures |
+| 2027-01-02 02:03 | group 4 | fix round 1 | group-fixer | — |
+| 2027-01-02 02:04 | group 4 | gate GREEN | — | run 2, 0 failures |
+| 2027-01-02 02:05 | group 4 | review | change-reviewer | CLEAN |
+| 2027-01-02 02:05 | group 4 | group done | — | — |
+| 2027-01-02 02:05 | plan | done | — | — |
 
 ---
 
@@ -57,20 +71,19 @@ _Plan: `C:\Coding\Booking ticket\plans\cinema-booking\PLAN.md` · Host root: `C:
 
 _Script tự viết lại sau mỗi lần đổi trạng thái — đừng sửa tay._
 
-**Đang ở đâu** (2027-01-01 22:40)
+**Đang ở đâu** (2027-01-02 02:05)
 
-- Nhóm đang chạy: 4 / 4
-- Xong: task-001, task-002, task-003, task-004, task-005, task-006, task-007, task-008, task-009, task-010, task-015
+- Xong: task-001, task-002, task-003, task-004, task-005, task-006, task-007, task-008, task-009, task-010, task-011, task-012, task-013, task-014, task-015
 - Đã viết code, nhóm chưa kiểm xong: không
 - Đang làm dở / bị ngắt: không
-- Chưa làm: task-011, task-012, task-013, task-014
+- Chưa làm: không
 - Bị chặn: không
 - Chờ người kiểm tay: không
 - Cách chạy đã chọn: Mode: by-group · UI check: none · Git: none (PLAN.md § Execution)
 
 **Việc kế tiếp**
 
-Làm tiếp: task-011 (Web scaffold, API client, auth and routing), task-012 (Web: movies, showtimes, seat map and hold), task-013 (Web: booking page with pay/cancel and my bookings). Tiêu chí hoàn thành nằm trong `## Definition of Done` của từng spec.
+Mọi task đã xong. Làm các mục trong `## After execution / merge` của PLAN.md.
 
 **File cần đọc (đường dẫn tuyệt đối)**
 
@@ -78,10 +91,6 @@ Làm tiếp: task-011 (Web scaffold, API client, auth and routing), task-012 (We
 - `C:\Coding\Booking ticket\plans\cinema-booking\SYSTEM-CONTEXT.md`
 - `C:\Coding\Booking ticket\plans\cinema-booking\testcases.md`
 - `C:\Coding\Booking ticket\plans\cinema-booking\ISSUES.md`
-- `C:\Coding\Booking ticket\plans\cinema-booking\tasks\task-011.md`
-- `C:\Coding\Booking ticket\plans\cinema-booking\tasks\task-012.md`
-- `C:\Coding\Booking ticket\plans\cinema-booking\tasks\task-013.md`
-- `C:\Coding\Booking ticket\plans\cinema-booking\tasks\task-014.md`
 
 Đường dẫn trong spec tính từ: `C:\Coding\Booking ticket`
 

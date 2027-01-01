@@ -42,7 +42,7 @@ files:
 model: sonnet
 risk: low
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
@@ -50,12 +50,12 @@ Dựng app React + TypeScript (Vite) trong `web/`, với mọi thứ các trang 
 bằng cookie, định tuyến, layout, trang đăng nhập/đăng ký. Các trang nghiệp vụ là stub để task-012…014 viết song song.
 
 ## Definition of Done
-- [ ] `npm run typecheck`, `npm run lint`, `npm run test`, `npm run build` trong `web/` đều xanh.
-- [ ] `apiFetch` đổi 409 ProblemDetails thành `ApiError { code: 'SEAT_UNAVAILABLE', status: 409, retryable: true, extensions.unavailableSeatIds }`; `fetch` reject → `NETWORK_ERROR`; 401 ngoài `/api/auth/login|me` gọi handler đã đặt (TC-51).
-- [ ] `safeReturnTo`: `/me/bookings` → giữ; `//evil.com`, `/\evil.com`, `https://evil.com`, `null` → `/` (TC-59, test).
-- [ ] Đăng ký email trùng hiện `Email đã được sử dụng` dưới ô Email; đăng nhập sai hiện `Email hoặc mật khẩu không đúng`; đăng nhập đúng từ `/login?returnTo=/me/bookings` tới `/me/bookings` (TC-59).
-- [ ] Tải lại trang vẫn đăng nhập (GET `/api/auth/me`); **Đăng xuất** xong mở `/me/bookings` bị chuyển tới `/login` (TC-60).
-- [ ] Nút gửi của form bị khóa khi đang gửi; lỗi server không xóa dữ liệu đã nhập.
+- [x] `npm run typecheck`, `npm run lint`, `npm run test`, `npm run build` trong `web/` đều xanh.
+- [x] `apiFetch` đổi 409 ProblemDetails thành `ApiError { code: 'SEAT_UNAVAILABLE', status: 409, retryable: true, extensions.unavailableSeatIds }`; `fetch` reject → `NETWORK_ERROR`; 401 ngoài `/api/auth/login|me` gọi handler đã đặt (TC-51).
+- [x] `safeReturnTo`: `/me/bookings` → giữ; `//evil.com`, `/\evil.com`, `https://evil.com`, `null` → `/` (TC-59, test).
+- [x] Đăng ký email trùng hiện `Email đã được sử dụng` dưới ô Email; đăng nhập sai hiện `Email hoặc mật khẩu không đúng`; đăng nhập đúng từ `/login?returnTo=/me/bookings` tới `/me/bookings` (TC-59).
+- [x] Tải lại trang vẫn đăng nhập (GET `/api/auth/me`); **Đăng xuất** xong mở `/me/bookings` bị chuyển tới `/login` (TC-60).
+- [x] Nút gửi của form bị khóa khi đang gửi; lỗi server không xóa dữ liệu đã nhập.
 
 ## Wiring
 - Adds: app web và mọi shared name ở SYSTEM-CONTEXT.md § Web shared names.

@@ -88,21 +88,25 @@ Mã lỗi (`ErrorCodes`, một danh sách duy nhất) → HTTP (`src/Api/Errors/
 ### Web shared names (`web/src`, written by task-011)
 | name | shape | file |
 | --- | --- | --- |
-| `apiFetch<T>(path, opts?: { method?: string; body?: unknown; signal?: AbortSignal }): Promise<T>` | JSON, `credentials: 'same-origin'`; 204 → `undefined`; lỗi → ném `ApiError` | `api/client.ts` |
-| `ApiError extends Error` | `code: string; status: number; retryable: boolean; fieldErrors: Record<string,string[]>; extensions: Record<string,unknown>`; mất mạng → `code 'NETWORK_ERROR'`, `status 0`, retryable; body không phải ProblemDetails → `code 'HTTP_ERROR'`, retryable khi status ≥ 500 | `api/client.ts` |
+| `apiFetch<T>(path, opts?: { method?: string; body?: unknown; signal?: AbortSignal }): Promise<T>` | JSON, `credentials: 'same-origin'`; 204 → `undefined`; lỗi → ném `ApiError`; timeout `REQUEST_TIMEOUT_MS` = 15 000 (gộp với `signal` của người gọi; người gọi hủy → ném lại lỗi hủy) | `api/client.ts` |
+| `ApiError extends Error` | `code: string; status: number; retryable: boolean; fieldErrors: Record<string,string[]>; extensions: Record<string,unknown>`; mất mạng → `code 'NETWORK_ERROR'`, `status 0`, retryable; hết timeout → `code 'TIMEOUT'`, `status 0`, retryable; body không phải ProblemDetails → `code 'HTTP_ERROR'`, retryable khi status ≥ 500 | `api/client.ts` |
+| `isNotFound(err: unknown): err is ApiError` | `ApiError` có `status` 404 | `api/client.ts` |
 | `setUnauthorizedHandler(fn: () => void)` | client gọi khi nhận 401 từ mọi path trừ `/api/auth/login` và `/api/auth/me` | `api/client.ts` |
 | DTO types | `UserDto, Paged<T>, MovieDto, ShowtimeDto, SeatDto, SeatMapDto, BookingDto, BookingSeatDto, BookingSummaryDto, AuditoriumDto, AdminShowtimeDto, BookingStatus, SeatStatus, SeatType` đúng § Contracts | `api/types.ts` |
-| `useAuth()` | `{ user: UserDto \| null; status: 'loading' \| 'authenticated' \| 'anonymous'; login(email, password): Promise<void>; register(email, password, fullName): Promise<void>; logout(): Promise<void> }` | `auth/AuthContext.tsx` |
-| `<RequireAuth role?: 'Admin'>` | chưa đăng nhập → `/login?returnTo=<path hiện tại>`; sai role → `Bạn không có quyền truy cập` | `auth/RequireAuth.tsx` |
-| `formatVnd(n)`, `formatDateTime(iso)`, `bookingStatusLabel(s)`, `refundStatusLabel(s)` | `Intl` `vi-VN`, múi giờ `Asia/Ho_Chi_Minh`; nhãn: Pending `Chờ thanh toán`, Paid `Đã thanh toán`, Expired `Đã hết hạn`, Cancelled `Đã hủy`; refund Pending `Đang hoàn tiền`, Refunded `Đã hoàn tiền` | `lib/format.ts` |
+| `useAuth()` | `{ user: UserDto \| null; status: 'loading' \| 'authenticated' \| 'anonymous' \| 'unknown'; sessionError: unknown; recheck(): void; login(email, password): Promise<void>; register(email, password, fullName): Promise<void>; logout(): Promise<void> }` — `'anonymous'` chỉ khi server trả lời (401 từ `/me`, hoặc sau logout); `/me` lỗi khác mà chưa có câu trả lời nào → `'unknown'` (`sessionError` là lỗi đó; không coi là đã đăng xuất); `['me']` lỗi được lấy lại khi một query khác thành công hoặc khi gọi `recheck()` | `auth/AuthContext.tsx` |
+| `<RequireAuth role?: 'Admin'>` | chưa đăng nhập → `/login?returnTo=<path hiện tại>`; `status` `'unknown'` → `<ErrorState>` với **Thử lại** = `recheck`; sai role → `Bạn không có quyền truy cập` | `auth/RequireAuth.tsx` |
+| `formatVnd(n)`, `formatDateTime(iso)`, `formatDate(iso)` (thứ + ngày, để nhóm theo ngày), `bookingStatusLabel(s)`, `refundStatusLabel(s)` | `Intl` `vi-VN`, múi giờ `Asia/Ho_Chi_Minh`; nhãn: Pending `Chờ thanh toán`, Paid `Đã thanh toán`, Expired `Đã hết hạn`, Cancelled `Đã hủy`; refund Pending `Đang hoàn tiền`, Refunded `Đã hoàn tiền` | `lib/format.ts` |
 | `errorMessage(err: unknown): string` | câu tiếng Việt theo `code` (bảng trong task-011) | `lib/errorMessages.ts` |
+| `parsePage(raw: string \| null): number` | `?page=` là số nguyên dương tối đa 7 chữ số, còn lại `1` | `lib/paging.ts` |
+| `parseId(raw: string \| undefined): number \| null`, `isGuid(raw): raw is string` | id số trong route (1…2147483647, không số 0 đầu) / Guid; không hợp lệ → trang hiện NotFound, không gọi API | `lib/routeParams.ts` |
 | `safeReturnTo(raw: string \| null): string` | chỉ nhận chuỗi bắt đầu bằng đúng một `/` (không `//`, không `/\`), còn lại `/` | `lib/returnTo.ts` |
-| `<Loading />`, `<ErrorState error onRetry />` | ErrorState: tiêu đề `Không tải được dữ liệu`, dòng `errorMessage(error)`, nút **Thử lại** | `components/QueryState.tsx` |
-| Query keys | `['movies', page]`, `['movie-showtimes', movieId]`, `['seats', showtimeId]`, `['booking', bookingId]`, `['my-bookings', page]`, `['me']`, `['admin-auditoriums']`, `['admin-movies']` | — |
+| `<Loading />`, `<ErrorState error onRetry />`, `<NotFoundState />` | ErrorState: tiêu đề `Không tải được dữ liệu`, dòng `errorMessage(error)`, nút **Thử lại**; lỗi 404 → `<NotFoundState />` (`Không tìm thấy dữ liệu` + link **Phim**, không có **Thử lại**) | `components/QueryState.tsx` |
+| Query keys | `['movies', page]`, `['movie-showtimes', movieId]`, `['seats', showtimeId]`, `['booking', bookingId]`, `['my-bookings', page]`, `['me']`, `['admin-auditoriums']`, `['admin-movies']` — id số (`page`, `movieId`, `showtimeId`) luôn là `number` (trang đọc route bằng `parseId`, nơi invalidate dùng id từ DTO); `bookingId` là chuỗi Guid. TanStack so khóa theo kiểu: `'5'` ≠ `5` | — |
 | Routes | `/` MoviesPage · `/movies/:movieId` MovieShowtimesPage · `/showtimes/:showtimeId` SeatMapPage · `/bookings/:bookingId` BookingPage (RequireAuth) · `/me/bookings` MyBookingsPage (RequireAuth) · `/admin/showtimes/new` AdminShowtimePage (RequireAuth Admin) · `/login` · `/register` · `*` NotFound | `App.tsx` |
 
 Mỗi trang là named export cùng tên file trong `web/src/pages/`; style riêng của trang/component dùng CSS module cạnh file
-(`X.module.css`); `index.css` chỉ chứa token (biến CSS) và style nền, do task-011 sở hữu.
+(`X.module.css`); `index.css` chỉ chứa token (biến CSS) và style nền, do task-011 sở hữu. Màu trong CSS module luôn qua token
+(`--color-bg`, `--color-text`, `--color-primary`, `--color-danger`, `--color-muted`, `--color-surface-muted`, `--color-vip`), không viết cứng.
 | `AuthHelper` | `Task<HttpClient> CreateCustomerClientAsync(CinemaApiFactory f, string? email = null)`; `Task<HttpClient> CreateAdminClientAsync(CinemaApiFactory f)` (Bearer) | `tests/Tests/Support/AuthHelper.cs` | task-006 |
 
 ### Schema (tất cả khóa ngoại `DeleteBehavior.Restrict`; thời gian là `DateTime` UTC)

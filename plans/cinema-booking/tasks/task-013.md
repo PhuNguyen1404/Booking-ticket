@@ -13,20 +13,20 @@ files:
 model: sonnet
 risk: low
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
 Trang một booking (đếm ngược giữ ghế, thanh toán giả lập, hủy) và trang danh sách vé của tôi.
 
 ## Definition of Done
-- [ ] `remaining(expiresAt, nowMs)` trả `{ text: '01:05', expired: false }` khi còn 65 s và `{ text: '00:00', expired: true }` khi đã qua (TC-53, test).
-- [ ] `/bookings/:bookingId` hiện phim, phòng, giờ chiếu, ghế, tổng tiền, trạng thái (`bookingStatusLabel`), đếm ngược khi `Pending`.
-- [ ] **Thanh toán** (disabled khi đang gửi hoặc hết giờ) → `Thanh toán thành công`, trạng thái `Đã thanh toán`; ô **Mô phỏng thẻ bị từ chối** → `Thanh toán bị từ chối, bạn có thể thử lại` và vẫn trả lại được (TC-57).
-- [ ] Đếm ngược về 0 → `Đã hết thời gian giữ ghế`, **Thanh toán** disabled (TC-58).
-- [ ] **Hủy vé** (Pending hoặc Paid) hỏi xác nhận `Bạn chắc chắn muốn hủy vé này?`; xong hiện `Đã hủy` và, nếu có, `Đã hoàn tiền` / `Đang hoàn tiền` (TC-61).
-- [ ] `/me/bookings` phân trang, mỗi dòng: phim, giờ chiếu, số ghế, tổng tiền, trạng thái, link **Xem**; trống → `Bạn chưa có vé nào` (TC-61).
-- [ ] Booking không có/không phải của mình (404) → `Không tìm thấy dữ liệu` (không có nút thử lại vô ích).
+- [x] `remaining(expiresAt, nowMs)` trả `{ text: '01:05', expired: false }` khi còn 65 s và `{ text: '00:00', expired: true }` khi đã qua (TC-53, test).
+- [x] `/bookings/:bookingId` hiện phim, phòng, giờ chiếu, ghế, tổng tiền, trạng thái (`bookingStatusLabel`), đếm ngược khi `Pending`.
+- [x] **Thanh toán** (disabled khi đang gửi hoặc hết giờ) → `Thanh toán thành công`, trạng thái `Đã thanh toán`; ô **Mô phỏng thẻ bị từ chối** → `Thanh toán bị từ chối, bạn có thể thử lại` và vẫn trả lại được (TC-57).
+- [x] Đếm ngược về 0 → `Đã hết thời gian giữ ghế`, **Thanh toán** disabled (TC-58).
+- [x] **Hủy vé** (Pending hoặc Paid) hỏi xác nhận `Bạn chắc chắn muốn hủy vé này?`; xong hiện `Đã hủy` và, nếu có, `Đã hoàn tiền` / `Đang hoàn tiền` (TC-61).
+- [x] `/me/bookings` phân trang, mỗi dòng: phim, giờ chiếu, số ghế, tổng tiền, trạng thái, link **Xem**; trống → `Bạn chưa có vé nào` (TC-61).
+- [x] Booking không có/không phải của mình (404) → `Không tìm thấy dữ liệu` (không có nút thử lại vô ích).
 
 ## Wiring
 - Adds: nội dung `BookingPage`, `MyBookingsPage` (thay stub), `Countdown`, `countdown.ts`.

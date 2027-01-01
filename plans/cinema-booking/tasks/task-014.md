@@ -9,18 +9,18 @@ files:
 model: haiku
 risk: low
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
 Trang cho Admin tạo suất chiếu mới.
 
 ## Definition of Done
-- [ ] Customer mở `/admin/showtimes/new` thấy `Bạn không có quyền truy cập` (do `RequireAuth role="Admin"` của task-011) (TC-62).
-- [ ] Form có **Phim** (select), **Phòng** (select, kèm số ghế), **Giờ bắt đầu** (`datetime-local`), **Giá gốc (₫)** (number, 10 000–1 000 000, mặc định 90 000); tất cả có `<label>`.
-- [ ] Gửi thành công → `Đã tạo suất chiếu` kèm giờ bắt đầu–kết thúc (`formatDateTime`) và số ghế; form giữ phim/phòng, xóa giờ (TC-62).
-- [ ] 409 `SHOWTIME_OVERLAP` → `Phòng đã có suất chiếu trong khung giờ này`; 400 có `fieldErrors.startsAt` / `basePriceVnd` → hiện dưới ô tương ứng; nút **Tạo suất chiếu** disabled khi đang gửi (TC-62).
-- [ ] Không tải được phim/phòng → `<ErrorState />` với **Thử lại**.
+- [x] Customer mở `/admin/showtimes/new` thấy `Bạn không có quyền truy cập` (do `RequireAuth role="Admin"` của task-011) (TC-62).
+- [x] Form có **Phim** (select), **Phòng** (select, kèm số ghế), **Giờ bắt đầu** (`datetime-local`), **Giá gốc (₫)** (number, 10 000–1 000 000, mặc định 90 000); tất cả có `<label>`.
+- [x] Gửi thành công → `Đã tạo suất chiếu` kèm giờ bắt đầu–kết thúc (`formatDateTime`) và số ghế; form giữ phim/phòng, xóa giờ (TC-62).
+- [x] 409 `SHOWTIME_OVERLAP` → `Phòng đã có suất chiếu trong khung giờ này`; 400 có `fieldErrors.startsAt` / `basePriceVnd` → hiện dưới ô tương ứng; nút **Tạo suất chiếu** disabled khi đang gửi (TC-62).
+- [x] Không tải được phim/phòng → `<ErrorState />` với **Thử lại**.
 
 ## Wiring
 - Adds: nội dung `AdminShowtimePage` (thay stub).

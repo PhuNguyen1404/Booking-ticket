@@ -15,19 +15,19 @@ files:
 model: sonnet
 risk: low
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
 Luồng chọn vé: danh sách phim → suất chiếu của phim → sơ đồ ghế, chọn tối đa 8 ghế và giữ ghế, chuyển tới trang booking.
 
 ## Definition of Done
-- [ ] `seatSelection.toggle` không cho vượt 8 ghế và trả lỗi `Tối đa 8 ghế mỗi lần đặt`; ghế `Held`/`Booked` không chọn được; bỏ chọn giảm tổng (TC-52, test).
-- [ ] `/` liệt kê phim (tên, thể loại, thời lượng, nhãn tuổi), phân trang **Trang trước** / **Trang sau**; API lỗi → `Không tải được dữ liệu` + **Thử lại** (TC-54).
-- [ ] `/movies/:movieId` liệt kê suất theo ngày (giờ VN), mỗi suất là link tới `/showtimes/:id`; không có suất → `Chưa có suất chiếu`.
-- [ ] `/showtimes/:showtimeId` vẽ lưới ghế theo hàng; ghế là `<button>` có `aria-label` (ví dụ `Ghế A5, Vip, 110.000 ₫, còn trống`) và `aria-pressed`; trạng thái không chỉ bằng màu (có chú thích và ký hiệu).
-- [ ] **Giữ ghế** (disabled khi chưa chọn hoặc đang gửi) → POST `/api/bookings` → chuyển tới `/bookings/{id}` (TC-55). Chưa đăng nhập → chuyển `/login?returnTo=/showtimes/{id}`.
-- [ ] 409 `SEAT_UNAVAILABLE` → thông báo `Một số ghế vừa có người giữ, vui lòng chọn lại`, bỏ các ghế trong `unavailableSeatIds` khỏi lựa chọn, tải lại sơ đồ (TC-56).
+- [x] `seatSelection.toggle` không cho vượt 8 ghế và trả lỗi `Tối đa 8 ghế mỗi lần đặt`; ghế `Held`/`Booked` không chọn được; bỏ chọn giảm tổng (TC-52, test).
+- [x] `/` liệt kê phim (tên, thể loại, thời lượng, nhãn tuổi), phân trang **Trang trước** / **Trang sau**; API lỗi → `Không tải được dữ liệu` + **Thử lại** (TC-54).
+- [x] `/movies/:movieId` liệt kê suất theo ngày (giờ VN), mỗi suất là link tới `/showtimes/:id`; không có suất → `Chưa có suất chiếu`.
+- [x] `/showtimes/:showtimeId` vẽ lưới ghế theo hàng; ghế là `<button>` có `aria-label` (ví dụ `Ghế A5, Vip, 110.000 ₫, còn trống`) và `aria-pressed`; trạng thái không chỉ bằng màu (có chú thích và ký hiệu).
+- [x] **Giữ ghế** (disabled khi chưa chọn hoặc đang gửi) → POST `/api/bookings` → chuyển tới `/bookings/{id}` (TC-55). Chưa đăng nhập → chuyển `/login?returnTo=/showtimes/{id}`.
+- [x] 409 `SEAT_UNAVAILABLE` → thông báo `Một số ghế vừa có người giữ, vui lòng chọn lại`, bỏ các ghế trong `unavailableSeatIds` khỏi lựa chọn, tải lại sơ đồ (TC-56).
 
 ## Wiring
 - Adds: nội dung 3 trang (thay stub), `SeatGrid`, `seatSelection`.
@@ -43,7 +43,7 @@ Luồng chọn vé: danh sách phim → suất chiếu của phim → sơ đồ 
 - `SeatGrid` props: `seats`, `selected: number[]`, `onToggle(seat)`. Nhóm theo `row`, sắp `number`. Ký hiệu: trống `□`, đang chọn `■`,
   đang giữ `◐`, đã bán `✕`, Vip có viền khác màu + chữ `VIP` trong chú thích.
 - Mutation giữ ghế: `useMutation` POST `{ showtimeId, seatIds }`; success → `invalidateQueries(['seats', showtimeId])`,
-  `navigate('/bookings/' + id)`. Lỗi khác 409 → `errorMessage(err)` trong `role="alert"`. 401 → handler chung của task-011 đưa về login.
+  `navigate('/bookings/' + id)`. Lỗi khác 409 → `errorMessage(err)` trong `role="alert"`. 401 → handler chung của task-011 chỉ đặt `['me']` = null (route này KHÔNG bọc `RequireAuth`), nên chính `SeatMapPage` phải `navigate('/login?returnTo=/showtimes/' + showtimeId)` khi POST trả 401 và khi bấm **Giữ ghế** lúc `useAuth().status === 'anonymous'`.
 - Dùng `formatVnd`, `formatDateTime`, `<Loading />`, `<ErrorState />`, `useAuth()` từ task-011. `key` là id, không dùng index (REACT-8).
 
 ## Constraints / Do NOT touch

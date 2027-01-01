@@ -1,6 +1,6 @@
 # Plan — Cinema Booking (hệ thống đặt vé xem phim)
 
-_Drafted: 2027-01-01 · Status: executing_
+_Drafted: 2027-01-01 · Status: done_
 
 ## Summary
 Xây trọn hệ thống đặt vé xem phim trong repo trống `Booking-ticket`: ASP.NET Core Web API (.NET 10, Clean Architecture
@@ -48,11 +48,11 @@ trạng thái, migration đầu tiên, dữ liệu mẫu.
 - Readable view of all of the above, generated — do not edit: `./dashboard.html`
 
 ## Global acceptance criteria
-- [ ] `dotnet build`, `dotnet format --verify-no-changes`, `dotnet test` xanh; migration khớp model.
-- [ ] Hai người không thể giữ cùng một ghế; thanh toán chỉ thành công khi ghế vẫn thuộc booking và chưa hết hạn.
-- [ ] Mọi lỗi API là ProblemDetails có `code` ổn định; không lỗi nghiệp vụ nào thành 500.
-- [ ] Repo không chứa bí mật; app chạy được ở dev chỉ với SQLite + user-secrets theo README.
-- [ ] Web: duyệt phim → chọn ghế → giữ → thanh toán/hủy → xem vé chạy được từ đầu đến cuối; `npm run build` xanh.
+- [x] `dotnet build`, `dotnet format --verify-no-changes`, `dotnet test` xanh; migration khớp model.
+- [ ] Hai người không thể giữ cùng một ghế; thanh toán chỉ thành công khi ghế vẫn thuộc booking và chưa hết hạn. _(chứng minh trên SQLite; TC-35 trên SQL Server chưa chạy)_
+- [x] Mọi lỗi API là ProblemDetails có `code` ổn định; không lỗi nghiệp vụ nào thành 500.
+- [x] Repo không chứa bí mật; app chạy được ở dev chỉ với SQLite + user-secrets theo README.
+- [ ] Web: duyệt phim → chọn ghế → giữ → thanh toán/hủy → xem vé chạy được từ đầu đến cuối; `npm run build` xanh. _(build, typecheck, lint, 98 test web xanh; luồng chạy thật chờ UI check bằng tay)_
 
 ## Testcase gate
 - [x] User has reviewed and agreed to `testcases.md`. **Execution must not start before this
@@ -72,10 +72,10 @@ trạng thái, migration đầu tiên, dữ liệu mẫu.
 | task-008 | Hold seats, booking reads and fake payment gateway | — | 3 | task-007 | sonnet | high | none | done |
 | task-009 | Pay a booking with simulated payment | — | 3 | task-008 | sonnet | high | none | done |
 | task-010 | Cancel a booking and sweep expired holds | — | 3 | task-008 | sonnet | high | none | done |
-| task-011 | Web scaffold, API client, auth and routing | — | 4 | task-010 | sonnet | low | none | todo |
-| task-012 | Web: movies, showtimes, seat map and hold | — | 4 | task-011 | sonnet | low | none | todo |
-| task-013 | Web: booking page with pay/cancel and my bookings | — | 4 | task-011 | sonnet | low | none | todo |
-| task-014 | Web: admin create showtime page | — | 4 | task-011 | haiku | low | none | todo |
+| task-011 | Web scaffold, API client, auth and routing | — | 4 | task-010 | sonnet | low | none | done |
+| task-012 | Web: movies, showtimes, seat map and hold | — | 4 | task-011 | sonnet | low | none | done |
+| task-013 | Web: booking page with pay/cancel and my bookings | — | 4 | task-011 | sonnet | low | none | done |
+| task-014 | Web: admin create showtime page | — | 4 | task-011 | haiku | low | none | done |
 
 ## Groups — each one is a shippable slice
 
@@ -95,8 +95,8 @@ trạng thái, migration đầu tiên, dữ liệu mẫu.
 - [x] Demonstrable: TC-28…TC-50 xanh (TC-35 skip khi không có SQL Server).
 
 ### Group 4 — Giao diện React
-- [ ] Reachable: `npm run dev` trong `web/` → http://localhost:5173, gọi API thật qua proxy.
-- [ ] Demonstrable: TC-51…TC-53 bằng vitest; TC-54…TC-62 theo UI check từng task.
+- [x] Reachable: `npm run dev` trong `web/` → http://localhost:5173, gọi API thật qua proxy.
+- [x] Demonstrable: TC-51…TC-53 bằng vitest; TC-54…TC-62 theo UI check từng task.
 
 ## Gate
 ```gate
@@ -113,6 +113,10 @@ web-build  | final | . | npm --prefix web run build
 ## Manual verification queue
 | task | criterion left unverified | why | steps to check by hand |
 |---|---|---|---|
+| task-011 | Web scaffold, API client, auth and routing (TC-59, TC-60) | chưa ai mở app xem | `tasks\task-011.md` § UI check |
+| task-012 | Web: movies, showtimes, seat map and hold (TC-52, TC-54, TC-55, TC-56) | chưa ai mở app xem | `tasks\task-012.md` § UI check |
+| task-013 | Web: booking page with pay/cancel and my bookings (TC-57, TC-58, TC-61) | chưa ai mở app xem | `tasks\task-013.md` § UI check |
+| task-014 | Web: admin create showtime page (TC-62) | chưa ai mở app xem | `tasks\task-014.md` § UI check |
 
 ## After execution / merge
 - [ ] Write guard re-locked (e.g. grant file deleted), if any

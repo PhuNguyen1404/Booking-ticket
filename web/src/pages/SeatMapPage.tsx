@@ -1,12 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { ApiError, apiFetch, isNotFound } from '../api/client';
 import type { BookingDto, SeatDto, SeatMapDto } from '../api/types';
 import { useAuth } from '../auth/AuthContext';
 import { ErrorState, Loading } from '../components/QueryState';
 import { SeatGrid } from '../components/SeatGrid';
-import { errorMessage } from '../lib/errorMessages';
+import { errorMessage, messageForCode } from '../lib/errorMessages';
 import { formatDateTime, formatVnd } from '../lib/format';
 import { parseId } from '../lib/routeParams';
 import { keepAvailable, toggle, total, type Selection } from '../lib/seatSelection';
@@ -32,6 +32,10 @@ function SeatMap({ showtimeId }: { showtimeId: number }) {
   const queryClient = useQueryClient();
   const [selected, setSelected] = useState<Selection>([]);
   const [limitError, setLimitError] = useState<string | null>(null);
+  // A chosen seat that a refresh shows as taken is dropped; the user has to be told, or they hold fewer seats than chosen.
+  const [seatsTaken, setSeatsTaken] = useState(false);
+  // isPending only updates after a re-render, so a fast double click would send the hold twice.
+  const holdInFlight = useRef(false);
 
   const seatMap = useQuery({
     queryKey: ['seats', showtimeId],
@@ -52,7 +56,13 @@ function SeatMap({ showtimeId }: { showtimeId: number }) {
   const [checkedSeats, setCheckedSeats] = useState(latestSeats);
   if (latestSeats !== checkedSeats) {
     setCheckedSeats(latestSeats);
-    if (latestSeats) setSelected((current) => keepAvailable(current, latestSeats));
+    if (latestSeats) {
+      const kept = keepAvailable(selected, latestSeats);
+      if (kept.length !== selected.length) {
+        setSelected(kept);
+        setSeatsTaken(true);
+      }
+    }
   }
 
   if (seatMap.isPending) return <Loading />;
@@ -66,6 +76,7 @@ function SeatMap({ showtimeId }: { showtimeId: number }) {
     const result = toggle(selected, seat);
     setSelected(result.selection);
     setLimitError(result.error);
+    setSeatsTaken(false);
     // Resetting a request in flight would unlock the button.
     if (hold.isError) hold.reset();
   }
@@ -76,9 +87,16 @@ function SeatMap({ showtimeId }: { showtimeId: number }) {
       return;
     }
 
+    if (holdInFlight.current) return;
+    holdInFlight.current = true;
+
     setLimitError(null);
+    setSeatsTaken(false);
     // Passed to mutate, not to useMutation, so a user who already left the page is not pulled back.
     hold.mutate(selected, {
+      onSettled: () => {
+        holdInFlight.current = false;
+      },
       onSuccess: (booking) => navigate(`/bookings/${booking.id}`),
       onError: (error) => {
         if (!(error instanceof ApiError)) return;
@@ -106,6 +124,7 @@ function SeatMap({ showtimeId }: { showtimeId: number }) {
       )}
       {limitError && <p role="alert">{limitError}</p>}
       {hold.isError && <p role="alert">{errorMessage(hold.error)}</p>}
+      {seatsTaken && !hold.isError && <p role="alert">{messageForCode('SEAT_UNAVAILABLE')}</p>}
       <p aria-live="polite">
         Đã chọn {selected.length} ghế · Tổng {formatVnd(total(selected, seats))}
       </p>

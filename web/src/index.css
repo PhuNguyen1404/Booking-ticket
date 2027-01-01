@@ -5,6 +5,8 @@
   --color-danger: #b91c1c;
   --color-muted: #6b7280;
   --color-surface-muted: #e5e7eb;
+  /* Text on --color-surface-muted: 6.1:1, where --color-muted only reaches 3.9:1. */
+  --color-on-surface-muted: #4b5563;
   --color-vip: #b45309;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -36,6 +38,8 @@ button,
 input,
 select {
   font: inherit;
+  /* Form controls do not inherit colour; without this they fall back to pure black. */
+  color: inherit;
   border-radius: var(--radius);
 }
 

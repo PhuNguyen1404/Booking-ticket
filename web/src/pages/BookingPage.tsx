@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useParams } from 'react-router';
 import { ApiError, apiFetch, isNotFound } from '../api/client';
 import type { BookingDto } from '../api/types';
@@ -40,6 +40,7 @@ function BookingView({ bookingId }: { bookingId: string }) {
     ]);
   }
 
+  const actionInFlight = useRef(false);
   const pay = useMutation({
     mutationFn: (simulateOutcome: 'Success' | 'Declined') =>
       apiFetch<BookingDto>(`${path}/pay`, { method: 'POST', body: { simulateOutcome } }),
@@ -72,15 +73,25 @@ function BookingView({ bookingId }: { bookingId: string }) {
   // The BOOKING_EXPIRED alert already says the same sentence.
   const expiredErrorShown = pay.error instanceof ApiError && pay.error.code === 'BOOKING_EXPIRED';
 
+  // busy only updates after a re-render, so a fast double click would charge twice without this.
+  function startAction(): boolean {
+    if (actionInFlight.current) return false;
+    actionInFlight.current = true;
+    return true;
+  }
+  const actionDone = { onSettled: () => void (actionInFlight.current = false) };
+
   function submitPayment() {
+    if (!startAction()) return;
     cancel.reset();
-    pay.mutate(declined ? 'Declined' : 'Success');
+    pay.mutate(declined ? 'Declined' : 'Success', actionDone);
   }
 
   function submitCancel() {
-    if (!window.confirm('Bạn chắc chắn muốn hủy vé này?')) return;
+    if (actionInFlight.current || !window.confirm('Bạn chắc chắn muốn hủy vé này?')) return;
+    if (!startAction()) return;
     pay.reset();
-    cancel.mutate();
+    cancel.mutate(undefined, actionDone);
   }
 
   return (

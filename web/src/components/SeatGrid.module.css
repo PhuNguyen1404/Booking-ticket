@@ -46,7 +46,7 @@
 
 .seat:disabled {
   background: var(--color-surface-muted);
-  color: var(--color-muted);
+  color: var(--color-on-surface-muted);
 }
 
 .vip,

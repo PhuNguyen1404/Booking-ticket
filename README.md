@@ -22,7 +22,7 @@ dotnet run --project src/Api
 
 API chạy tại http://localhost:5080.
 
-Dev dùng SQLite với `EnsureCreated`: schema chỉ được tạo một lần, và dữ liệu mẫu chỉ có suất chiếu trong 3 ngày kể từ lần chạy đầu. Khi model đổi hoặc hết suất chiếu, dừng API, xóa file `cinemabooking.dev.db` (nằm ở thư mục bạn chạy `dotnet run`; xóa cả `-shm`, `-wal` nếu có) rồi chạy lại để tạo mới.
+Dev dùng SQLite với `EnsureCreated`: schema chỉ được tạo một lần, và dữ liệu mẫu chỉ có suất chiếu trong 3 ngày kể từ lần chạy đầu. Khi model đổi hoặc hết suất chiếu, dừng API, xóa file `src/Api/cinemabooking.dev.db` (tạo bởi `dotnet run --project src/Api`; xóa cả `-shm`, `-wal` nếu có) rồi chạy lại để tạo mới.
 
 ## Chạy test
 

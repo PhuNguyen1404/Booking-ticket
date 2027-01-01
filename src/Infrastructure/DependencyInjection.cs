@@ -1,4 +1,5 @@
 using CinemaBooking.Application.Abstractions;
+using CinemaBooking.Infrastructure.Auth;
 using CinemaBooking.Infrastructure.Persistence;
 
 using Microsoft.EntityFrameworkCore;
@@ -37,6 +38,13 @@ public static class DependencyInjection
         services.Configure<DatabaseOptions>(databaseSection);
         services.Configure<SeedOptions>(configuration.GetSection("Seed"));
         services.AddScoped<DbSeeder>();
+        services.AddOptions<JwtOptions>()
+            .Bind(configuration.GetSection(JwtOptions.SectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+        services.AddSingleton<IPasswordHasher, PasswordHasher>();
+        services.AddSingleton<ITokenIssuer, JwtTokenIssuer>();
+        services.AddSingleton<IDbErrorClassifier, DbErrorClassifier>();
 
         return services;
     }

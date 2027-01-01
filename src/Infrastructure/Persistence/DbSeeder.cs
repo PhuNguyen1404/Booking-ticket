@@ -1,3 +1,4 @@
+using CinemaBooking.Application.Abstractions;
 using CinemaBooking.Domain.Entities;
 using CinemaBooking.Domain.Enums;
 using CinemaBooking.Domain.Rules;
@@ -12,6 +13,7 @@ public sealed class DbSeeder(
     AppDbContext db,
     TimeProvider timeProvider,
     IOptions<SeedOptions> options,
+    IPasswordHasher passwordHasher,
     ILogger<DbSeeder> logger)
 {
     private const long BasePriceVnd = 90_000;
@@ -22,8 +24,8 @@ public sealed class DbSeeder(
 
     public async Task SeedAsync(CancellationToken ct)
     {
-        // The admin account (options.Value.AdminEmail / AdminPassword) is not seeded here yet.
-        _ = options;
+        // Before the catalog check: an admin configured later must still be created.
+        await SeedAdminAsync(ct);
 
         if (await db.Movies.AnyAsync(ct))
         {
@@ -32,6 +34,39 @@ public sealed class DbSeeder(
         }
 
         await SeedCatalogAsync(ct);
+    }
+
+    private async Task SeedAdminAsync(CancellationToken ct)
+    {
+        var email = options.Value.AdminEmail?.Trim().ToLowerInvariant();
+        if (string.IsNullOrEmpty(email))
+        {
+            return;
+        }
+
+        var password = options.Value.AdminPassword;
+        if (string.IsNullOrEmpty(password))
+        {
+            logger.LogWarning("Seed:AdminPassword not set; admin user not created.");
+            return;
+        }
+
+        if (await db.Users.AnyAsync(u => u.Email == email, ct))
+        {
+            return;
+        }
+
+        db.Users.Add(new User
+        {
+            Email = email,
+            FullName = "Administrator",
+            PasswordHash = passwordHasher.Hash(password),
+            Role = UserRole.Admin,
+            CreatedAt = timeProvider.GetUtcNow().UtcDateTime,
+        });
+        await db.SaveChangesAsync(ct);
+
+        logger.LogInformation("Seeded the admin account.");
     }
 
     private async Task SeedCatalogAsync(CancellationToken ct)

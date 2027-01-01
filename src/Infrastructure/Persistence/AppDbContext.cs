@@ -13,6 +13,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 
     public DbSet<Movie> Movies => Set<Movie>();
 
+    public DbSet<MovieCastMember> MovieCastMembers => Set<MovieCastMember>();
+
     public DbSet<Auditorium> Auditoriums => Set<Auditorium>();
 
     public DbSet<Seat> Seats => Set<Seat>();

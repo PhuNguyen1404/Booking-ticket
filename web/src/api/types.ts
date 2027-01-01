@@ -18,13 +18,43 @@ export interface Paged<T> {
   totalCount: number;
 }
 
+export interface MovieDescription {
+  tagline: string;
+  synopsis: string;
+  themes: string[];
+  highlights: string[];
+}
+
 export interface MovieDto {
   id: number;
   title: string;
-  description: string | null;
+  description: MovieDescription | null;
   genre: string;
   durationMinutes: number;
   ageRating: string;
+  originalTitle: string | null;
+  releaseYear: number | null;
+  imdbRating: number | null;
+}
+
+export interface CastMemberDto {
+  actorName: string;
+  characterName: string;
+  characterDescription: string;
+}
+
+export interface MovieDetailDto {
+  id: number;
+  title: string;
+  originalTitle: string | null;
+  releaseYear: number | null;
+  description: MovieDescription | null;
+  genre: string;
+  durationMinutes: number;
+  ageRating: string;
+  director: string | null;
+  imdbRating: number | null;
+  cast: CastMemberDto[];
 }
 
 export interface ShowtimeDto {

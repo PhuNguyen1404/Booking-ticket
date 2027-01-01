@@ -29,10 +29,43 @@ public sealed class MovieQueries(IAppDbContext db, TimeProvider timeProvider) : 
             .ThenBy(m => m.Id)
             .Skip((int)skip)
             .Take(normalizedPageSize)
-            .Select(m => new MovieDto(m.Id, m.Title, m.Description, m.Genre, m.DurationMinutes, m.AgeRating))
+            .Select(m => new MovieDto(
+                m.Id,
+                m.Title,
+                MovieDescriptionDto.From(m.Description),
+                m.Genre,
+                m.DurationMinutes,
+                m.AgeRating,
+                m.OriginalTitle,
+                m.ReleaseYear,
+                m.ImdbRating))
             .ToListAsync(ct);
 
         return new PagedResult<MovieDto>(items, normalizedPage, normalizedPageSize, totalCount);
+    }
+
+    public async Task<MovieDetailDto> GetAsync(int movieId, CancellationToken ct)
+    {
+        var movie = await db.Movies.AsNoTracking()
+            .Where(m => m.Id == movieId)
+            .Select(m => new MovieDetailDto(
+                m.Id,
+                m.Title,
+                m.OriginalTitle,
+                m.ReleaseYear,
+                MovieDescriptionDto.From(m.Description),
+                m.Genre,
+                m.DurationMinutes,
+                m.AgeRating,
+                m.Director,
+                m.ImdbRating,
+                m.Cast
+                    .OrderBy(c => c.BillingOrder)
+                    .Select(c => new CastMemberDto(c.ActorName, c.CharacterName, c.CharacterDescription))
+                    .ToList()))
+            .FirstOrDefaultAsync(ct);
+
+        return movie ?? throw new AppException(ErrorCodes.NotFound, "Movie not found.");
     }
 
     public async Task<IReadOnlyList<ShowtimeDto>> ListShowtimesAsync(int movieId, CancellationToken ct)

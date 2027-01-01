@@ -16,6 +16,10 @@ public sealed class MoviesController(IMovieQueries movies) : ControllerBase
         CancellationToken ct) =>
         await movies.ListAsync(page, pageSize, ct);
 
+    [HttpGet("{id:int}")]
+    public async Task<IActionResult> Get(int id, CancellationToken ct) =>
+        Ok(await movies.GetAsync(id, ct));
+
     [HttpGet("{id:int}/showtimes")]
     public async Task<IActionResult> ListShowtimes(int id, CancellationToken ct) =>
         Ok(await movies.ListShowtimesAsync(id, ct));

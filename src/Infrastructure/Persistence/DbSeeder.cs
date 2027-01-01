@@ -2,6 +2,7 @@ using CinemaBooking.Application.Abstractions;
 using CinemaBooking.Domain.Entities;
 using CinemaBooking.Domain.Enums;
 using CinemaBooking.Domain.Rules;
+using CinemaBooking.Infrastructure.Persistence.Seed;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -89,44 +90,36 @@ public sealed class DbSeeder(
     }
 
     private static Movie[] CreateMovies(DateTime now) =>
-    [
-        new()
-        {
-            Title = "Chuyến Tàu Cuối Cùng",
-            Description = "Những hành khách trên chuyến tàu đêm cuối cùng phải đối diện với lựa chọn của đời mình.",
-            Genre = "Drama",
-            DurationMinutes = 118,
-            AgeRating = "T13",
-            CreatedAt = now,
-        },
-        new()
-        {
-            Title = "Bầu Trời Thứ Bảy",
-            Description = "Một phi hành đoàn đi tìm tín hiệu lạ phát ra từ rìa hệ mặt trời.",
-            Genre = "Sci-Fi",
-            DurationMinutes = 142,
-            AgeRating = "T13",
-            CreatedAt = now,
-        },
-        new()
-        {
-            Title = "Mèo Con Phiêu Lưu",
-            Description = "Chú mèo nhỏ lạc khỏi nhà và kết bạn trên đường tìm lối về.",
-            Genre = "Animation",
-            DurationMinutes = 95,
-            AgeRating = "P",
-            CreatedAt = now,
-        },
-        new()
-        {
-            Title = "Đêm Không Ngủ",
-            Description = "Cư dân một chung cư cũ không dám nhắm mắt khi tiếng gõ cửa vang lên lúc nửa đêm.",
-            Genre = "Horror",
-            DurationMinutes = 104,
-            AgeRating = "T18",
-            CreatedAt = now,
-        },
-    ];
+        TopMovies.All
+            .Select(seed => new Movie
+            {
+                Title = seed.Title,
+                OriginalTitle = seed.OriginalTitle,
+                ReleaseYear = seed.ReleaseYear,
+                DurationMinutes = seed.DurationMinutes,
+                AgeRating = seed.AgeRating,
+                Genre = seed.Genre,
+                Director = seed.Director,
+                ImdbRating = seed.ImdbRating,
+                Description = new MovieDescription
+                {
+                    Tagline = seed.Description.Tagline,
+                    Synopsis = seed.Description.Synopsis,
+                    Themes = [.. seed.Description.Themes],
+                    Highlights = [.. seed.Description.Highlights],
+                },
+                CreatedAt = now,
+                Cast = seed.Cast
+                    .Select((member, index) => new MovieCastMember
+                    {
+                        ActorName = member.ActorName,
+                        CharacterName = member.CharacterName,
+                        CharacterDescription = member.CharacterDescription,
+                        BillingOrder = index + 1,
+                    })
+                    .ToList(),
+            })
+            .ToArray();
 
     private static Auditorium CreateAuditorium(
         string name, string rows, int seatsPerRow, string vipRows, DateTime now) =>

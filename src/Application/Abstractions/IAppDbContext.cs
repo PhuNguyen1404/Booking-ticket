@@ -12,6 +12,8 @@ public interface IAppDbContext
 
     DbSet<Movie> Movies { get; }
 
+    DbSet<MovieCastMember> MovieCastMembers { get; }
+
     DbSet<Auditorium> Auditoriums { get; }
 
     DbSet<Seat> Seats { get; }

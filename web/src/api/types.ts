@@ -241,3 +241,27 @@ export interface AdminShowtimeDto {
   basePriceVnd: number;
   seatCount: number;
 }
+
+export interface MovieSalesTotalsDto {
+  tickets: number;
+  bookings: number;
+  ticketRevenueVnd: number;
+  comboRevenueVnd: number;
+}
+
+export interface MovieSalesDto {
+  movieId: number;
+  title: string;
+  isActive: boolean;
+  tickets: number;
+  bookings: number;
+  ticketRevenueVnd: number;
+  comboRevenueVnd: number;
+}
+
+export interface MovieSalesReportDto {
+  from: string;
+  to: string;
+  totals: MovieSalesTotalsDto;
+  movies: MovieSalesDto[];
+}

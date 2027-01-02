@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 import { RequireAuth } from './auth/RequireAuth';
 import { Layout } from './components/Layout';
 import { AdminCombosPage } from './pages/AdminCombosPage';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { AdminMovieFormPage } from './pages/AdminMovieFormPage';
 import { AdminMoviesPage } from './pages/AdminMoviesPage';
 import { AdminShowtimePage } from './pages/AdminShowtimePage';
@@ -36,6 +37,14 @@ export function App() {
             element={
               <RequireAuth>
                 <MyBookingsPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <RequireAuth role="Admin">
+                <AdminDashboardPage />
               </RequireAuth>
             }
           />

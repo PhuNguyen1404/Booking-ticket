@@ -36,6 +36,16 @@ _Plan: `C:\Coding\Booking ticket\plans\admin-console\PLAN.md` · Host root: `C:\
 | 2027-01-02 13:53 | group 2 | gate GREEN | — | run 1, 0 failures |
 | 2027-01-02 13:56 | group 2 | review | change-reviewer | CLEAN |
 | 2027-01-02 13:56 | group 2 | group done | — | — |
+| 2027-01-02 13:58 | task-210 | dispatch | task-executor-pro | group 3, 3 in this wave |
+| 2027-01-02 13:58 | task-211 | dispatch | task-executor-pro | group 3, 3 in this wave |
+| 2027-01-02 13:58 | task-212 | dispatch | task-executor | group 3, 3 in this wave |
+| 2027-01-02 14:00 | task-210 | implemented | — | — |
+| 2027-01-02 14:00 | task-211 | implemented | — | — |
+| 2027-01-02 14:00 | task-212 | implemented | — | — |
+| 2027-01-02 14:02 | group 3 | gate GREEN | — | run 1, 0 failures |
+| 2027-01-02 14:03 | group 3 | review | change-reviewer | CLEAN |
+| 2027-01-02 14:03 | group 3 | group done | — | — |
+| 2027-01-02 14:04 | plan | done | — | — |
 
 ---
 
@@ -43,20 +53,19 @@ _Plan: `C:\Coding\Booking ticket\plans\admin-console\PLAN.md` · Host root: `C:\
 
 _Script tự viết lại sau mỗi lần đổi trạng thái — đừng sửa tay._
 
-**Đang ở đâu** (2027-01-02 13:56)
+**Đang ở đâu** (2027-01-02 14:04)
 
-- Nhóm đang chạy: 3 / 3
-- Xong: task-201, task-202, task-203, task-204, task-205, task-206, task-207, task-208, task-209
+- Xong: task-201, task-202, task-203, task-204, task-205, task-206, task-207, task-208, task-209, task-210, task-211, task-212
 - Đã viết code, nhóm chưa kiểm xong: không
 - Đang làm dở / bị ngắt: không
-- Chưa làm: task-210, task-211, task-212
+- Chưa làm: không
 - Bị chặn: không
 - Chờ người kiểm tay: không
 - Cách chạy đã chọn: Mode: by-group · UI check: none · Git: none (PLAN.md § Execution)
 
 **Việc kế tiếp**
 
-Làm tiếp: task-210 (Admin dashboard API: movie sales report), task-211 (Web: admin dashboard page), task-212 (Update requirements, ERD and architecture docs). Tiêu chí hoàn thành nằm trong `## Definition of Done` của từng spec.
+Mọi task đã xong. Làm các mục trong `## After execution / merge` của PLAN.md.
 
 **File cần đọc (đường dẫn tuyệt đối)**
 
@@ -64,9 +73,6 @@ Làm tiếp: task-210 (Admin dashboard API: movie sales report), task-211 (Web: 
 - `C:\Coding\Booking ticket\plans\admin-console\SYSTEM-CONTEXT.md`
 - `C:\Coding\Booking ticket\plans\admin-console\testcases.md`
 - `C:\Coding\Booking ticket\plans\admin-console\ISSUES.md`
-- `C:\Coding\Booking ticket\plans\admin-console\tasks\task-210.md`
-- `C:\Coding\Booking ticket\plans\admin-console\tasks\task-211.md`
-- `C:\Coding\Booking ticket\plans\admin-console\tasks\task-212.md`
 
 Đường dẫn trong spec tính từ: `C:\Coding\Booking ticket`
 

@@ -1,6 +1,6 @@
 # Plan: Admin console (dashboard, quản lý phim, suất chiếu, combo)
 
-_Drafted: 2027-01-02 · Status: executing_
+_Drafted: 2027-01-02 · Status: done_
 
 ## Summary
 Mở rộng khu admin, gồm ba phần:
@@ -55,11 +55,11 @@ Dữ liệu đã có booking thì không xóa được, chỉ ẩn được. Su�
 - Readable view of all of the above, generated — do not edit: `./dashboard.html`
 
 ## Global acceptance criteria
-- [ ] Admin thêm, sửa, ẩn, xóa được phim và suất chiếu. Dữ liệu đã có booking bị chặn xóa, báo lỗi rõ ràng.
-- [ ] Phim hoặc suất bị ẩn không còn hiện với khách và không giữ ghế được; booking đã có vẫn dùng bình thường.
-- [ ] Admin quản lý được combo; khách chọn combo ở trang booking, số tiền thu và hoàn gồm cả combo.
-- [ ] Dashboard hiện xếp hạng phim theo số vé đã thanh toán, có doanh thu vé và combo, lọc được theo khoảng ngày.
-- [ ] Chỉ admin truy cập được `/api/admin/*` và `/admin/*`.
+- [x] Admin thêm, sửa, ẩn, xóa được phim và suất chiếu. Dữ liệu đã có booking bị chặn xóa, báo lỗi rõ ràng.
+- [x] Phim hoặc suất bị ẩn không còn hiện với khách và không giữ ghế được; booking đã có vẫn dùng bình thường.
+- [x] Admin quản lý được combo; khách chọn combo ở trang booking, số tiền thu và hoàn gồm cả combo.
+- [x] Dashboard hiện xếp hạng phim theo số vé đã thanh toán, có doanh thu vé và combo, lọc được theo khoảng ngày.
+- [x] Chỉ admin truy cập được `/api/admin/*` và `/admin/*`.
 
 ## Testcase gate
 - [x] User has reviewed and agreed to `testcases.md`. **Execution must not start before this
@@ -77,9 +77,9 @@ Dữ liệu đã có booking thì không xóa được, chỉ ẩn được. Su�
 | task-207 | Pay a booking with combos | — | 2 | task-206 | sonnet | high | none | done |
 | task-208 | Web: admin combos page | — | 2 | — | sonnet | low | none | done |
 | task-209 | Web: choose combos on the booking page | — | 2 | task-208 | sonnet | low | none | done |
-| task-210 | Admin dashboard API: movie sales report | — | 3 | — | sonnet | low | none | todo |
-| task-211 | Web: admin dashboard page | — | 3 | — | sonnet | low | none | todo |
-| task-212 | Update requirements, ERD and architecture docs | — | 3 | — | haiku | low | none | todo |
+| task-210 | Admin dashboard API: movie sales report | — | 3 | — | sonnet | low | none | done |
+| task-211 | Web: admin dashboard page | — | 3 | — | sonnet | low | none | done |
+| task-212 | Update requirements, ERD and architecture docs | — | 3 | — | haiku | low | none | done |
 
 `status`: `todo` → `in-progress` → `implemented` (written, its group not checked yet) → `done`;
 or `blocked` | `needs-human`. `ui_verify`: `none` until the user switches the UI check on, then
@@ -98,8 +98,8 @@ or `blocked` | `needs-human`. `ui_verify`: `none` until the user switches the UI
 - [x] Demonstrable: TC-33…TC-50 xanh; khách thanh toán vé kèm combo, hủy vé được hoàn đủ.
 
 ### Group 3 — Dashboard và tài liệu
-- [ ] Reachable: `GET /api/admin/dashboard/movie-sales`; web `/admin` (mục `Tổng quan` của `AdminNav`, đích của link `Quản trị`).
-- [ ] Demonstrable: TC-52…TC-59, TC-61 xanh; `docs/` và `ARCHITECTURE.md` mô tả đúng khu admin và combo.
+- [x] Reachable: `GET /api/admin/dashboard/movie-sales`; web `/admin` (mục `Tổng quan` của `AdminNav`, đích của link `Quản trị`).
+- [x] Demonstrable: TC-52…TC-59, TC-61 xanh; `docs/` và `ARCHITECTURE.md` mô tả đúng khu admin và combo.
 
 ## Gate
 ```gate
@@ -119,6 +119,7 @@ web-build  | final | . | npm --prefix web run build
 | task-204 | Web: admin navigation, movies list and movie form (TC-31, TC-32) | chưa ai mở app xem | `tasks\task-204.md` § UI check |
 | task-205 | Web: admin showtimes list and edit mode of the showtime form (TC-30, TC-32) | chưa ai mở app xem | `tasks\task-205.md` § UI check |
 | task-209 | Web: choose combos on the booking page (TC-51) | chưa ai mở app xem | `tasks\task-209.md` § UI check |
+| task-211 | Web: admin dashboard page (TC-60) | chưa ai mở app xem | `tasks\task-211.md` § UI check |
 
 ## After execution / merge
 - [ ] Write guard re-locked (e.g. grant file deleted), if any

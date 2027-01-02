@@ -14,7 +14,7 @@ files:
 model: sonnet
 risk: low
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
@@ -22,17 +22,17 @@ Trang `/admin` (Tổng quan) hiện số vé và doanh thu theo phim trong kho�
 nào được xem nhiều nhất.
 
 ## Definition of Done
-- [ ] `types.ts` có `MovieSalesReportDto`, `MovieSalesTotalsDto`, `MovieSalesDto` (camelCase, như § Shared names).
-- [ ] `App.tsx` có route `/admin` bọc `RequireAuth role="Admin"`. `AdminNav` có mục đầu `Tổng quan` (`/admin`, `end`). Link `Quản trị` trong `Layout` đổi đích thành `/admin`.
-- [ ] Bộ lọc có `Từ ngày` và `Đến ngày` (`<input type="date">`), mặc định 30 ngày gần nhất theo giờ trình duyệt (ngày cuối là hôm nay), và nút `Xem`. Bấm `Xem` gọi `GET /api/admin/dashboard/movie-sales?from=<ISO>&to=<ISO>` (TC-58):
+- [x] `types.ts` có `MovieSalesReportDto`, `MovieSalesTotalsDto`, `MovieSalesDto` (camelCase, như § Shared names).
+- [x] `App.tsx` có route `/admin` bọc `RequireAuth role="Admin"`. `AdminNav` có mục đầu `Tổng quan` (`/admin`, `end`). Link `Quản trị` trong `Layout` đổi đích thành `/admin`.
+- [x] Bộ lọc có `Từ ngày` và `Đến ngày` (`<input type="date">`), mặc định 30 ngày gần nhất theo giờ trình duyệt (ngày cuối là hôm nay), và nút `Xem`. Bấm `Xem` gọi `GET /api/admin/dashboard/movie-sales?from=<ISO>&to=<ISO>` (TC-58):
   - `from` = 00:00 giờ địa phương của `Từ ngày`;
   - `to` = 00:00 giờ địa phương của ngày sau `Đến ngày`;
   - cả hai là `Date.toISOString()`; query key `['movie-sales', from, to]`.
   `Đến ngày` trước `Từ ngày` thì hiện `Ngày kết thúc phải sau ngày bắt đầu` và không gọi API.
-- [ ] 4 ô tổng: `Vé đã bán`, `Số booking`, `Doanh thu vé`, `Doanh thu combo` (tiền dùng `formatVnd`) (TC-57).
-- [ ] Bảng xếp hạng có các cột `#`, `Phim` (kèm chữ `Đang ẩn` nếu `isActive` false), `Vé`, `Booking`, `Doanh thu vé`, `Doanh thu combo`, và cột `Tỷ lệ`. Cột `Tỷ lệ` là thanh `div` có `style={{ width: \`${tickets / maxTickets * 100}%\` }}` và `aria-label="<tickets> vé"` (TC-57).
-- [ ] Rỗng: `Chưa có vé nào được bán trong khoảng này`. Lỗi: `ErrorState` kèm thử lại. Đang tải: `Loading` (TC-59).
-- [ ] Lỗi 400 của server (ví dụ khoảng quá 366 ngày) hiện `errorMessage` cùng lỗi field nếu có.
+- [x] 4 ô tổng: `Vé đã bán`, `Số booking`, `Doanh thu vé`, `Doanh thu combo` (tiền dùng `formatVnd`) (TC-57).
+- [x] Bảng xếp hạng có các cột `#`, `Phim` (kèm chữ `Đang ẩn` nếu `isActive` false), `Vé`, `Booking`, `Doanh thu vé`, `Doanh thu combo`, và cột `Tỷ lệ`. Cột `Tỷ lệ` là thanh `div` có `style={{ width: \`${tickets / maxTickets * 100}%\` }}` và `aria-label="<tickets> vé"` (TC-57).
+- [x] Rỗng: `Chưa có vé nào được bán trong khoảng này`. Lỗi: `ErrorState` kèm thử lại. Đang tải: `Loading` (TC-59).
+- [x] Lỗi 400 của server (ví dụ khoảng quá 366 ngày) hiện `errorMessage` cùng lỗi field nếu có.
 
 ## Wiring
 - Adds: `AdminDashboardPage`. Called from: `App.tsx` route `/admin`; `AdminNav` `Tổng quan`; `Layout` `Quản trị`.

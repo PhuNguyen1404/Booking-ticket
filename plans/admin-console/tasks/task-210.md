@@ -12,7 +12,7 @@ files:
 model: sonnet
 risk: low
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
@@ -20,17 +20,17 @@ status: todo
 khoảng thời gian, xếp phim bán chạy nhất lên đầu.
 
 ## Definition of Done
-- [ ] Response là `MovieSalesReportDto` như § Shared names; chỉ đếm booking `Status == Paid` có `PaidAt` trong `[from, to)` (TC-52).
-- [ ] Các số liệu (TC-52):
+- [x] Response là `MovieSalesReportDto` như § Shared names; chỉ đếm booking `Status == Paid` có `PaidAt` trong `[from, to)` (TC-52).
+- [x] Các số liệu (TC-52):
   - `Tickets`: số `BookingSeat`;
   - `Bookings`: số booking;
   - `TicketRevenueVnd`: tổng `BookingSeat.PriceVnd`;
   - `ComboRevenueVnd`: tổng `Quantity × UnitPriceVnd` của `BookingCombo`.
   Booking Pending, Cancelled, Expired và Paid ngoài khoảng không được tính.
-- [ ] `Movies`: chỉ phim có ít nhất 1 booking trong khoảng, sắp `Tickets` giảm, `TicketRevenueVnd` giảm, `MovieId` tăng, tối đa 100. `Totals` tính trên mọi booking trong khoảng, không chỉ 100 phim đầu (TC-52, TC-53).
-- [ ] Không tham số: `to` = `timeProvider.GetUtcNow()`, `from` = `to − 30 ngày`. `From` và `To` trong response là UTC. `from >= to`: 400 field `from`. `to − from > 366 ngày`: 400 field `to` (TC-54).
-- [ ] Phim ẩn vẫn có trong báo cáo với `IsActive = false` (TC-55). Khách nhận 403, ẩn danh nhận 401 (TC-56).
-- [ ] Test TC-61 đi qua HTTP thật: admin tạo combo (`POST /api/admin/combos`), khách giữ ghế và thanh toán kèm combo, rồi báo cáo có `ComboRevenueVnd` đúng cho phim đó.
+- [x] `Movies`: chỉ phim có ít nhất 1 booking trong khoảng, sắp `Tickets` giảm, `TicketRevenueVnd` giảm, `MovieId` tăng, tối đa 100. `Totals` tính trên mọi booking trong khoảng, không chỉ 100 phim đầu (TC-52, TC-53).
+- [x] Không tham số: `to` = `timeProvider.GetUtcNow()`, `from` = `to − 30 ngày`. `From` và `To` trong response là UTC. `from >= to`: 400 field `from`. `to − from > 366 ngày`: 400 field `to` (TC-54).
+- [x] Phim ẩn vẫn có trong báo cáo với `IsActive = false` (TC-55). Khách nhận 403, ẩn danh nhận 401 (TC-56).
+- [x] Test TC-61 đi qua HTTP thật: admin tạo combo (`POST /api/admin/combos`), khách giữ ghế và thanh toán kèm combo, rồi báo cáo có `ComboRevenueVnd` đúng cho phim đó.
 
 ## Wiring
 - Adds: `AdminDashboardController` (`[Route("api/admin/dashboard")]`, policy Admin, `[HttpGet("movie-sales")]` với `[FromQuery] DateTimeOffset? from, DateTimeOffset? to`), `AdminDashboardService : IAdminDashboardService, IApplicationService`.

@@ -34,6 +34,10 @@ internal static class BookingQueries
                     .ThenBy(s => s.Seat.Number)
                     .Select(s => new BookingSeatDto(s.SeatId, s.Seat.Row, s.Seat.Number, s.PriceVnd))
                     .ToList(),
+                Combos = b.Combos
+                    .OrderBy(x => x.Combo.Name)
+                    .Select(x => new BookingComboDto(x.ComboId, x.Combo.Name, x.Quantity, x.UnitPriceVnd))
+                    .ToList(),
             })
             .FirstOrDefaultAsync(ct);
 
@@ -69,6 +73,7 @@ internal static class BookingQueries
             row.PaidAt,
             row.CancelledAt,
             refundStatus,
-            row.Seats);
+            row.Seats,
+            row.Combos);
     }
 }

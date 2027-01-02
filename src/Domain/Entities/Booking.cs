@@ -32,6 +32,8 @@ public sealed class Booking
 
     public ICollection<Payment> Payments { get; set; } = [];
 
+    public ICollection<BookingCombo> Combos { get; set; } = [];
+
     /// <summary>A pending booking past its deadline counts as expired, even before it is updated in the database.</summary>
     public BookingStatus EffectiveStatus(DateTime utcNow) =>
         Status == BookingStatus.Pending && ExpiresAt < utcNow ? BookingStatus.Expired : Status;

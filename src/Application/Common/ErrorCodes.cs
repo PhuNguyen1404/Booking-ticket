@@ -15,6 +15,7 @@ public static class ErrorCodes
     public const string BookingNotPending = "BOOKING_NOT_PENDING";
     public const string BookingExpired = "BOOKING_EXPIRED";
     public const string CancelWindowClosed = "CANCEL_WINDOW_CLOSED";
+    public const string ComboUnavailable = "COMBO_UNAVAILABLE";
     public const string PaymentDeclined = "PAYMENT_DECLINED";
     public const string PaymentProviderError = "PAYMENT_PROVIDER_ERROR";
     public const string TooManyRequests = "TOO_MANY_REQUESTS";

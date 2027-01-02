@@ -28,6 +28,10 @@ public interface IAppDbContext
 
     DbSet<Payment> Payments { get; }
 
+    DbSet<Combo> Combos { get; }
+
+    DbSet<BookingCombo> BookingCombos { get; }
+
     DatabaseFacade Database { get; }
 
     ChangeTracker ChangeTracker { get; }

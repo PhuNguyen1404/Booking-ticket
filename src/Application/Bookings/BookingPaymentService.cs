@@ -22,11 +22,20 @@ public sealed class BookingPaymentService(
         Paid,
         NotPending,
         Expired,
+        ComboUnavailable,
     }
 
-    public async Task<BookingDto> PayAsync(int userId, Guid bookingId, PaymentOutcome outcome, CancellationToken ct)
+    private sealed record ComboCharge(int ComboId, int Quantity, long UnitPriceVnd);
+
+    public async Task<BookingDto> PayAsync(
+        int userId,
+        Guid bookingId,
+        PaymentOutcome outcome,
+        IReadOnlyList<ComboLineRequest> combos,
+        CancellationToken ct)
     {
         var startedAt = UtcNow();
+        EnsureValidLines(combos);
 
         var booking = await db.Bookings.AsNoTracking()
             .Where(b => b.Id == bookingId && b.UserId == userId)
@@ -52,9 +61,15 @@ public sealed class BookingPaymentService(
             throw Expired();
         }
 
+        var lines = await PriceCombosAsync(combos, ct);
+
+        // A pending booking's total is the price of its seats alone; combos are only added by the commit.
+        var seatTotal = booking.TotalVnd;
+        var amount = seatTotal + lines.Sum(l => l.Quantity * l.UnitPriceVnd);
+
         // No transaction is open while the network is called (BE-14). The charge comes first and the commit
         // second; a commit that does not happen is compensated by a refund (BE-15).
-        var charge = await ChargeAsync(bookingId, booking.TotalVnd, outcome, ct);
+        var charge = await ChargeAsync(bookingId, amount, outcome, ct);
 
         // From here on the provider has answered, so a client that disconnects must not stop the bookkeeping.
         if (!charge.Succeeded)
@@ -63,7 +78,7 @@ public sealed class BookingPaymentService(
                 "Payment was declined for booking {BookingId}: {FailureReason}", bookingId, charge.FailureReason);
 
             db.Payments.Add(NewPayment(
-                Guid.CreateVersion7(), bookingId, booking.TotalVnd, PaymentStatus.Declined,
+                Guid.CreateVersion7(), bookingId, amount, PaymentStatus.Declined,
                 charge.ProviderReference, startedAt, startedAt));
             await db.SaveChangesAsync(CancellationToken.None);
 
@@ -75,7 +90,7 @@ public sealed class BookingPaymentService(
         try
         {
             result = await CommitAsync(
-                bookingId, paymentId, booking.TotalVnd, booking.SeatCount, charge.ProviderReference);
+                bookingId, paymentId, seatTotal, amount, lines, booking.SeatCount, charge.ProviderReference);
         }
         catch (Exception ex)
         {
@@ -84,7 +99,7 @@ public sealed class BookingPaymentService(
             // The error may have arrived after the database applied the commit.
             if (!await IsCommittedAsync(paymentId, bookingId))
             {
-                await RefundAsync(bookingId, booking.TotalVnd, charge.ProviderReference, startedAt);
+                await RefundAsync(bookingId, amount, charge.ProviderReference, startedAt);
                 throw;
             }
 
@@ -93,11 +108,16 @@ public sealed class BookingPaymentService(
 
         if (result != CommitResult.Paid)
         {
-            await RefundAsync(bookingId, booking.TotalVnd, charge.ProviderReference, startedAt);
+            await RefundAsync(bookingId, amount, charge.ProviderReference, startedAt);
 
             if (result == CommitResult.Expired)
             {
                 throw Expired();
+            }
+
+            if (result == CommitResult.ComboUnavailable)
+            {
+                throw ComboUnavailable();
             }
 
             var status = await db.Bookings.AsNoTracking()
@@ -113,6 +133,42 @@ public sealed class BookingPaymentService(
         }
 
         return await GetDtoAsync(userId, bookingId, ct);
+    }
+
+    private static void EnsureValidLines(IReadOnlyList<ComboLineRequest> combos)
+    {
+        // Model validation does not look at a null element of the list.
+        if (combos.Any(l => l is null))
+        {
+            throw InvalidCombos("A combo line must not be empty.");
+        }
+
+        if (combos.DistinctBy(l => l.ComboId).Count() != combos.Count)
+        {
+            throw InvalidCombos("Each combo may appear only once.");
+        }
+    }
+
+    /// <summary>Takes the prices from the database; the client only names the combos (BE-3).</summary>
+    private async Task<List<ComboCharge>> PriceCombosAsync(
+        IReadOnlyList<ComboLineRequest> combos, CancellationToken ct)
+    {
+        if (combos.Count == 0)
+        {
+            return [];
+        }
+
+        var ids = combos.Select(l => l.ComboId!.Value).ToList();
+        var prices = await db.Combos.AsNoTracking()
+            .Where(c => ids.Contains(c.Id) && c.IsActive)
+            .Select(c => new { c.Id, c.PriceVnd })
+            .ToDictionaryAsync(c => c.Id, c => c.PriceVnd, ct);
+        if (prices.Count != ids.Count)
+        {
+            throw ComboUnavailable();
+        }
+
+        return [.. combos.Select(l => new ComboCharge(l.ComboId!.Value, l.Quantity, prices[l.ComboId!.Value]))];
     }
 
     // Accepted limitation: a real provider may have taken the money of a charge that timed out here.
@@ -141,7 +197,13 @@ public sealed class BookingPaymentService(
     }
 
     private async Task<CommitResult> CommitAsync(
-        Guid bookingId, Guid paymentId, long amountVnd, int seatCount, string? providerReference)
+        Guid bookingId,
+        Guid paymentId,
+        long seatTotalVnd,
+        long amountVnd,
+        List<ComboCharge> lines,
+        int seatCount,
+        string? providerReference)
     {
         // Read again: time has passed while the provider was working.
         var now = UtcNow();
@@ -160,9 +222,12 @@ public sealed class BookingPaymentService(
                 await using var transaction = await db.Database.BeginTransactionAsync(token);
 
                 var paid = await db.Bookings
-                    .Where(b => b.Id == bookingId && b.Status == BookingStatus.Pending)
+                    .Where(b => b.Id == bookingId
+                        && b.Status == BookingStatus.Pending
+                        && b.TotalVnd == seatTotalVnd)
                     .ExecuteUpdateAsync(
                         x => x.SetProperty(b => b.Status, BookingStatus.Paid)
+                            .SetProperty(b => b.TotalVnd, amountVnd)
                             .SetProperty(b => b.PaidAt, now)
                             .SetProperty(b => b.UpdatedAt, now),
                         token);
@@ -182,6 +247,27 @@ public sealed class BookingPaymentService(
                 {
                     await transaction.RollbackAsync(token);
                     return CommitResult.Expired;
+                }
+
+                if (lines.Count > 0)
+                {
+                    // Read again inside the transaction: a combo can be hidden or deleted during the charge.
+                    // The price stays the one that was charged.
+                    var ids = lines.Select(l => l.ComboId).ToList();
+                    if (await db.Combos.CountAsync(c => ids.Contains(c.Id) && c.IsActive, token) != lines.Count)
+                    {
+                        await transaction.RollbackAsync(token);
+                        return CommitResult.ComboUnavailable;
+                    }
+
+                    // New entities on every attempt: a retry starts from a cleared change tracker.
+                    db.BookingCombos.AddRange(lines.Select(l => new BookingCombo
+                    {
+                        BookingId = bookingId,
+                        ComboId = l.ComboId,
+                        Quantity = l.Quantity,
+                        UnitPriceVnd = l.UnitPriceVnd,
+                    }));
                 }
 
                 db.Payments.Add(NewPayment(
@@ -293,4 +379,13 @@ public sealed class BookingPaymentService(
 
     private static AppException Expired() =>
         new(ErrorCodes.BookingExpired, "The seat hold of this booking has expired.");
+
+    private static AppException ComboUnavailable() =>
+        new(ErrorCodes.ComboUnavailable, "A combo is no longer available.");
+
+    private static AppException InvalidCombos(string message) =>
+        new(ErrorCodes.ValidationFailed, message)
+        {
+            FieldErrors = new Dictionary<string, string[]> { ["combos"] = [message] },
+        };
 }

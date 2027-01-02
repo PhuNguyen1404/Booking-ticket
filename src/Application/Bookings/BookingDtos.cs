@@ -24,9 +24,13 @@ public sealed record BookingDto(
     DateTime? PaidAt,
     DateTime? CancelledAt,
     string? RefundStatus,
-    IReadOnlyList<BookingSeatDto> Seats);
+    IReadOnlyList<BookingSeatDto> Seats,
+    IReadOnlyList<BookingComboDto> Combos);
 
 public sealed record BookingSeatDto(int SeatId, string Row, int Number, long PriceVnd);
+
+/// <summary><c>UnitPriceVnd</c> is the price that was charged, not the current price of the combo.</summary>
+public sealed record BookingComboDto(int ComboId, string Name, int Quantity, long UnitPriceVnd);
 
 /// <summary>Status is the effective status at the time of the request.</summary>
 public sealed record BookingSummaryDto(

@@ -29,6 +29,10 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 
     public DbSet<Payment> Payments => Set<Payment>();
 
+    public DbSet<Combo> Combos => Set<Combo>();
+
+    public DbSet<BookingCombo> BookingCombos => Set<BookingCombo>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);

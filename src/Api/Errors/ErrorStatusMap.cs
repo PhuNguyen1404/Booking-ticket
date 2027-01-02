@@ -18,7 +18,8 @@ public static class ErrorStatusMap
             or ErrorCodes.ResourceInUse
             or ErrorCodes.BookingNotPending
             or ErrorCodes.BookingExpired
-            or ErrorCodes.CancelWindowClosed => StatusCodes.Status409Conflict,
+            or ErrorCodes.CancelWindowClosed
+            or ErrorCodes.ComboUnavailable => StatusCodes.Status409Conflict,
         ErrorCodes.TooManyRequests => StatusCodes.Status429TooManyRequests,
         ErrorCodes.PaymentProviderError => StatusCodes.Status502BadGateway,
         _ => StatusCodes.Status500InternalServerError,

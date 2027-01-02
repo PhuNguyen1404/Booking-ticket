@@ -23,10 +23,20 @@ public sealed class DbSeeder(
     private static readonly TimeSpan VietnamOffset = TimeSpan.FromHours(7);
     private static readonly int[] StartHoursVietnam = [10, 14, 19];
 
+    public static readonly (string Name, string Description, long PriceVnd)[] Combos =
+    [
+        ("Combo Solo", "1 bắp ngọt vừa + 1 nước ngọt vừa", 79_000),
+        ("Combo Couple", "1 bắp ngọt lớn + 2 nước ngọt vừa", 109_000),
+        ("Combo Family", "2 bắp ngọt lớn + 4 nước ngọt vừa", 189_000),
+    ];
+
     public async Task SeedAsync(CancellationToken ct)
     {
         // Before the catalog check: an admin configured later must still be created.
         await SeedAdminAsync(ct);
+
+        // Also before it: a database with movies from before combos existed still gets them.
+        await SeedCombosAsync(ct);
 
         if (await db.Movies.AnyAsync(ct))
         {
@@ -68,6 +78,27 @@ public sealed class DbSeeder(
         await db.SaveChangesAsync(ct);
 
         logger.LogInformation("Seeded the admin account.");
+    }
+
+    private async Task SeedCombosAsync(CancellationToken ct)
+    {
+        if (await db.Combos.AnyAsync(ct))
+        {
+            return;
+        }
+
+        var now = timeProvider.GetUtcNow().UtcDateTime;
+        db.Combos.AddRange(Combos.Select(seed => new Combo
+        {
+            Name = seed.Name,
+            Description = seed.Description,
+            PriceVnd = seed.PriceVnd,
+            CreatedAt = now,
+            UpdatedAt = now,
+        }));
+        await db.SaveChangesAsync(ct);
+
+        logger.LogInformation("Seeded the sample combos.");
     }
 
     private async Task SeedCatalogAsync(CancellationToken ct)

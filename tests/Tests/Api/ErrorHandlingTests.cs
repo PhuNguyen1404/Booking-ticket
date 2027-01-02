@@ -37,6 +37,7 @@ public sealed class ErrorHandlingTests
         ["BOOKING_NOT_PENDING"] = 409,
         ["BOOKING_EXPIRED"] = 409,
         ["CANCEL_WINDOW_CLOSED"] = 409,
+        ["COMBO_UNAVAILABLE"] = 409,
         ["TOO_MANY_REQUESTS"] = 429,
         ["INTERNAL_ERROR"] = 500,
         ["PAYMENT_PROVIDER_ERROR"] = 502,

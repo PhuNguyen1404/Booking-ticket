@@ -91,6 +91,27 @@ namespace CinemaBooking.Infrastructure.Persistence.Migrations
                     b.ToTable("Bookings");
                 });
 
+            modelBuilder.Entity("CinemaBooking.Domain.Entities.BookingCombo", b =>
+                {
+                    b.Property<Guid>("BookingId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("ComboId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<long>("UnitPriceVnd")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("BookingId", "ComboId");
+
+                    b.HasIndex("ComboId");
+
+                    b.ToTable("BookingCombos");
+                });
+
             modelBuilder.Entity("CinemaBooking.Domain.Entities.BookingSeat", b =>
                 {
                     b.Property<Guid>("BookingId")
@@ -112,6 +133,47 @@ namespace CinemaBooking.Infrastructure.Persistence.Migrations
                     b.HasIndex("ShowtimeId");
 
                     b.ToTable("BookingSeats");
+                });
+
+            modelBuilder.Entity("CinemaBooking.Domain.Entities.Combo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("ImageUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<long>("PriceVnd")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Combos");
                 });
 
             modelBuilder.Entity("CinemaBooking.Domain.Entities.Movie", b =>
@@ -397,6 +459,25 @@ namespace CinemaBooking.Infrastructure.Persistence.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("CinemaBooking.Domain.Entities.BookingCombo", b =>
+                {
+                    b.HasOne("CinemaBooking.Domain.Entities.Booking", "Booking")
+                        .WithMany("Combos")
+                        .HasForeignKey("BookingId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CinemaBooking.Domain.Entities.Combo", "Combo")
+                        .WithMany()
+                        .HasForeignKey("ComboId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Booking");
+
+                    b.Navigation("Combo");
+                });
+
             modelBuilder.Entity("CinemaBooking.Domain.Entities.BookingSeat", b =>
                 {
                     b.HasOne("CinemaBooking.Domain.Entities.Booking", "Booking")
@@ -540,6 +621,8 @@ namespace CinemaBooking.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("CinemaBooking.Domain.Entities.Booking", b =>
                 {
+                    b.Navigation("Combos");
+
                     b.Navigation("Payments");
 
                     b.Navigation("Seats");

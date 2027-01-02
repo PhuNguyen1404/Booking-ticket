@@ -14,5 +14,6 @@ public sealed class BookingPaymentsController(IBookingPaymentService payments) :
 {
     [HttpPost("{id:guid}/pay")]
     public async Task<ActionResult<BookingDto>> Pay(Guid id, PayBookingRequest request, CancellationToken ct) =>
-        await payments.PayAsync(User.GetUserId(), id, request.SimulateOutcome ?? PaymentOutcome.Success, ct);
+        await payments.PayAsync(
+            User.GetUserId(), id, request.SimulateOutcome ?? PaymentOutcome.Success, request.Combos ?? [], ct);
 }

@@ -72,8 +72,10 @@ trạng thái, migration đầu tiên, dữ liệu mẫu.
 | task-008 | Hold seats, booking reads and fake payment gateway | — | 3 | task-007 | sonnet | high | none | done |
 | task-009 | Pay a booking with simulated payment | — | 3 | task-008 | sonnet | high | none | done |
 | task-010 | Cancel a booking and sweep expired holds | — | 3 | task-008 | sonnet | high | none | done |
-| task-013 | TC-58 (đếm ngược về 0 khóa Thanh toán) | chưa chạy: cần chờ 10 phút hoặc `Booking:HoldMinutes=1` | `tasks\task-013.md` § UI check bước 5 |
-| task-014 | Admin tạo suất, trùng giờ (TC-62 bước 2–4) | chưa chạy: cần đăng nhập admin bằng mật khẩu của người dùng | `tasks\task-014.md` § UI check bước 2–4 |
+| task-011 | Web scaffold, API client, auth and routing | — | 4 | task-010 | sonnet | low | none | done |
+| task-012 | Web: movies, showtimes, seat map and hold | — | 4 | task-011 | sonnet | low | none | done |
+| task-013 | Web: booking page with pay/cancel and my bookings | — | 4 | task-011 | sonnet | low | none | done |
+| task-014 | Web: admin create showtime page | — | 4 | task-011 | haiku | low | none | done |
 
 ## Groups — each one is a shippable slice
 

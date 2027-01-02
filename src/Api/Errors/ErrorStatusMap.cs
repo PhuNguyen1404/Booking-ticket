@@ -15,6 +15,7 @@ public static class ErrorStatusMap
             or ErrorCodes.SeatUnavailable
             or ErrorCodes.ShowtimeClosed
             or ErrorCodes.ShowtimeOverlap
+            or ErrorCodes.ResourceInUse
             or ErrorCodes.BookingNotPending
             or ErrorCodes.BookingExpired
             or ErrorCodes.CancelWindowClosed => StatusCodes.Status409Conflict,

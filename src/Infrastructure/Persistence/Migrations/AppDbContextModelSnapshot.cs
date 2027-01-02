@@ -146,6 +146,9 @@ namespace CinemaBooking.Infrastructure.Persistence.Migrations
                         .HasPrecision(3, 1)
                         .HasColumnType("decimal(3,1)");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<string>("OriginalTitle")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
@@ -284,6 +287,9 @@ namespace CinemaBooking.Infrastructure.Persistence.Migrations
 
                     b.Property<DateTime>("EndsAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
 
                     b.Property<int>("MovieId")
                         .HasColumnType("int");

@@ -14,7 +14,7 @@ public sealed class MovieQueries(IAppDbContext db, TimeProvider timeProvider) : 
     {
         var (normalizedPage, normalizedPageSize) = Paging.Normalize(page, pageSize);
 
-        var movies = db.Movies.AsNoTracking();
+        var movies = db.Movies.AsNoTracking().Where(m => m.IsActive);
         var totalCount = await movies.CountAsync(ct);
 
         // A page beyond the int range of Skip holds no rows, so it is answered without querying.
@@ -47,7 +47,7 @@ public sealed class MovieQueries(IAppDbContext db, TimeProvider timeProvider) : 
     public async Task<MovieDetailDto> GetAsync(int movieId, CancellationToken ct)
     {
         var movie = await db.Movies.AsNoTracking()
-            .Where(m => m.Id == movieId)
+            .Where(m => m.Id == movieId && m.IsActive)
             .Select(m => new MovieDetailDto(
                 m.Id,
                 m.Title,
@@ -73,14 +73,14 @@ public sealed class MovieQueries(IAppDbContext db, TimeProvider timeProvider) : 
         var now = timeProvider.GetUtcNow().UtcDateTime;
         var windowEnd = now.AddDays(ShowtimeWindowDays);
 
-        var movieExists = await db.Movies.AsNoTracking().AnyAsync(m => m.Id == movieId, ct);
+        var movieExists = await db.Movies.AsNoTracking().AnyAsync(m => m.Id == movieId && m.IsActive, ct);
         if (!movieExists)
         {
             throw new AppException(ErrorCodes.NotFound, "Movie not found.");
         }
 
         return await db.Showtimes.AsNoTracking()
-            .Where(s => s.MovieId == movieId && s.StartsAt > now && s.StartsAt <= windowEnd)
+            .Where(s => s.MovieId == movieId && s.IsActive && s.StartsAt > now && s.StartsAt <= windowEnd)
             .OrderBy(s => s.StartsAt)
             .ThenBy(s => s.Id)
             .Select(s => new ShowtimeDto(

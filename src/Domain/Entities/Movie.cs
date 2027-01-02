@@ -24,6 +24,9 @@ public sealed class Movie
 
     public DateTime CreatedAt { get; set; }
 
+    /// <summary>A hidden movie, with all its showtimes, is not offered to customers.</summary>
+    public bool IsActive { get; set; } = true;
+
     public ICollection<Showtime> Showtimes { get; set; } = [];
 
     public ICollection<MovieCastMember> Cast { get; set; } = [];

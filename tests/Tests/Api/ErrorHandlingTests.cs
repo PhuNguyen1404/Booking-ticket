@@ -33,6 +33,7 @@ public sealed class ErrorHandlingTests
         ["SEAT_UNAVAILABLE"] = 409,
         ["SHOWTIME_CLOSED"] = 409,
         ["SHOWTIME_OVERLAP"] = 409,
+        ["RESOURCE_IN_USE"] = 409,
         ["BOOKING_NOT_PENDING"] = 409,
         ["BOOKING_EXPIRED"] = 409,
         ["CANCEL_WINDOW_CLOSED"] = 409,

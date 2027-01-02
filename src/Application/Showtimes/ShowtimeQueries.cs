@@ -13,7 +13,7 @@ public sealed class ShowtimeQueries(IAppDbContext db, TimeProvider timeProvider)
         var now = timeProvider.GetUtcNow().UtcDateTime;
 
         var header = await db.Showtimes.AsNoTracking()
-            .Where(s => s.Id == showtimeId)
+            .Where(s => s.Id == showtimeId && s.IsActive && s.Movie.IsActive)
             .Select(s => new { s.Id, MovieTitle = s.Movie.Title, AuditoriumName = s.Auditorium.Name, s.StartsAt })
             .FirstOrDefaultAsync(ct)
             ?? throw new AppException(ErrorCodes.NotFound, "Showtime not found.");

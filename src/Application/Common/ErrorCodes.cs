@@ -11,6 +11,7 @@ public static class ErrorCodes
     public const string SeatUnavailable = "SEAT_UNAVAILABLE";
     public const string ShowtimeClosed = "SHOWTIME_CLOSED";
     public const string ShowtimeOverlap = "SHOWTIME_OVERLAP";
+    public const string ResourceInUse = "RESOURCE_IN_USE";
     public const string BookingNotPending = "BOOKING_NOT_PENDING";
     public const string BookingExpired = "BOOKING_EXPIRED";
     public const string CancelWindowClosed = "CANCEL_WINDOW_CLOSED";

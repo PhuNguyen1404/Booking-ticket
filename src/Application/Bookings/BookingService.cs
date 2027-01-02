@@ -25,14 +25,19 @@ public sealed class BookingService(IAppDbContext db, TimeProvider timeProvider, 
         var showtimeId = request.ShowtimeId
             ?? throw Invalid("showtimeId", "The ShowtimeId field is required.");
 
-        var startsAt = await db.Showtimes.AsNoTracking()
+        var showtime = await db.Showtimes.AsNoTracking()
             .Where(s => s.Id == showtimeId)
-            .Select(s => (DateTime?)s.StartsAt)
+            .Select(s => new { s.StartsAt, IsPublic = s.IsActive && s.Movie.IsActive })
             .FirstOrDefaultAsync(ct)
             ?? throw new AppException(ErrorCodes.NotFound, "Showtime not found.");
-        if (startsAt <= now)
+        if (showtime.StartsAt <= now)
         {
             throw new AppException(ErrorCodes.ShowtimeClosed, "This showtime has already started.");
+        }
+
+        if (!showtime.IsPublic)
+        {
+            throw new AppException(ErrorCodes.ShowtimeClosed, "This showtime is not available.");
         }
 
         var known = await db.ShowtimeSeats.CountAsync(s => s.ShowtimeId == showtimeId && ids.Contains(s.SeatId), ct);

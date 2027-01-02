@@ -16,6 +16,9 @@ public sealed class Showtime
 
     public DateTime CreatedAt { get; set; }
 
+    /// <summary>A hidden showtime is not offered to customers; bookings already made keep working.</summary>
+    public bool IsActive { get; set; } = true;
+
     public Movie Movie { get; set; } = null!;
 
     public Auditorium Auditorium { get; set; } = null!;

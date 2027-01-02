@@ -1,6 +1,6 @@
 # ERD — Cinema Booking
 
-Sơ đồ quan hệ thực thể của 10 bảng: 9 bảng trong `SYSTEM-CONTEXT.md` § Schema và `MovieCastMembers`. Tất cả khóa ngoại dùng `DeleteBehavior.Restrict`; thời gian là UTC; tiền là `bigint` VND.
+Sơ đồ quan hệ thực thể của 12 bảng: 9 bảng trong `SYSTEM-CONTEXT.md` § Schema, `MovieCastMembers`, `Combos` và `BookingCombos`. Tất cả khóa ngoại dùng `DeleteBehavior.Restrict`; thời gian là UTC; tiền là `bigint` VND.
 
 ```mermaid
 erDiagram
@@ -23,6 +23,7 @@ erDiagram
         string Genre "tối đa 50"
         int DurationMinutes
         string AgeRating "tối đa 10"
+        bool IsActive "mặc định true; false = ẩn"
         datetime CreatedAt
     }
     MovieCastMembers {
@@ -52,7 +53,24 @@ erDiagram
         datetime StartsAt
         datetime EndsAt
         bigint BasePriceVnd
+        bool IsActive "mặc định true; false = ẩn"
         datetime CreatedAt
+    }
+    Combos {
+        int Id PK
+        string Name UK "tối đa 100"
+        string Description "tối đa 500, nullable"
+        bigint PriceVnd
+        string ImageUrl "tối đa 500, nullable"
+        bool IsActive
+        datetime CreatedAt
+        datetime UpdatedAt
+    }
+    BookingCombos {
+        guid BookingId PK, FK
+        int ComboId PK, FK
+        int Quantity "1 đến 10"
+        bigint UnitPriceVnd
     }
     ShowtimeSeats {
         int ShowtimeId PK, FK
@@ -103,6 +121,8 @@ erDiagram
     Seats ||--o{ BookingSeats : "được ghi trong"
     Showtimes ||--o{ BookingSeats : "thuộc suất"
     Bookings ||--o{ Payments : "có"
+    Bookings ||--o{ BookingCombos : "mua kèm"
+    Combos ||--o{ BookingCombos : "được bán trong"
 ```
 
 ## Giải thích quan hệ
@@ -120,6 +140,8 @@ erDiagram
 11. **Bookings 1–n Payments** (`Payments.BookingId` → `Bookings.Id`). Một booking có thể có nhiều lần thanh toán (ví dụ thanh toán bị từ chối rồi thành công, hoặc giao dịch hoàn tiền); mỗi giao dịch thuộc đúng một booking.
 12. **Showtimes 1–n BookingSeats** (`BookingSeats.ShowtimeId` → `Showtimes.Id`). Lưu suất chiếu ngay trên dòng lịch sử để truy vấn vé theo suất mà không cần đi qua `Bookings`; luôn bằng `Bookings.ShowtimeId` của booking đó.
 13. **Movies 1–n MovieCastMembers** (`MovieCastMembers.MovieId` → `Movies.Id`). Mỗi dòng là một nhân vật của phim cùng diễn viên đóng vai đó; một phim có thể chưa có dòng nào. Cặp `(MovieId, BillingOrder)` là duy nhất và `BillingOrder` quyết định thứ tự hiển thị.
+14. **Bookings 1–n BookingCombos** (`BookingCombos.BookingId` → `Bookings.Id`). Combo khách mua kèm trong lần thanh toán; khóa chính kép `(BookingId, ComboId)` nên mỗi loại combo chỉ có một dòng trong một booking. `UnitPriceVnd` là giá chốt tại lúc thanh toán, không đổi khi admin đổi giá sau đó.
+15. **Combos 1–n BookingCombos** (`BookingCombos.ComboId` → `Combos.Id`). Một combo có thể nằm trong nhiều booking đã thanh toán. Khóa ngoại là `Restrict`, nên combo đã bán không xóa được; admin chỉ ẩn combo.
 
 ### Vì sao có cả ShowtimeSeats và BookingSeats
 

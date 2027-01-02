@@ -12,11 +12,12 @@ Runtime:
 ## Domain map
 | Domain | Sở hữu | Entry point | Spec |
 | --- | --- | --- | --- |
-| Catalog | phim (kèm mô tả JSON và dàn diễn viên), phòng chiếu, ghế, suất chiếu | `/api/movies`, `/api/movies/{id}`, `/api/movies/{id}/showtimes`, `/api/showtimes/{id}/seats`, `/api/admin/*` | `docs/product-specs/requirements.md`, `docs/design-docs/erd.md` |
+| Catalog | phim (kèm mô tả JSON và dàn diễn viên), phòng chiếu, ghế, suất chiếu; cờ ẩn (`IsActive`) của phim và suất | `/api/movies`, `/api/movies/{id}`, `/api/movies/{id}/showtimes`, `/api/showtimes/{id}/seats`, `/api/admin/movies`, `/api/admin/showtimes`, `/api/admin/dashboard`, `/api/admin/*` | `docs/product-specs/requirements.md`, `docs/design-docs/erd.md` |
 | Booking | giữ ghế, booking, trạng thái | `/api/bookings` (tạo, xem, danh sách của tôi) | `docs/design-docs/booking-states.md`, `docs/design-docs/seat-hold.md` |
 | Payment | thanh toán và hoàn tiền giả lập | `POST /api/bookings/{id}/pay`, `POST /api/bookings/{id}/cancel`, `IPaymentGateway` | `docs/design-docs/booking-states.md` |
+| Combo | combo bán kèm vé, giá chốt khi thanh toán (`BookingCombo`) | `/api/combos`, `/api/admin/combos` | `docs/product-specs/requirements.md`, `docs/design-docs/booking-states.md` |
 | Identity | người dùng, đăng ký, đăng nhập, JWT | `/api/auth/*` | `docs/SECURITY.md` |
-| Web | màn hình khách và admin | `web/src/pages` | `docs/product-specs/requirements.md` |
+| Web | màn hình khách và khu admin `/admin` | `web/src/pages` | `docs/product-specs/requirements.md` |
 
 ## Layer model
 ```
@@ -38,7 +39,7 @@ Application ≈ Service, Api ≈ Runtime, web ≈ UI.
 | Concern | Boundary | Ghi chú |
 | --- | --- | --- |
 | Thời gian | `TimeProvider` được inject | Không `DateTime.Now/UtcNow` trong `src/`; test dùng `FakeTimeProvider` |
-| Lỗi | `AppException` + `ErrorCodes` → `AppExceptionHandler` (`src/Api/Errors/`) | Một dạng ProblemDetails duy nhất; HTTP theo `ErrorStatusMap.cs` |
+| Lỗi | `AppException` + `ErrorCodes` → `AppExceptionHandler` (`src/Api/Errors/`) | Một dạng ProblemDetails duy nhất; HTTP theo `ErrorStatusMap.cs`; `RESOURCE_IN_USE` (409) cho thao tác bị chặn vì đã có booking |
 | Auth | `src/Api/Auth/` | JWT HS256 (issuer/audience cố định), cookie `cb_access`, policy `Admin` |
 | Thanh toán | `IPaymentGateway` (Application), bản giả lập ở Infrastructure | Không gọi trong transaction |
 | Cấu hình | section `Database`, `Jwt`, `Booking`, `Seed`, `RateLimiting` | Validate lúc khởi động; lỗi nêu đúng tên khóa |

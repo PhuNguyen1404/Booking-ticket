@@ -123,6 +123,82 @@ export interface AuditoriumDto {
   seatCount: number;
 }
 
+export interface AdminMovieListItemDto {
+  id: number;
+  title: string;
+  genre: string;
+  durationMinutes: number;
+  ageRating: string;
+  releaseYear: number | null;
+  isActive: boolean;
+  showtimeCount: number;
+  bookingCount: number;
+}
+
+export interface AdminCastMemberDto {
+  actorName: string;
+  characterName: string;
+  characterDescription: string;
+}
+
+export interface AdminMovieDetailDto {
+  id: number;
+  title: string;
+  originalTitle: string | null;
+  releaseYear: number | null;
+  director: string | null;
+  imdbRating: number | null;
+  genre: string;
+  durationMinutes: number;
+  ageRating: string;
+  isActive: boolean;
+  description: MovieDescription | null;
+  cast: AdminCastMemberDto[];
+  showtimeCount: number;
+  bookingCount: number;
+}
+
+export interface SaveMovieDescription {
+  tagline: string | null;
+  synopsis: string | null;
+  themes: string[];
+  highlights: string[];
+}
+
+export interface SaveCastMember {
+  actorName: string;
+  characterName: string;
+  characterDescription: string | null;
+}
+
+export interface SaveMovieRequest {
+  title: string;
+  originalTitle: string | null;
+  releaseYear: number | null;
+  director: string | null;
+  imdbRating: number | null;
+  genre: string;
+  durationMinutes: number;
+  ageRating: string;
+  description: SaveMovieDescription | null;
+  cast: SaveCastMember[];
+}
+
+export interface AdminShowtimeListItemDto {
+  id: number;
+  movieId: number;
+  movieTitle: string;
+  auditoriumId: number;
+  auditoriumName: string;
+  startsAt: string;
+  endsAt: string;
+  basePriceVnd: number;
+  isActive: boolean;
+  movieIsActive: boolean;
+  bookingCount: number;
+  soldSeatCount: number;
+}
+
 export interface AdminShowtimeDto {
   id: number;
   movieId: number;

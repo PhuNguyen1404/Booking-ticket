@@ -1,7 +1,10 @@
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { RequireAuth } from './auth/RequireAuth';
 import { Layout } from './components/Layout';
+import { AdminMovieFormPage } from './pages/AdminMovieFormPage';
+import { AdminMoviesPage } from './pages/AdminMoviesPage';
 import { AdminShowtimePage } from './pages/AdminShowtimePage';
+import { AdminShowtimesPage } from './pages/AdminShowtimesPage';
 import { BookingPage } from './pages/BookingPage';
 import { LoginPage } from './pages/LoginPage';
 import { MovieShowtimesPage } from './pages/MovieShowtimesPage';
@@ -36,7 +39,47 @@ export function App() {
             }
           />
           <Route
+            path="/admin/movies"
+            element={
+              <RequireAuth role="Admin">
+                <AdminMoviesPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/admin/movies/new"
+            element={
+              <RequireAuth role="Admin">
+                <AdminMovieFormPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/admin/movies/:movieId/edit"
+            element={
+              <RequireAuth role="Admin">
+                <AdminMovieFormPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/admin/showtimes"
+            element={
+              <RequireAuth role="Admin">
+                <AdminShowtimesPage />
+              </RequireAuth>
+            }
+          />
+          <Route
             path="/admin/showtimes/new"
+            element={
+              <RequireAuth role="Admin">
+                <AdminShowtimePage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/admin/showtimes/:showtimeId/edit"
             element={
               <RequireAuth role="Admin">
                 <AdminShowtimePage />

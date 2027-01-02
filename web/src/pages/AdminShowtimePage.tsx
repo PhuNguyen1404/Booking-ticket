@@ -1,15 +1,30 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
+import { useNavigate, useParams } from 'react-router';
+import { adminMoviesQuery } from '../api/adminQueries';
 import { ApiError, apiFetch } from '../api/client';
-import type { AdminShowtimeDto, AuditoriumDto, MovieDto, Paged } from '../api/types';
+import type { AdminShowtimeDto, AdminShowtimeListItemDto, AuditoriumDto, Paged } from '../api/types';
+import { AdminNav } from '../components/AdminNav';
 import { ErrorState, Loading } from '../components/QueryState';
 import { errorMessage } from '../lib/errorMessages';
 import { formatDateTime } from '../lib/format';
+import { parseId } from '../lib/routeParams';
 import styles from './AdminShowtimePage.module.css';
+import { NotFoundPage } from './NotFoundPage';
 
 const DEFAULT_BASE_PRICE_VND = '90000';
 
-interface CreateShowtimeInput {
+// The value a datetime-local input expects, in the browser's time zone; empty for an unreadable time.
+function toLocalInputValue(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  return `${day}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+// The body of both POST and PUT.
+interface SaveShowtimeInput {
   movieId: number;
   auditoriumId: number;
   startsAt: string;
@@ -20,29 +35,80 @@ type FieldName = 'movieId' | 'auditoriumId' | 'startsAt' | 'basePriceVnd';
 type LocalErrors = Partial<Record<FieldName, string>>;
 
 export function AdminShowtimePage() {
+  const raw = useParams().showtimeId;
+  if (raw === undefined) {
+    return (
+      <>
+        <AdminNav />
+        <ShowtimeForm />
+      </>
+    );
+  }
+
+  const showtimeId = parseId(raw);
+  if (showtimeId === null) return <NotFoundPage />;
+  return <EditShowtime key={showtimeId} showtimeId={showtimeId} />;
+}
+
+function EditShowtime({ showtimeId }: { showtimeId: number }) {
+  // Known limit: there is no endpoint for one showtime, so only the 50 latest by start time can be
+  // filled in; an older one shows as not found.
+  // The form copies the showtime once, so it must not start from an earlier visit's cached copy.
+  const list = useQuery({
+    queryKey: ['admin-showtimes', null, 1, 'edit'],
+    queryFn: ({ signal }) =>
+      apiFetch<Paged<AdminShowtimeListItemDto>>('/api/admin/showtimes?page=1&pageSize=50', { signal }),
+    gcTime: 0,
+  });
+  const showtime = list.data?.items.find((item) => item.id === showtimeId);
+
+  if (list.data && !showtime) return <NotFoundPage />;
+
+  return (
+    <>
+      <AdminNav />
+      {showtime ? (
+        <ShowtimeForm showtime={showtime} />
+      ) : list.isPending ? (
+        <Loading />
+      ) : (
+        <ErrorState error={list.error} onRetry={() => void list.refetch()} />
+      )}
+    </>
+  );
+}
+
+function ShowtimeForm({ showtime }: { showtime?: AdminShowtimeListItemDto }) {
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const auditoriums = useQuery({
     queryKey: ['admin-auditoriums'],
     queryFn: ({ signal }) => apiFetch<AuditoriumDto[]>('/api/admin/auditoriums', { signal }),
   });
-  const movies = useQuery({
-    queryKey: ['admin-movies'],
-    queryFn: ({ signal }) => apiFetch<Paged<MovieDto>>('/api/movies?page=1&pageSize=50', { signal }),
-  });
+  const movies = useQuery(adminMoviesQuery(1));
 
   // The form keeps movie and auditorium after a success; only the start time is cleared.
-  const [movieId, setMovieId] = useState('');
-  const [auditoriumId, setAuditoriumId] = useState('');
-  const [startsAt, setStartsAt] = useState('');
-  const [basePriceVnd, setBasePriceVnd] = useState(DEFAULT_BASE_PRICE_VND);
+  const [movieId, setMovieId] = useState(() => showtime?.movieId.toString() ?? '');
+  const [auditoriumId, setAuditoriumId] = useState(() => showtime?.auditoriumId.toString() ?? '');
+  const [startsAt, setStartsAt] = useState(() => (showtime ? toLocalInputValue(showtime.startsAt) : ''));
+  const [basePriceVnd, setBasePriceVnd] = useState(
+    () => showtime?.basePriceVnd.toString() ?? DEFAULT_BASE_PRICE_VND,
+  );
   const [localErrors, setLocalErrors] = useState<LocalErrors>({});
 
   const mutation = useMutation({
-    mutationFn: (input: CreateShowtimeInput) =>
-      apiFetch<AdminShowtimeDto>('/api/admin/showtimes', { method: 'POST', body: input }),
-    onSuccess: (showtime) => {
-      void queryClient.invalidateQueries({ queryKey: ['movie-showtimes', showtime.movieId] });
-      setStartsAt('');
+    mutationFn: (input: SaveShowtimeInput) =>
+      showtime
+        ? apiFetch<AdminShowtimeDto>(`/api/admin/showtimes/${showtime.id}`, { method: 'PUT', body: input })
+        : apiFetch<AdminShowtimeDto>('/api/admin/showtimes', { method: 'POST', body: input }),
+    onSuccess: () => {
+      if (showtime) void navigate('/admin/showtimes');
+      else setStartsAt('');
+    },
+    // After a failure too: a 404 or 409 means what is cached is out of date.
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: ['admin-showtimes'] });
+      void queryClient.invalidateQueries({ queryKey: ['movie-showtimes'] });
     },
   });
 
@@ -63,7 +129,10 @@ export function AdminShowtimePage() {
   const movieItems = movies.data.items;
   const auditoriumItems = auditoriums.data;
   const reloadError = auditoriums.error ?? movies.error;
-  const created = mutation.isSuccess ? mutation.data : undefined;
+  const created = !showtime && mutation.isSuccess ? mutation.data : undefined;
+  // The movie list holds the first 50 by title; the edited showtime's movie may not be among them.
+  const movieMissing = showtime !== undefined && !movieItems.some((movie) => movie.id === showtime.movieId);
+  const title = showtime ? 'Sửa suất chiếu' : 'Tạo suất chiếu';
   const serverErrors: Record<string, string[]> = mutation.error instanceof ApiError ? mutation.error.fieldErrors : {};
 
   function fieldError(name: FieldName): string | undefined {
@@ -98,7 +167,7 @@ export function AdminShowtimePage() {
 
   return (
     <form className={styles.form} onSubmit={submit}>
-      <h1>Tạo suất chiếu</h1>
+      <h1>{title}</h1>
       {reloadError && (
         <p role="alert" className={styles.error}>
           {`Không tải lại được danh sách phim và phòng: ${errorMessage(reloadError)} `}
@@ -127,6 +196,7 @@ export function AdminShowtimePage() {
           aria-describedby={movieError ? 'movieId-error' : undefined}
         >
           <option value="">{movieItems.length === 0 ? 'Chưa có phim' : 'Chọn phim'}</option>
+          {movieMissing && <option value={showtime.movieId}>{showtime.movieTitle}</option>}
           {movieItems.map((movie) => (
             <option key={movie.id} value={movie.id}>
               {movie.title}
@@ -200,7 +270,7 @@ export function AdminShowtimePage() {
         )}
       </div>
       <button type="submit" disabled={mutation.isPending}>
-        Tạo suất chiếu
+        {showtime ? 'Lưu' : title}
       </button>
     </form>
   );

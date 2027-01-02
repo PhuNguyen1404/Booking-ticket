@@ -21,7 +21,7 @@ export function Layout() {
               Phim
             </NavLink>
             {user && <NavLink to="/me/bookings">Vé của tôi</NavLink>}
-            {user?.role === 'Admin' && <NavLink to="/admin/showtimes/new">Tạo suất chiếu</NavLink>}
+            {user?.role === 'Admin' && <NavLink to="/admin/movies">Quản trị</NavLink>}
           </nav>
           <div className={styles.account}>
             {user && (

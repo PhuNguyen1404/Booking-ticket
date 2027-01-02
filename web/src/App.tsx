@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { RequireAuth } from './auth/RequireAuth';
 import { Layout } from './components/Layout';
+import { AdminCombosPage } from './pages/AdminCombosPage';
 import { AdminMovieFormPage } from './pages/AdminMovieFormPage';
 import { AdminMoviesPage } from './pages/AdminMoviesPage';
 import { AdminShowtimePage } from './pages/AdminShowtimePage';
@@ -83,6 +84,14 @@ export function App() {
             element={
               <RequireAuth role="Admin">
                 <AdminShowtimePage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/admin/combos"
+            element={
+              <RequireAuth role="Admin">
+                <AdminCombosPage />
               </RequireAuth>
             }
           />

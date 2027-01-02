@@ -148,3 +148,52 @@
   min-width: 10rem;
   margin-left: auto;
 }
+
+.combos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.combosTitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.combosError {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.totals,
+.bought {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.totals div,
+.bought li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.totals dt {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.totals dd {
+  margin: 0;
+  font-weight: 700;
+}

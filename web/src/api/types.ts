@@ -105,6 +105,14 @@ export interface BookingDto {
   cancelledAt: string | null;
   refundStatus: 'Pending' | 'Refunded' | null;
   seats: BookingSeatDto[];
+  combos: BookingComboDto[];
+}
+
+export interface BookingComboDto {
+  comboId: number;
+  name: string;
+  quantity: number;
+  unitPriceVnd: number;
 }
 
 export interface BookingSummaryDto {
@@ -197,6 +205,31 @@ export interface AdminShowtimeListItemDto {
   movieIsActive: boolean;
   bookingCount: number;
   soldSeatCount: number;
+}
+
+export interface ComboDto {
+  id: number;
+  name: string;
+  description: string | null;
+  priceVnd: number;
+  imageUrl: string | null;
+}
+
+export interface AdminComboDto {
+  id: number;
+  name: string;
+  description: string | null;
+  priceVnd: number;
+  imageUrl: string | null;
+  isActive: boolean;
+  soldQuantity: number;
+}
+
+export interface SaveComboRequest {
+  name: string;
+  description: string | null;
+  priceVnd: number;
+  imageUrl: string | null;
 }
 
 export interface AdminShowtimeDto {

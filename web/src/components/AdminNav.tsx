@@ -6,6 +6,7 @@ export function AdminNav() {
     <nav className={styles.nav} aria-label="Quản trị">
       <NavLink to="/admin/movies">Phim</NavLink>
       <NavLink to="/admin/showtimes">Suất chiếu</NavLink>
+      <NavLink to="/admin/combos">Combo</NavLink>
     </nav>
   );
 }

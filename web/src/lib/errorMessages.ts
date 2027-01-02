@@ -12,6 +12,7 @@ const MESSAGES = new Map<string, string>([
   ['SHOWTIME_CLOSED', 'Suất chiếu không còn mở bán'],
   ['SHOWTIME_OVERLAP', 'Phòng đã có suất chiếu trong khung giờ này'],
   ['RESOURCE_IN_USE', 'Dữ liệu đã có người đặt vé nên không thể thay đổi hoặc xóa. Hãy ẩn thay vì xóa.'],
+  ['COMBO_UNAVAILABLE', 'Combo đã thay đổi hoặc ngừng bán, vui lòng chọn lại.'],
   ['TOO_MANY_REQUESTS', 'Bạn thao tác quá nhanh, vui lòng thử lại sau'],
   ['NETWORK_ERROR', 'Không kết nối được máy chủ'],
   ['TIMEOUT', 'Máy chủ phản hồi quá lâu, vui lòng thử lại'],

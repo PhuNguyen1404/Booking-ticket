@@ -71,7 +71,7 @@ Danh sách có phân trang dùng `Paging.Normalize(page, pageSize)` (mặc đị
 | `ErrorCodes.ResourceInUse` | `const string = "RESOURCE_IN_USE"` | `src/Application/Common/ErrorCodes.cs` | task-201 |
 | `ErrorCodes.ComboUnavailable` | `const string = "COMBO_UNAVAILABLE"` | same | task-207 |
 | `Movie.IsActive`, `Showtime.IsActive` | `bool`, default `true` (migration `defaultValue: true`) | `src/Domain/Entities/*.cs` | task-201 |
-| `IDbErrorClassifier.IsForeignKeyViolation` | `bool IsForeignKeyViolation(Exception ex)`: SQL Server `Number 547`; SQLite `SqliteErrorCode 19` và `SqliteExtendedErrorCode 787` | `src/Application/Abstractions/IDbErrorClassifier.cs` | task-201 |
+| `IDbErrorClassifier.IsForeignKeyViolation` | `bool IsForeignKeyViolation(Exception ex)`: SQL Server `Number 547`; SQLite `SqliteErrorCode 19` với `SqliteExtendedErrorCode 787`, hoặc `1811` khi message chứa "FOREIGN KEY constraint failed" (FK `Restrict` của EF trên SQLite báo 1811) | `src/Application/Abstractions/IDbErrorClassifier.cs` | task-201 |
 | `VisibilityRequest` | `public sealed record VisibilityRequest([Required] bool? IsActive);` | `src/Application/Admin/AdminDtos.cs` | task-201 |
 | `AdminMovieListItemDto` | `(int Id, string Title, string Genre, int DurationMinutes, string AgeRating, int? ReleaseYear, bool IsActive, int ShowtimeCount, int BookingCount)` | `src/Application/Admin/AdminMovieDtos.cs` | task-202 |
 | `AdminMovieDetailDto` | `(int Id, string Title, string? OriginalTitle, int? ReleaseYear, string? Director, decimal? ImdbRating, string Genre, int DurationMinutes, string AgeRating, bool IsActive, MovieDescriptionDto? Description, IReadOnlyList<AdminCastMemberDto> Cast, int ShowtimeCount, int BookingCount)` | same | task-202 |
@@ -128,6 +128,7 @@ Bên web, JSON dùng camelCase. Type TypeScript nằm trong `web/src/api/types.t
 - Không sửa migration đã có. Mỗi group đổi model tạo một migration mới: `AddCatalogVisibility` (task-201), `AddCombos` (task-206).
 - Test đếm số phim seed so với `TopMovies.All.Count`; test đếm combo seed so với mảng seed (lesson).
 - Luồng giữ ghế, thanh toán, hủy, sweeper hiện có và các test của chúng phải còn xanh.
+- Chấp nhận (I8): ẩn suất đúng lúc có người đang giữ ghế thì lần giữ ghế đó vẫn có thể thành công; ẩn là cờ mềm.
 - `AdminShowtimeService.CreateAsync` giữ nguyên hành vi.
 - Assumed, not proven: SQLite của EF Core bật `PRAGMA foreign_keys` nên xóa vi phạm FK sẽ lỗi. Test của task-201 xác nhận điều này.
 
@@ -138,4 +139,7 @@ Bên web, JSON dùng camelCase. Type TypeScript nằm trong `web/src/api/types.t
 - Id số trong query key của web luôn là `number` (parse bằng `parseId`); id Guid là string.
 - `useAuth().status` phân biệt `anonymous` với `unknown`; lỗi mạng không phải là đã đăng xuất.
 - Mọi testcase `commands` phải có file test nằm trong `files` của một task.
+- Thêm mã lỗi mới thì thêm dòng tương ứng vào `ExpectedStatuses` trong `tests/Tests/Api/ErrorHandlingTests.cs`.
 - Đổi seed làm đỏ test ở task khác nếu test viết cứng số lượng.
+- Mọi dữ liệu mà bất biến dựa vào (thời lượng phim, phim hoặc combo còn tồn tại và đang bán) phải được đọc lại bên trong transaction ghi, không chỉ ở bước kiểm trước đó.
+- Query dùng chung giữa nhiều trang (cùng query key) khai báo một lần trong `web/src/api/adminQueries.ts`.

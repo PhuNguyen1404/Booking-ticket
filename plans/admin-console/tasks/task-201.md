@@ -21,10 +21,11 @@ files:
   - src/Application/Bookings/BookingService.cs
   - web/src/lib/errorMessages.ts
   - tests/Tests/Admin/CatalogVisibilityTests.cs   # new
+  - tests/Tests/Api/ErrorHandlingTests.cs
 model: sonnet
 risk: high
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
@@ -32,15 +33,15 @@ Thêm cờ `IsActive` cho phim và suất chiếu. Phim hoặc suất bị ẩn 
 `RESOURCE_IN_USE` và cách nhận diện lỗi khóa ngoại; các task admin của group 1 dựa trên những thứ này.
 
 ## Definition of Done
-- [ ] `Movie.IsActive`, `Showtime.IsActive` (`bool`). Migration `AddCatalogVisibility` thêm cột với `defaultValue: true`, nên dữ liệu cũ vẫn hiện (TC-5).
-- [ ] `GET /api/movies` bỏ phim ẩn. `GET /api/movies/{id}` và `GET /api/movies/{id}/showtimes` của phim ẩn trả 404 `NOT_FOUND`. `GET /api/movies/{id}/showtimes` bỏ suất ẩn (TC-1, TC-2).
-- [ ] `GET /api/showtimes/{id}/seats` trả 404 khi suất ẩn hoặc phim của suất ẩn (TC-2).
-- [ ] `POST /api/bookings` trên suất ẩn hoặc suất của phim ẩn trả 409 `SHOWTIME_CLOSED`, không ghế nào đổi trạng thái (TC-3).
-- [ ] Booking Pending của suất bị ẩn sau đó vẫn thanh toán được (TC-4).
-- [ ] `ErrorCodes.ResourceInUse = "RESOURCE_IN_USE"`, được map sang 409 trong `ErrorStatusMap`, không retryable.
-- [ ] `IDbErrorClassifier.IsForeignKeyViolation(Exception ex)` được cài trong `DbErrorClassifier`. Test trên SQLite thật xác nhận `ExecuteDeleteAsync` xóa một suất có booking thì ném lỗi, và lỗi đó được nhận là vi phạm FK, không phải unique (TC-6).
-- [ ] `VisibilityRequest` có trong `AdminDtos.cs`.
-- [ ] `errorMessages.ts` có `['RESOURCE_IN_USE', 'Dữ liệu đã có người đặt vé nên không thể thay đổi hoặc xóa. Hãy ẩn thay vì xóa.']`.
+- [x] `Movie.IsActive`, `Showtime.IsActive` (`bool`). Migration `AddCatalogVisibility` thêm cột với `defaultValue: true`, nên dữ liệu cũ vẫn hiện (TC-5).
+- [x] `GET /api/movies` bỏ phim ẩn. `GET /api/movies/{id}` và `GET /api/movies/{id}/showtimes` của phim ẩn trả 404 `NOT_FOUND`. `GET /api/movies/{id}/showtimes` bỏ suất ẩn (TC-1, TC-2).
+- [x] `GET /api/showtimes/{id}/seats` trả 404 khi suất ẩn hoặc phim của suất ẩn (TC-2).
+- [x] `POST /api/bookings` trên suất ẩn hoặc suất của phim ẩn trả 409 `SHOWTIME_CLOSED`, không ghế nào đổi trạng thái (TC-3).
+- [x] Booking Pending của suất bị ẩn sau đó vẫn thanh toán được (TC-4).
+- [x] `ErrorCodes.ResourceInUse = "RESOURCE_IN_USE"`, được map sang 409 trong `ErrorStatusMap`, không retryable.
+- [x] `IDbErrorClassifier.IsForeignKeyViolation(Exception ex)` được cài trong `DbErrorClassifier`. Test trên SQLite thật xác nhận `ExecuteDeleteAsync` xóa một suất có booking thì ném lỗi, và lỗi đó được nhận là vi phạm FK, không phải unique (TC-6).
+- [x] `VisibilityRequest` có trong `AdminDtos.cs`.
+- [x] `errorMessages.ts` có `['RESOURCE_IN_USE', 'Dữ liệu đã có người đặt vé nên không thể thay đổi hoặc xóa. Hãy ẩn thay vì xóa.']`.
 
 ## Wiring
 - Migration không có call site; app áp migration khi khởi động như hiện nay.

@@ -14,7 +14,7 @@ files:
 model: sonnet
 risk: low
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
@@ -22,22 +22,22 @@ Trang `/admin/showtimes` liệt kê suất (lọc theo phim) với các thao tá
 độ sửa tại `/admin/showtimes/:showtimeId/edit`.
 
 ## Definition of Done
-- [ ] `types.ts` có `AdminShowtimeListItemDto` (như § Shared names).
-- [ ] `App.tsx` có route `/admin/showtimes` và `/admin/showtimes/:showtimeId/edit` (cùng component `AdminShowtimePage`), bọc `RequireAuth role="Admin"`.
-- [ ] `/admin/showtimes` (TC-29):
+- [x] `types.ts` có `AdminShowtimeListItemDto` (như § Shared names).
+- [x] `App.tsx` có route `/admin/showtimes` và `/admin/showtimes/:showtimeId/edit` (cùng component `AdminShowtimePage`), bọc `RequireAuth role="Admin"`.
+- [x] `/admin/showtimes` (TC-29):
   - `AdminNav` ở đầu trang;
   - ô chọn `Phim` (`Tất cả` + danh sách phim từ `['admin-movies', 1]`); đổi lựa chọn thì về trang 1, query `['admin-showtimes', movieId ?? null, page]`;
   - bảng có các cột `Phim`, `Phòng`, `Bắt đầu`, `Giá gốc`, `Đã bán`, `Trạng thái`, và cột thao tác;
   - suất ẩn, hoặc phim của suất ẩn, hiện `Đang ẩn`;
   - nút `Ẩn`/`Hiện`; link `+ Tạo suất chiếu` tới `/admin/showtimes/new`; phân trang; có trạng thái đang tải, lỗi và rỗng `Chưa có suất chiếu nào`.
-- [ ] Suất có `bookingCount > 0`: `Sửa` và `Xóa` bị vô hiệu, cạnh đó có chữ `Đã có vé`. `Xóa` hỏi `window.confirm`; 409 hiện `errorMessage` (TC-29).
-- [ ] `AdminShowtimePage` ở chế độ sửa (có `showtimeId` hợp lệ qua `parseId`) (TC-30):
+- [x] Suất có `bookingCount > 0`: `Sửa` và `Xóa` bị vô hiệu, cạnh đó có chữ `Đã có vé`. `Xóa` hỏi `window.confirm`; 409 hiện `errorMessage` (TC-29).
+- [x] `AdminShowtimePage` ở chế độ sửa (có `showtimeId` hợp lệ qua `parseId`) (TC-30):
   - tiêu đề `Sửa suất chiếu`;
   - tìm suất để điền sẵn bằng `GET /api/admin/showtimes?page=1&pageSize=50` rồi lọc theo id; không thấy thì hiện `NotFoundPage` (hạn chế đã biết: chỉ điền sẵn được suất nằm trong 50 suất mới nhất, ghi comment);
   - giờ hiển thị theo giờ địa phương trong `datetime-local`;
   - lưu gọi `PUT /api/admin/showtimes/{id}`; thành công chuyển về `/admin/showtimes`; lỗi 409 hiện thông điệp.
   Chế độ tạo giữ hành vi cũ và có thêm `AdminNav`.
-- [ ] Sau mọi mutation: invalidate `['admin-showtimes']` và `['movie-showtimes']`.
+- [x] Sau mọi mutation: invalidate `['admin-showtimes']` và `['movie-showtimes']`.
 
 ## Wiring
 - Adds: `AdminShowtimesPage`; chế độ sửa trong `AdminShowtimePage`.

@@ -19,7 +19,7 @@ files:
 model: sonnet
 risk: low
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
@@ -27,25 +27,25 @@ Tạo khu quản trị trên web: thanh điều hướng admin, trang danh sách
 API của task-202.
 
 ## Definition of Done
-- [ ] `types.ts` có `AdminMovieListItemDto`, `AdminMovieDetailDto`, `AdminCastMemberDto`, `SaveMovieRequest`, `SaveCastMember`, `SaveMovieDescription` (camelCase, như § Shared names).
-- [ ] `AdminNav` là `<nav aria-label="Quản trị">` có `NavLink` `Phim` (`/admin/movies`) và `Suất chiếu` (`/admin/showtimes`). Mỗi trang admin render nó ở đầu trang.
-- [ ] `Layout`: link `Tạo suất chiếu` đổi thành `Quản trị`, dẫn tới `/admin/movies`, chỉ hiện khi `user?.role === 'Admin'`.
-- [ ] `App.tsx` có các route `/admin/movies`, `/admin/movies/new`, `/admin/movies/:movieId/edit`, bọc `RequireAuth role="Admin"`.
-- [ ] `/admin/movies` (TC-25):
+- [x] `types.ts` có `AdminMovieListItemDto`, `AdminMovieDetailDto`, `AdminCastMemberDto`, `SaveMovieRequest`, `SaveCastMember`, `SaveMovieDescription` (camelCase, như § Shared names).
+- [x] `AdminNav` là `<nav aria-label="Quản trị">` có `NavLink` `Phim` (`/admin/movies`) và `Suất chiếu` (`/admin/showtimes`). Mỗi trang admin render nó ở đầu trang.
+- [x] `Layout`: link `Tạo suất chiếu` đổi thành `Quản trị`, dẫn tới `/admin/movies`, chỉ hiện khi `user?.role === 'Admin'`.
+- [x] `App.tsx` có các route `/admin/movies`, `/admin/movies/new`, `/admin/movies/:movieId/edit`, bọc `RequireAuth role="Admin"`.
+- [x] `/admin/movies` (TC-25):
   - bảng có các cột `Tên phim`, `Thể loại`, `Thời lượng`, `Suất`, `Booking`, `Trạng thái`, và cột thao tác;
   - phim ẩn hiện chữ `Đang ẩn`;
   - nút `Ẩn`/`Hiện` gọi `PUT /api/admin/movies/{id}/visibility`;
   - link `Sửa` và nút `+ Thêm phim`;
   - phân trang `Trang trước`/`Trang sau` theo `totalCount`;
   - có `Loading`, `ErrorState` (kèm thử lại) và dòng rỗng `Chưa có phim nào`.
-- [ ] `Xóa` hỏi `window.confirm('Xóa phim "<title>"?')`. Đồng ý thì gọi `DELETE` rồi invalidate. Lỗi (ví dụ 409) hiện `errorMessage(err)` trong `role="alert"`. Hủy confirm thì không gọi API (TC-26).
-- [ ] `/admin/movies/new` và `/admin/movies/:movieId/edit` (TC-27, TC-28):
+- [x] `Xóa` hỏi `window.confirm('Xóa phim "<title>"?')`. Đồng ý thì gọi `DELETE` rồi invalidate. Lỗi (ví dụ 409) hiện `errorMessage(err)` trong `role="alert"`. Hủy confirm thì không gọi API (TC-26).
+- [x] `/admin/movies/new` và `/admin/movies/:movieId/edit` (TC-27, TC-28):
   - các ô `Tên phim`*, `Tên gốc`, `Năm phát hành`, `Đạo diễn`, `Điểm IMDb`, `Thể loại`*, `Thời lượng (phút)`*, `Độ tuổi`*, `Khẩu hiệu`, `Tóm tắt`;
   - `Chủ đề` và `Điểm nổi bật`, mỗi dòng một mục;
   - danh sách diễn viên có các ô `Diễn viên`, `Vai`, `Mô tả vai`, nút `+ Thêm diễn viên` và `Bỏ` từng dòng.
-- [ ] Ô bắt buộc trống thì hiện `Bắt buộc` dưới ô và không gọi API. Lỗi field của server (`ApiError.fieldErrors`) hiện dưới ô tương ứng. Lỗi chung hiện `errorMessage`. Dữ liệu đã nhập được giữ khi lỗi. Nút `Lưu` bị khóa khi đang gửi.
-- [ ] Lưu thành công: invalidate `['admin-movies']`, `['admin-movie', id]`, `['movies']`, `['movie', id]`, rồi `navigate('/admin/movies')`. Chế độ sửa nạp `GET /api/admin/movies/{id}`; id sai định dạng hoặc 404 hiện `NotFoundPage`, như các trang khác dùng `parseId`.
-- [ ] `AdminShowtimePage` lấy danh sách phim từ `GET /api/admin/movies?page=1&pageSize=50` (kiểu `Paged<AdminMovieListItemDto>`), không dùng `/api/movies` nữa; query key `['admin-movies', 1]`. Sửa test hiện có nếu nó mock URL cũ.
+- [x] Ô bắt buộc trống thì hiện `Bắt buộc` dưới ô và không gọi API. Lỗi field của server (`ApiError.fieldErrors`) hiện dưới ô tương ứng. Lỗi chung hiện `errorMessage`. Dữ liệu đã nhập được giữ khi lỗi. Nút `Lưu` bị khóa khi đang gửi.
+- [x] Lưu thành công: invalidate `['admin-movies']`, `['admin-movie', id]`, `['movies']`, `['movie', id]`, rồi `navigate('/admin/movies')`. Chế độ sửa nạp `GET /api/admin/movies/{id}`; id sai định dạng hoặc 404 hiện `NotFoundPage`, như các trang khác dùng `parseId`.
+- [x] `AdminShowtimePage` lấy danh sách phim từ `GET /api/admin/movies?page=1&pageSize=50` (kiểu `Paged<AdminMovieListItemDto>`), không dùng `/api/movies` nữa; query key `['admin-movies', 1]`. Sửa test hiện có nếu nó mock URL cũ.
 
 ## Wiring
 - Adds: `AdminNav`, `AdminMoviesPage`, `AdminMovieFormPage`.

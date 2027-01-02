@@ -68,11 +68,11 @@ Dữ liệu đã có booking thì không xóa được, chỉ ẩn được. Su�
 ## Tasks
 | id | title | repo | group | depends_on | model | risk | ui_verify | status |
 |----|-------|------|-------|-----------|-------|------|-----------|--------|
-| task-201 | Add movie and showtime visibility, RESOURCE_IN_USE and FK violation detection | — | 1 | — | sonnet | high | none | todo |
-| task-202 | Admin movies API: list, detail, create, update, visibility, delete | — | 1 | task-201 | sonnet | high | none | todo |
-| task-203 | Admin showtimes API: list, update, visibility, delete | — | 1 | task-201 | sonnet | high | none | todo |
-| task-204 | Web: admin navigation, movies list and movie form | — | 1 | — | sonnet | low | none | todo |
-| task-205 | Web: admin showtimes list and edit mode of the showtime form | — | 1 | task-204 | sonnet | low | none | todo |
+| task-201 | Add movie and showtime visibility, RESOURCE_IN_USE and FK violation detection | — | 1 | — | sonnet | high | none | done |
+| task-202 | Admin movies API: list, detail, create, update, visibility, delete | — | 1 | task-201 | sonnet | high | none | done |
+| task-203 | Admin showtimes API: list, update, visibility, delete | — | 1 | task-201 | sonnet | high | none | done |
+| task-204 | Web: admin navigation, movies list and movie form | — | 1 | — | sonnet | low | none | done |
+| task-205 | Web: admin showtimes list and edit mode of the showtime form | — | 1 | task-204 | sonnet | low | none | done |
 | task-206 | Combos: entities, migration, seed, admin and public API | — | 2 | — | sonnet | high | none | todo |
 | task-207 | Pay a booking with combos | — | 2 | task-206 | sonnet | high | none | todo |
 | task-208 | Web: admin combos page | — | 2 | — | sonnet | low | none | todo |
@@ -88,9 +88,9 @@ or `blocked` | `needs-human`. `ui_verify`: `none` until the user switches the UI
 ## Groups — each one is a shippable slice
 
 ### Group 1 — Quản lý phim và suất chiếu
-- [ ] Reachable: `/api/admin/movies*`, `/api/admin/showtimes*`; web `/admin/movies`, `/admin/movies/new`,
+- [x] Reachable: `/api/admin/movies*`, `/api/admin/showtimes*`; web `/admin/movies`, `/admin/movies/new`,
       `/admin/movies/:movieId/edit`, `/admin/showtimes`, `/admin/showtimes/:showtimeId/edit`, mở từ link `Quản trị` trong `Layout`.
-- [ ] Demonstrable: TC-1…TC-30 xanh; admin tạo, sửa, ẩn, xóa phim và suất trên web.
+- [x] Demonstrable: TC-1…TC-30 xanh; admin tạo, sửa, ẩn, xóa phim và suất trên web.
 
 ### Group 2 — Combo bắp nước
 - [ ] Reachable: `/api/admin/combos*`, `GET /api/combos`, `combos` trong `POST /api/bookings/{id}/pay`; web
@@ -116,6 +116,8 @@ web-build  | final | . | npm --prefix web run build
 ## Manual verification queue
 | task | criterion left unverified | why | steps to check by hand |
 |---|---|---|---|
+| task-204 | Web: admin navigation, movies list and movie form (TC-31, TC-32) | chưa ai mở app xem | `tasks\task-204.md` § UI check |
+| task-205 | Web: admin showtimes list and edit mode of the showtime form (TC-30, TC-32) | chưa ai mở app xem | `tasks\task-205.md` § UI check |
 
 ## After execution / merge
 - [ ] Write guard re-locked (e.g. grant file deleted), if any

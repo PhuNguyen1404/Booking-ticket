@@ -12,7 +12,7 @@ files:
 model: sonnet
 risk: high
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
@@ -20,20 +20,20 @@ Cho admin quản lý phim qua `api/admin/movies`: liệt kê (kể cả phim ẩ
 và xóa khi chưa có booking.
 
 ## Definition of Done
-- [ ] Các endpoint, mã trạng thái và lỗi đúng bảng "Admin: phim" trong SYSTEM-CONTEXT.md.
-- [ ] Ẩn danh nhận 401, khách nhận 403 (TC-7).
-- [ ] Tạo phim có mô tả và cast trả 201 `AdminMovieDetailDto`; phim hiện ở `/api/movies` (TC-8).
-- [ ] Validation trả 400 đúng field (TC-9):
+- [x] Các endpoint, mã trạng thái và lỗi đúng bảng "Admin: phim" trong SYSTEM-CONTEXT.md.
+- [x] Ẩn danh nhận 401, khách nhận 403 (TC-7).
+- [x] Tạo phim có mô tả và cast trả 201 `AdminMovieDetailDto`; phim hiện ở `/api/movies` (TC-8).
+- [x] Validation trả 400 đúng field (TC-9):
   - `title` rỗng hoặc chỉ có khoảng trắng;
   - `durationMinutes` ngoài 1..600;
   - `imdbRating` ngoài 0..10 hoặc lẻ hơn 0.1;
   - `cast` quá 30 dòng;
   - `releaseYear` ngoài 1888..2100.
-- [ ] `PUT` thay toàn bộ field và cast, `BillingOrder` = vị trí + 1 (TC-10). Đổi `durationMinutes` khi phim đã có suất trả 409 `RESOURCE_IN_USE` và không lưu gì (TC-11).
-- [ ] Id không tồn tại trả 404 ở `GET`, `PUT`, `PUT /visibility`, `DELETE` (TC-12).
-- [ ] `DELETE` phim chưa có booking trả 204 và xóa cast, `ShowtimeSeat`, suất, phim (TC-13). Có booking ở bất kỳ trạng thái nào trả 409 `RESOURCE_IN_USE` và không xóa gì (TC-14).
-- [ ] `PUT /visibility` trả 204. Body `{}` trả 400 field `isActive` (TC-15).
-- [ ] `GET` danh sách có phim ẩn, `showtimeCount` và `bookingCount` đúng; `pageSize=51` trả 400 (TC-16).
+- [x] `PUT` thay toàn bộ field và cast, `BillingOrder` = vị trí + 1 (TC-10). Đổi `durationMinutes` khi phim đã có suất trả 409 `RESOURCE_IN_USE` và không lưu gì (TC-11).
+- [x] Id không tồn tại trả 404 ở `GET`, `PUT`, `PUT /visibility`, `DELETE` (TC-12).
+- [x] `DELETE` phim chưa có booking trả 204 và xóa cast, `ShowtimeSeat`, suất, phim (TC-13). Có booking ở bất kỳ trạng thái nào trả 409 `RESOURCE_IN_USE` và không xóa gì (TC-14).
+- [x] `PUT /visibility` trả 204. Body `{}` trả 400 field `isActive` (TC-15).
+- [x] `GET` danh sách có phim ẩn, `showtimeCount` và `bookingCount` đúng; `pageSize=51` trả 400 (TC-16).
 
 ## Wiring
 - Adds: `AdminMoviesController` (`[ApiController]`, `[Route("api/admin/movies")]`, `[Authorize(Policy = AuthPolicies.Admin)]`), `AdminMovieService : IAdminMovieService, IApplicationService` (đăng ký tự động).

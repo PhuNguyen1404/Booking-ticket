@@ -12,21 +12,21 @@ files:
 model: sonnet
 risk: high
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
 Thêm vào `api/admin` các thao tác liệt kê, sửa, ẩn hoặc hiện, và xóa suất chiếu. Suất đã có booking thì không sửa và không xóa được.
 
 ## Definition of Done
-- [ ] Các endpoint đúng bảng "Admin: suất chiếu" trong SYSTEM-CONTEXT.md; khách nhận 403 (TC-24).
-- [ ] `GET showtimes?movieId&page&pageSize`: lọc theo phim khi có `movieId`, có cả suất ẩn, sắp `StartsAt` giảm dần rồi `Id` giảm dần, `BookingCount` và `SoldSeatCount` đúng (TC-17).
-- [ ] `PUT showtimes/{id}` với suất chưa có booking: tính lại `EndsAt`, xóa `ShowtimeSeat` cũ, sinh lại bằng `ShowtimeRules.CreateSeats` theo phòng và giá mới (Vip = giá + 20000) (TC-18).
-- [ ] Suất có booking ở bất kỳ trạng thái nào: 409 `RESOURCE_IN_USE` (TC-19).
-- [ ] Kiểm trùng giờ bỏ qua chính suất đang sửa: dời 10 phút thì được, chồng lên suất khác thì 409 `SHOWTIME_OVERLAP` (TC-20).
-- [ ] `startsAt` quá khứ trả 400 field `startsAt`; id không tồn tại trả 404 (TC-21).
-- [ ] `DELETE showtimes/{id}` chưa có booking: 204 và xóa ghế cùng suất. Có booking: 409 (TC-22).
-- [ ] `PUT showtimes/{id}/visibility` trả 204; suất mất khỏi danh sách công khai nhưng vẫn có trong danh sách admin (TC-23).
+- [x] Các endpoint đúng bảng "Admin: suất chiếu" trong SYSTEM-CONTEXT.md; khách nhận 403 (TC-24).
+- [x] `GET showtimes?movieId&page&pageSize`: lọc theo phim khi có `movieId`, có cả suất ẩn, sắp `StartsAt` giảm dần rồi `Id` giảm dần, `BookingCount` và `SoldSeatCount` đúng (TC-17).
+- [x] `PUT showtimes/{id}` với suất chưa có booking: tính lại `EndsAt`, xóa `ShowtimeSeat` cũ, sinh lại bằng `ShowtimeRules.CreateSeats` theo phòng và giá mới (Vip = giá + 20000) (TC-18).
+- [x] Suất có booking ở bất kỳ trạng thái nào: 409 `RESOURCE_IN_USE` (TC-19).
+- [x] Kiểm trùng giờ bỏ qua chính suất đang sửa: dời 10 phút thì được, chồng lên suất khác thì 409 `SHOWTIME_OVERLAP` (TC-20).
+- [x] `startsAt` quá khứ trả 400 field `startsAt`; id không tồn tại trả 404 (TC-21).
+- [x] `DELETE showtimes/{id}` chưa có booking: 204 và xóa ghế cùng suất. Có booking: 409 (TC-22).
+- [x] `PUT showtimes/{id}/visibility` trả 204; suất mất khỏi danh sách công khai nhưng vẫn có trong danh sách admin (TC-23).
 
 ## Wiring
 - Adds: các method mới trên `IAdminShowtimeService`/`AdminShowtimeService`, action mới trong `AdminController`.

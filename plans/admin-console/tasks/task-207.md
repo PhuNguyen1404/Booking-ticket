@@ -13,6 +13,7 @@ files:
   - src/Application/Common/ErrorCodes.cs
   - src/Api/Errors/ErrorStatusMap.cs
   - tests/Tests/Bookings/PayWithCombosTests.cs   # new
+  - tests/Tests/Api/ErrorHandlingTests.cs
 model: sonnet
 risk: high
 ui_verify: none

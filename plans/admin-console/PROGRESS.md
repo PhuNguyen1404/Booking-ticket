@@ -9,6 +9,22 @@ _Plan: `C:\Coding\Booking ticket\plans\admin-console\PLAN.md` · Host root: `C:\
 | when | task | action | agent | note |
 |---|---|---|---|---|
 | 2027-01-02 13:06 | plan | approved | user | Mode: by-group · UI check: none · Git: none |
+| 2027-01-02 13:19 | task-201 | dispatch | task-executor-pro | group 1, 2 in this wave |
+| 2027-01-02 13:19 | task-204 | dispatch | task-executor-pro | group 1, 2 in this wave |
+| 2027-01-02 13:23 | group 1 | note | — | planning gap, task-201 and task-207: tests/Tests/Api/ErrorHandlingTests.cs missing from files; SQLite FK violation reports extended code 1811, not only 787 |
+| 2027-01-02 13:24 | task-201 | implemented | — | — |
+| 2027-01-02 13:24 | task-204 | implemented | — | — |
+| 2027-01-02 13:24 | task-202 | dispatch | task-executor-pro | group 1, 3 in this wave |
+| 2027-01-02 13:24 | task-203 | dispatch | task-executor-pro | group 1, 3 in this wave |
+| 2027-01-02 13:24 | task-205 | dispatch | task-executor-pro | group 1, 3 in this wave |
+| 2027-01-02 13:29 | task-202 | implemented | — | — |
+| 2027-01-02 13:29 | task-203 | implemented | — | — |
+| 2027-01-02 13:29 | task-205 | implemented | — | — |
+| 2027-01-02 13:31 | group 1 | gate GREEN | — | run 1, 0 failures |
+| 2027-01-02 13:43 | group 1 | fix round 1 | group-fixer | — |
+| 2027-01-02 13:45 | group 1 | gate GREEN | — | run 2, 0 failures |
+| 2027-01-02 13:45 | group 1 | review | change-reviewer | CLEAN (0 must-fix, 0 should-fix) after fix round 1 |
+| 2027-01-02 13:45 | group 1 | group done | — | — |
 
 ---
 
@@ -16,31 +32,31 @@ _Plan: `C:\Coding\Booking ticket\plans\admin-console\PLAN.md` · Host root: `C:\
 
 _Script tự viết lại sau mỗi lần đổi trạng thái — đừng sửa tay._
 
-**Đang ở đâu** (2027-01-02 13:06)
+**Đang ở đâu** (2027-01-02 13:45)
 
-- Nhóm đang chạy: 1 / 3
-- Xong: không
+- Nhóm đang chạy: 2 / 3
+- Xong: task-201, task-202, task-203, task-204, task-205
 - Đã viết code, nhóm chưa kiểm xong: không
 - Đang làm dở / bị ngắt: không
-- Chưa làm: task-201, task-202, task-203, task-204, task-205, task-206, task-207, task-208, task-209, task-210, task-211, task-212
+- Chưa làm: task-206, task-207, task-208, task-209, task-210, task-211, task-212
 - Bị chặn: không
 - Chờ người kiểm tay: không
 - Cách chạy đã chọn: Mode: by-group · UI check: none · Git: none (PLAN.md § Execution)
 
 **Việc kế tiếp**
 
-Làm tiếp: task-201 (Add movie and showtime visibility, RESOURCE_IN_USE and FK violation detection), task-202 (Admin movies API: list, detail, create, update, visibility, delete), task-203 (Admin showtimes API: list, update, visibility, delete). Tiêu chí hoàn thành nằm trong `## Definition of Done` của từng spec.
+Làm tiếp: task-206 (Combos: entities, migration, seed, admin and public API), task-207 (Pay a booking with combos), task-208 (Web: admin combos page). Tiêu chí hoàn thành nằm trong `## Definition of Done` của từng spec.
 
 **File cần đọc (đường dẫn tuyệt đối)**
 
 - `C:\Coding\Booking ticket\plans\admin-console\PLAN.md`
 - `C:\Coding\Booking ticket\plans\admin-console\SYSTEM-CONTEXT.md`
 - `C:\Coding\Booking ticket\plans\admin-console\testcases.md`
-- `C:\Coding\Booking ticket\plans\admin-console\tasks\task-201.md`
-- `C:\Coding\Booking ticket\plans\admin-console\tasks\task-202.md`
-- `C:\Coding\Booking ticket\plans\admin-console\tasks\task-203.md`
-- `C:\Coding\Booking ticket\plans\admin-console\tasks\task-204.md`
-- `C:\Coding\Booking ticket\plans\admin-console\tasks\task-205.md`
+- `C:\Coding\Booking ticket\plans\admin-console\ISSUES.md`
+- `C:\Coding\Booking ticket\plans\admin-console\tasks\task-206.md`
+- `C:\Coding\Booking ticket\plans\admin-console\tasks\task-207.md`
+- `C:\Coding\Booking ticket\plans\admin-console\tasks\task-208.md`
+- `C:\Coding\Booking ticket\plans\admin-console\tasks\task-209.md`
 
 Đường dẫn trong spec tính từ: `C:\Coding\Booking ticket`
 

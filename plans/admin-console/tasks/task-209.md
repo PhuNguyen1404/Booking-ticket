@@ -15,7 +15,7 @@ files:
 model: sonnet
 risk: low
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
@@ -23,17 +23,17 @@ status: todo
 thanh toán. Vé đã thanh toán hiện các combo đã mua.
 
 ## Definition of Done
-- [ ] `types.ts`: `BookingComboDto { comboId: number; name: string; quantity: number; unitPriceVnd: number }`; `BookingDto` thêm `combos: BookingComboDto[]`. Sửa fixture trong `BookingPage.test.tsx` cho khớp.
-- [ ] `ComboPicker` (props: `combos: ComboDto[]`, `quantities: Record<number, number>`, `onChange(id, qty)`, `disabled`):
+- [x] `types.ts`: `BookingComboDto { comboId: number; name: string; quantity: number; unitPriceVnd: number }`; `BookingDto` thêm `combos: BookingComboDto[]`. Sửa fixture trong `BookingPage.test.tsx` cho khớp.
+- [x] `ComboPicker` (props: `combos: ComboDto[]`, `quantities: Record<number, number>`, `onChange(id, qty)`, `disabled`):
   - mỗi combo một dòng có tên, mô tả, giá (`formatVnd`);
   - nút `−` và `+` có `aria-label` `Bớt <tên>` / `Thêm <tên>`; số lượng từ 0 đến 10;
   - ảnh chỉ hiện khi `imageUrl` bắt đầu bằng `https://`, có `width`, `height` và `alt` là tên combo.
-- [ ] `BookingPage`, khi vé payable: tải `GET /api/combos` (query key `['combos']`) và hiện `ComboPicker` dưới danh sách ghế. Dòng `Tạm tính combo` và `Tổng thanh toán` = `booking.totalVnd` + Σ combo (TC-47).
-- [ ] Bấm thanh toán gửi `{ simulateOutcome, combos: [{ comboId, quantity }] }`, chỉ gồm dòng có số lượng > 0. Không có dòng nào thì bỏ hẳn key `combos` (TC-47).
-- [ ] Lỗi `COMBO_UNAVAILABLE`: hiện `errorMessage` (`Combo đã thay đổi hoặc ngừng bán, vui lòng chọn lại.`), xóa lựa chọn, refetch `['combos']` (TC-48).
-- [ ] Tải combo lỗi: vẫn thanh toán được; hiện `Không tải được combo` kèm nút `Thử lại` (refetch) (TC-49).
-- [ ] Vé đã Paid có `combos`: hiện mục `Combo đã mua` liệt kê `<tên> × <số lượng>` và `formatVnd(unitPriceVnd × quantity)`; không hiện `ComboPicker` (TC-50).
-- [ ] `errorMessages.ts` thêm `['COMBO_UNAVAILABLE', 'Combo đã thay đổi hoặc ngừng bán, vui lòng chọn lại.']`; `errorMessages.test.ts` có case cho nó.
+- [x] `BookingPage`, khi vé payable: tải `GET /api/combos` (query key `['combos']`) và hiện `ComboPicker` dưới danh sách ghế. Dòng `Tạm tính combo` và `Tổng thanh toán` = `booking.totalVnd` + Σ combo (TC-47).
+- [x] Bấm thanh toán gửi `{ simulateOutcome, combos: [{ comboId, quantity }] }`, chỉ gồm dòng có số lượng > 0. Không có dòng nào thì bỏ hẳn key `combos` (TC-47).
+- [x] Lỗi `COMBO_UNAVAILABLE`: hiện `errorMessage` (`Combo đã thay đổi hoặc ngừng bán, vui lòng chọn lại.`), xóa lựa chọn, refetch `['combos']` (TC-48).
+- [x] Tải combo lỗi: vẫn thanh toán được; hiện `Không tải được combo` kèm nút `Thử lại` (refetch) (TC-49).
+- [x] Vé đã Paid có `combos`: hiện mục `Combo đã mua` liệt kê `<tên> × <số lượng>` và `formatVnd(unitPriceVnd × quantity)`; không hiện `ComboPicker` (TC-50).
+- [x] `errorMessages.ts` thêm `['COMBO_UNAVAILABLE', 'Combo đã thay đổi hoặc ngừng bán, vui lòng chọn lại.']`; `errorMessages.test.ts` có case cho nó.
 
 ## Wiring
 - Adds: `ComboPicker`. Called from: `BookingPage`. Reachable: `/bookings/:bookingId`.

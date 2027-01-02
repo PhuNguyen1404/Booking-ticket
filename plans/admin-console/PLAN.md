@@ -73,10 +73,10 @@ Dữ liệu đã có booking thì không xóa được, chỉ ẩn được. Su�
 | task-203 | Admin showtimes API: list, update, visibility, delete | — | 1 | task-201 | sonnet | high | none | done |
 | task-204 | Web: admin navigation, movies list and movie form | — | 1 | — | sonnet | low | none | done |
 | task-205 | Web: admin showtimes list and edit mode of the showtime form | — | 1 | task-204 | sonnet | low | none | done |
-| task-206 | Combos: entities, migration, seed, admin and public API | — | 2 | — | sonnet | high | none | todo |
-| task-207 | Pay a booking with combos | — | 2 | task-206 | sonnet | high | none | todo |
-| task-208 | Web: admin combos page | — | 2 | — | sonnet | low | none | todo |
-| task-209 | Web: choose combos on the booking page | — | 2 | task-208 | sonnet | low | none | todo |
+| task-206 | Combos: entities, migration, seed, admin and public API | — | 2 | — | sonnet | high | none | done |
+| task-207 | Pay a booking with combos | — | 2 | task-206 | sonnet | high | none | done |
+| task-208 | Web: admin combos page | — | 2 | — | sonnet | low | none | done |
+| task-209 | Web: choose combos on the booking page | — | 2 | task-208 | sonnet | low | none | done |
 | task-210 | Admin dashboard API: movie sales report | — | 3 | — | sonnet | low | none | todo |
 | task-211 | Web: admin dashboard page | — | 3 | — | sonnet | low | none | todo |
 | task-212 | Update requirements, ERD and architecture docs | — | 3 | — | haiku | low | none | todo |
@@ -93,9 +93,9 @@ or `blocked` | `needs-human`. `ui_verify`: `none` until the user switches the UI
 - [x] Demonstrable: TC-1…TC-30 xanh; admin tạo, sửa, ẩn, xóa phim và suất trên web.
 
 ### Group 2 — Combo bắp nước
-- [ ] Reachable: `/api/admin/combos*`, `GET /api/combos`, `combos` trong `POST /api/bookings/{id}/pay`; web
+- [x] Reachable: `/api/admin/combos*`, `GET /api/combos`, `combos` trong `POST /api/bookings/{id}/pay`; web
       `/admin/combos` và bộ chọn combo trong `BookingPage`.
-- [ ] Demonstrable: TC-33…TC-50 xanh; khách thanh toán vé kèm combo, hủy vé được hoàn đủ.
+- [x] Demonstrable: TC-33…TC-50 xanh; khách thanh toán vé kèm combo, hủy vé được hoàn đủ.
 
 ### Group 3 — Dashboard và tài liệu
 - [ ] Reachable: `GET /api/admin/dashboard/movie-sales`; web `/admin` (mục `Tổng quan` của `AdminNav`, đích của link `Quản trị`).
@@ -118,6 +118,7 @@ web-build  | final | . | npm --prefix web run build
 |---|---|---|---|
 | task-204 | Web: admin navigation, movies list and movie form (TC-31, TC-32) | chưa ai mở app xem | `tasks\task-204.md` § UI check |
 | task-205 | Web: admin showtimes list and edit mode of the showtime form (TC-30, TC-32) | chưa ai mở app xem | `tasks\task-205.md` § UI check |
+| task-209 | Web: choose combos on the booking page (TC-51) | chưa ai mở app xem | `tasks\task-209.md` § UI check |
 
 ## After execution / merge
 - [ ] Write guard re-locked (e.g. grant file deleted), if any

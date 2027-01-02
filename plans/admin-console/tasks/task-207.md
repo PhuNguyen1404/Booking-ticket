@@ -17,7 +17,7 @@ files:
 model: sonnet
 risk: high
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
@@ -25,16 +25,16 @@ Khách gửi combo cùng lệnh thanh toán. Số tiền thu gồm tiền ghế 
 chuyển booking sang Paid. Hủy vé hoàn đủ vì số tiền hoàn lấy từ `Payment.AmountVnd`.
 
 ## Definition of Done
-- [ ] `PayBookingRequest(PaymentOutcome? SimulateOutcome, [MaxLength(10)] IReadOnlyList<ComboLineRequest>? Combos)`, với `ComboLineRequest` như § Shared names. Thiếu `combos` thì hành vi cũ và `combos` trả về là mảng rỗng (TC-45).
-- [ ] Pay có combo: gateway thu `TotalVnd + Σ quantity × PriceVnd`. Khi commit: `Booking.TotalVnd` = số đó, có các dòng `BookingCombo`, `Payment.AmountVnd` = số đó (TC-38).
-- [ ] Combo không tồn tại hoặc `IsActive == false`: 409 `COMBO_UNAVAILABLE`, gateway không được gọi, booking vẫn Pending (TC-39).
-- [ ] `comboId` trùng: 400 field `combos`. `quantity` 0 hoặc 11, hoặc 11 dòng: 400 (TC-40).
-- [ ] Bị từ chối: payment Declined ghi số tiền có combo, chưa có `BookingCombo`. Thử lại thành công thì combo lưu đúng một lần (TC-41).
-- [ ] Hủy vé đã Paid có combo: gateway nhận lệnh hoàn đúng số tiền đã thu (TC-42).
-- [ ] Đổi giá combo sau khi mua không đổi `unitPriceVnd` và `totalVnd` của booking (TC-43).
-- [ ] Pay lại booking đã Paid, kèm combo khác: 200, không thu thêm, combo không đổi (TC-44).
-- [ ] `ErrorCodes.ComboUnavailable = "COMBO_UNAVAILABLE"`, map 409, không retryable.
-- [ ] `BookingDto` thêm tham số cuối `IReadOnlyList<BookingComboDto> Combos`, sắp theo `Name`. `BookingQueries` nạp nó (cùng truy vấn hoặc một truy vấn phụ, không theo từng dòng).
+- [x] `PayBookingRequest(PaymentOutcome? SimulateOutcome, [MaxLength(10)] IReadOnlyList<ComboLineRequest>? Combos)`, với `ComboLineRequest` như § Shared names. Thiếu `combos` thì hành vi cũ và `combos` trả về là mảng rỗng (TC-45).
+- [x] Pay có combo: gateway thu `TotalVnd + Σ quantity × PriceVnd`. Khi commit: `Booking.TotalVnd` = số đó, có các dòng `BookingCombo`, `Payment.AmountVnd` = số đó (TC-38).
+- [x] Combo không tồn tại hoặc `IsActive == false`: 409 `COMBO_UNAVAILABLE`, gateway không được gọi, booking vẫn Pending (TC-39).
+- [x] `comboId` trùng: 400 field `combos`. `quantity` 0 hoặc 11, hoặc 11 dòng: 400 (TC-40).
+- [x] Bị từ chối: payment Declined ghi số tiền có combo, chưa có `BookingCombo`. Thử lại thành công thì combo lưu đúng một lần (TC-41).
+- [x] Hủy vé đã Paid có combo: gateway nhận lệnh hoàn đúng số tiền đã thu (TC-42).
+- [x] Đổi giá combo sau khi mua không đổi `unitPriceVnd` và `totalVnd` của booking (TC-43).
+- [x] Pay lại booking đã Paid, kèm combo khác: 200, không thu thêm, combo không đổi (TC-44).
+- [x] `ErrorCodes.ComboUnavailable = "COMBO_UNAVAILABLE"`, map 409, không retryable.
+- [x] `BookingDto` thêm tham số cuối `IReadOnlyList<BookingComboDto> Combos`, sắp theo `Name`. `BookingQueries` nạp nó (cùng truy vấn hoặc một truy vấn phụ, không theo từng dòng).
 
 ## Wiring
 - Changes: `IBookingPaymentService.PayAsync(int userId, Guid bookingId, PaymentOutcome outcome, IReadOnlyList<ComboLineRequest> combos, CancellationToken ct)`. Controller truyền `request.Combos ?? []`.

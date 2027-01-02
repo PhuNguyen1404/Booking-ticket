@@ -28,7 +28,7 @@ files:
 model: sonnet
 risk: high
 ui_verify: none
-status: todo
+status: done
 ---
 
 ## Objective
@@ -36,20 +36,20 @@ Thêm combo bắp nước: hai bảng `Combo` và `BookingCombo`, seed 3 combo, 
 `GET /api/combos`.
 
 ## Definition of Done
-- [ ] Entity, cấu hình, `DbSet<Combo> Combos`, `DbSet<BookingCombo> BookingCombos` và `Booking.Combos` đúng § Shared names. Migration `AddCombos` chỉ tạo hai bảng mới.
-- [ ] Seed: nếu `Combos` rỗng thì thêm 3 combo, tách khỏi điều kiện `Movies.Any`:
+- [x] Entity, cấu hình, `DbSet<Combo> Combos`, `DbSet<BookingCombo> BookingCombos` và `Booking.Combos` đúng § Shared names. Migration `AddCombos` chỉ tạo hai bảng mới.
+- [x] Seed: nếu `Combos` rỗng thì thêm 3 combo, tách khỏi điều kiện `Movies.Any`:
   - `Combo Solo`: "1 bắp ngọt vừa + 1 nước ngọt vừa", 79 000;
   - `Combo Couple`: "1 bắp ngọt lớn + 2 nước ngọt vừa", 109 000;
   - `Combo Family`: "2 bắp ngọt lớn + 4 nước ngọt vừa", 189 000.
   Mảng seed là `public static` để test so sánh.
-- [ ] `GET /api/combos` (ẩn danh) chỉ trả combo đang bán, sắp `PriceVnd` rồi `Id`, tối đa 50 (TC-33).
-- [ ] Admin: các endpoint đúng bảng "Admin: combo" trong SYSTEM-CONTEXT.md; khách nhận 403 (TC-37).
-- [ ] Tạo trả 201; sửa giá trả 200 (TC-34).
-- [ ] Lỗi 400 (TC-35):
+- [x] `GET /api/combos` (ẩn danh) chỉ trả combo đang bán, sắp `PriceVnd` rồi `Id`, tối đa 50 (TC-33).
+- [x] Admin: các endpoint đúng bảng "Admin: combo" trong SYSTEM-CONTEXT.md; khách nhận 403 (TC-37).
+- [x] Tạo trả 201; sửa giá trả 200 (TC-34).
+- [x] Lỗi 400 (TC-35):
   - tên trùng: field `name`, "A combo with this name already exists.";
   - giá ngoài 1 000..5 000 000: field `priceVnd`;
   - `imageUrl` không phải URL tuyệt đối `https`: field `imageUrl`.
-- [ ] `DELETE` combo chưa bán trả 204; đã bán trả 409 `RESOURCE_IN_USE`. Combo bị ẩn mất khỏi `/api/combos` (TC-36).
+- [x] `DELETE` combo chưa bán trả 204; đã bán trả 409 `RESOURCE_IN_USE`. Combo bị ẩn mất khỏi `/api/combos` (TC-36).
 
 ## Wiring
 - Adds: `CombosController` (`[Route("api/combos")]`, không `[Authorize]`), `AdminCombosController` (`[Route("api/admin/combos")]`, policy Admin), `ComboQueries`, `AdminComboService` (cài `IApplicationService`).
